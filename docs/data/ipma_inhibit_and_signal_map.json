@@ -1,0 +1,4627 @@
+{
+  "target": "N1BT-14F397-AA RH850 / N1BT-14F397-BA EyeQ3 / JX7T-14F398-AL calibration",
+  "coverage": "Static read-only evidence. A DBC spelling, frame association, KAM record, calibration block or DTC is not proof of an activation predicate. Vehicle minimum unknown.",
+  "subsystems": {
+    "scheduler_eyeq": {
+      "title": "Scheduler, SPI and radar interface",
+      "observed_or_candidate_frames": [],
+      "calibration_blocks": [],
+      "de00_field_names": [],
+      "diagnostic_context": [
+        "C1001-54",
+        "C1001-78",
+        "C1001-97",
+        "C1001-98",
+        "C1A67-08",
+        "U0405-64"
+      ],
+      "coverage_limit": "Shared-memory writer and physical CAN ingress unresolved.",
+      "local_observations": [
+        {
+          "function": "0x0002DB36",
+          "ram": [
+            "0xFEBE1178",
+            "0xFEBE30C8"
+          ],
+          "observation": "Expiry sets ready bit and reloads alarm."
+        },
+        {
+          "function": "0x00051E5A",
+          "ram": [
+            "0xFEBD2B48"
+          ],
+          "observation": "SPI-ready mode command issued; manager enters step 2."
+        },
+        {
+          "function": "0x000526AE",
+          "ram": [
+            "0xFEBD2B48",
+            "0xFEBD2B50"
+          ],
+          "observation": "A zero result advances the manager to step 3. Other branch logs timeout."
+        },
+        {
+          "function": "0x0005079C",
+          "ram": [
+            "0xFEBE4B03"
+          ],
+          "observation": "Per-stream age at or beyond effective limit latches timeout. Repeated selected-target sequence has an independent monitor."
+        }
+      ]
+    },
+    "acc": {
+      "title": "ACC, Stop & Go and IACC",
+      "observed_or_candidate_frames": [
+        "IPMA.TX_186_ch0",
+        "IPMA.TX_18A_ch0",
+        "IPMA.RX_083_ch0",
+        "IPMA.RX_077_ch0",
+        "IPMA.RX_165_ch0",
+        "IPMA.RX_204_ch0",
+        "IPMA.RX_213_ch0",
+        "IPMA.RX_217_ch0",
+        "IPMA.RX_230_ch0",
+        "IPMA.RX_416_ch0",
+        "IPMA.TX_3CD_ch0"
+      ],
+      "calibration_blocks": [
+        "BLK_02",
+        "BLK_03",
+        "BLK_04",
+        "BLK_05",
+        "BLK_06",
+        "BLK_07",
+        "BLK_08",
+        "BLK_28"
+      ],
+      "de00_field_names": [
+        "ACCType",
+        "VehicleType"
+      ],
+      "diagnostic_context": [
+        "U0100-00",
+        "U0121-00",
+        "U0401-86",
+        "U0418-86",
+        "U0405-64"
+      ],
+      "coverage_limit": "Observed frames and calibration candidates. Minimum simultaneous input set and EPB-to-resume state transition unresolved.",
+      "local_observations": [
+        {
+          "function": "0x000E2F0E",
+          "ram": [
+            "0xFEBD8566",
+            "0xFEBD8568"
+          ],
+          "observation": "Two branches emit local state pairs (3,5) and (4,6); engagement names unresolved."
+        },
+        {
+          "function": "0x000E2F0E",
+          "ram": [
+            "0xFEBDC0E8",
+            "0xFEBD861B"
+          ],
+          "observation": "Separate local status remapping: 0 through 4 unchanged, 9 maps to 5, 10 maps to 6, remaining inputs map to zero."
+        }
+      ]
+    },
+    "aeb": {
+      "title": "AEB, CMbB and FCW",
+      "observed_or_candidate_frames": [
+        "IPMA.TX_187_ch0",
+        "IPMA.TX_3D7_ch0",
+        "IPMA.RX_077_ch0",
+        "IPMA.RX_165_ch0",
+        "IPMA.RX_213_ch0",
+        "IPMA.RX_416_ch0"
+      ],
+      "calibration_blocks": [
+        "BLK_01",
+        "BLK_06",
+        "BLK_14",
+        "BLK_16",
+        "BLK_17",
+        "BLK_18",
+        "BLK_19",
+        "BLK_20"
+      ],
+      "de00_field_names": [
+        "DistAlert",
+        "PCAType"
+      ],
+      "diagnostic_context": [
+        "C1001-97",
+        "C1A67-08",
+        "U0405-64",
+        "U0418-86"
+      ],
+      "coverage_limit": "Output transport and local selectors identified. Target validity, warning stages and actuator acceptance require separate evidence.",
+      "local_observations": [
+        {
+          "function": "0x000FFA1C",
+          "ram": [
+            "0xFEBD914C",
+            "0xFEBEBC44"
+          ],
+          "observation": "Comparison selects between two calibrated output values."
+        },
+        {
+          "function": "0x001026DE",
+          "ram": [
+            "0xFEBEBC6C"
+          ],
+          "observation": "Clears local result before conditionally propagating a status input after a motion check."
+        }
+      ]
+    },
+    "lateral": {
+      "title": "LKA and LCA",
+      "observed_or_candidate_frames": [
+        "IPMA.TX_3CA_ch0",
+        "IPMA.TX_3D3_ch0",
+        "IPMA.RX_3CC_ch0",
+        "IPMA.TX_3D8_ch0",
+        "IPMA.RX_07E_ch0",
+        "IPMA.RX_083_ch0",
+        "IPMA.RX_091_ch0",
+        "IPMA.RX_217_ch0"
+      ],
+      "calibration_blocks": [
+        "BLK_10",
+        "BLK_23",
+        "BLK_24",
+        "BLK_25",
+        "BLK_26",
+        "BLK_29"
+      ],
+      "de00_field_names": [
+        "LKS"
+      ],
+      "diagnostic_context": [
+        "U0131-00",
+        "U0420-86",
+        "U0130-00",
+        "U0419-86"
+      ],
+      "coverage_limit": "PSCM feedback and host request are opposite directions. Full chart-to-PSCM acceptance sequence unresolved.",
+      "local_observations": [
+        {
+          "function": "0x0004B7A6",
+          "ram": [
+            "0xFEBD09ED",
+            "0xFEBD09EE",
+            "0xFEBD0978",
+            "0xFEBD09F4"
+          ],
+          "observation": "Unpacks four PSCM feedback fields; field names are DBC-derived."
+        },
+        {
+          "function": "0x0012993A",
+          "ram": [
+            "0xFEBDBEE8",
+            "0xFEBDBE84",
+            "0xFEBDBE74"
+          ],
+          "observation": "Latch-set path changes chart state and clears elapsed time. Timer comparison can clear latch."
+        }
+      ]
+    },
+    "lighting": {
+      "title": "Glare-free and automatic high beam",
+      "observed_or_candidate_frames": [
+        "IPMA.TX_3C1_ch0",
+        "IPMA.TX_3C2_ch0",
+        "IPMA.TX_3D4_ch0",
+        "IPMA.TX_3D8_ch0",
+        "IPMA.TX_3D9_ch0",
+        "IPMA.TX_3F2_ch0",
+        "IPMA.RX_3C3_ch0",
+        "IPMA.RX_334_ch0"
+      ],
+      "calibration_blocks": [
+        "BLK_27",
+        "BLK_30"
+      ],
+      "de00_field_names": [
+        "HighBeam",
+        "Region",
+        "VehicleType"
+      ],
+      "diagnostic_context": [
+        "C1001-97",
+        "U0140-00",
+        "U0422-82"
+      ],
+      "coverage_limit": "Scene classification and request transport identified. Lamp actuator response and variant-specific availability unresolved.",
+      "local_observations": [
+        {
+          "function": "0x0016049C",
+          "ram": [
+            "0xFEBDE27C",
+            "0xFEBDE1FA"
+          ],
+          "observation": "Finite scalar above +7 / within closed [-7,+7] / below -7 yields local class 1 / 2 / 3. Physical unit unresolved."
+        }
+      ]
+    },
+    "tsr": {
+      "title": "Traffic sign recognition",
+      "observed_or_candidate_frames": [
+        "IPMA.TX_3CD_ch0",
+        "IPMA.TX_3D9_ch0"
+      ],
+      "calibration_blocks": [
+        "BLK_21",
+        "BLK_22"
+      ],
+      "de00_field_names": [
+        "TSRMode",
+        "Region"
+      ],
+      "diagnostic_context": [
+        "C1001-97",
+        "C1001-78"
+      ],
+      "coverage_limit": "Primary TSR display and local persistence verified. Availability effects of each diagnostic code unresolved.",
+      "local_observations": [
+        {
+          "function": "0x0011BB80",
+          "ram": [
+            "0xFEBDF0A4",
+            "0xFEBDB088",
+            "0xFEBEBF84"
+          ],
+          "observation": "Current input 4 or 8 and post-update counter <= 120 yield true in stock calibration."
+        },
+        {
+          "function": "0x0011FF40",
+          "ram": [
+            "0xFEBDB234",
+            "0xFEBDB22C",
+            "0xFEBDB24E"
+          ],
+          "observation": "Six sign slots feed the local persistence chart. It also marshals model outputs."
+        }
+      ]
+    }
+  },
+  "frames": {
+    "IPMA.TX_3F2_ch0": {
+      "track2_message": "IPMA_PathData3F2",
+      "dbc_message": "IPMA_Data3",
+      "direction": "TX",
+      "buffer": "0xFEBDF2B0",
+      "packer": "0x00048BAC",
+      "signals": [
+        {
+          "track2_fid": "IPMA.TX_3F2_ch0.F00",
+          "track2_name": "Path3F2_Curv_No",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "high",
+          "ford_alias": "LightCurv_No_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00060e6a"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3F2_ch0.F01",
+          "track2_name": "Path3F2_Angle",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "medium",
+          "ford_alias": "LightPath_An_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00060eb6"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3F2_ch0.F02",
+          "track2_name": "Path3F2_State_4A38",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": null,
+          "basis": "unresolved",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00048bac"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3F2_ch0.F03",
+          "track2_name": "Path3F2_Offset",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "medium",
+          "ford_alias": "LightPathOffst_L_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00060f0e"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3F2_ch0.F04",
+          "track2_name": "Path3F2_CurvRate",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "medium",
+          "ford_alias": "LightCurv_NoRate_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00060f5a"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3F2_ch0.F05",
+          "track2_name": "Path3F2_Val6x2_4A39",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "LightRng_L_Max",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00048bac"
+          ]
+        }
+      ],
+      "stock_table_dlc": 8
+    },
+    "IPMA.TX_3D9_ch0": {
+      "track2_message": "IPMA_Data2",
+      "dbc_message": "IPMA_Data2",
+      "direction": "TX",
+      "buffer": "0xFEBDF4C8",
+      "packer": "0x00048ACC",
+      "signals": [
+        {
+          "track2_fid": "IPMA.TX_3D9_ch0.F00",
+          "track2_name": "Ipma3D9_Val8_4A23",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "IsaVLim_D_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x00060FB2"
+          ],
+          "layout_functions": [
+            "FUN_00060fb2"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D9_ch0.F01",
+          "track2_name": "Ipma3D9_Val2_4A24",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "IsaVLimUnit_D_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0006114a"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D9_ch0.F02",
+          "track2_name": "Ipma3D9_Val2_4A20",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "DasAlrtInfo_D_Dsply",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x000610F2"
+          ],
+          "layout_functions": [
+            "FUN_000610f2"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D9_ch0.F03",
+          "track2_name": "Ipma3D9_Val2_4A22",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "IaccVLimUnit_D_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x0006109A"
+          ],
+          "layout_functions": [
+            "FUN_0006109a"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D9_ch0.F04",
+          "track2_name": "Ipma3D9_Flag_4A6C",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "SblmRndAbtScnr_B_Stat",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00061048"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D9_ch0.F05",
+          "track2_name": "Ipma3D9_Flag_4A6B",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "SblmStopScnr_B_Stat",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00060ff6"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D9_ch0.F06",
+          "track2_name": "Ipma3D9_Val8_4A21",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "IaccVLim_D_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x0006119E"
+          ],
+          "layout_functions": [
+            "FUN_0006119e"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D9_ch0.F07",
+          "track2_name": "Ipma3D9_Flag_4A6A",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "SblmYieldScnr_B_Stat",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0006133a"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D9_ch0.F08",
+          "track2_name": "Ipma3D9_Flag_4A69",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AdbDividedRoad_B_Stat",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_000612e8"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D9_ch0.F09",
+          "track2_name": "Ipma3D9_Val2_4A2A",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": null,
+          "basis": "unresolved",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00061290"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D9_ch0.F10",
+          "track2_name": "Ipma3D9_Val2_4A29",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": null,
+          "basis": "unresolved",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00061238"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D9_ch0.F11",
+          "track2_name": "Ipma3D9_Val2_4A2B",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": null,
+          "basis": "unresolved",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_000611e2"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D9_ch0.F12",
+          "track2_name": "Ipma3D9_Flag_4A64",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": null,
+          "basis": "unresolved",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_000614da"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D9_ch0.F13",
+          "track2_name": "Ipma3D9_Flag_4A65",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": null,
+          "basis": "unresolved",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00061488"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D9_ch0.F14",
+          "track2_name": "Ipma3D9_Val2_4A28",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "LcwaMsgTxt_D_Stat",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x00061430"
+          ],
+          "layout_functions": [
+            "FUN_00061430"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D9_ch0.F15",
+          "track2_name": "Ipma3D9_Flag_4A4B",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AdbDrvSide_B_Stat",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_000613de"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D9_ch0.F16",
+          "track2_name": "Ipma3D9_Flag_4A66",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "LdwChime_B_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0006138c"
+          ]
+        }
+      ],
+      "stock_table_dlc": 8
+    },
+    "IPMA.TX_3D7_ch0": {
+      "track2_message": "IPMA_Target_Data3D7",
+      "dbc_message": "Steer_Assist_Data",
+      "direction": "TX",
+      "buffer": "0xFEBDF2B8",
+      "packer": "0x00048DF2",
+      "signals": [
+        {
+          "track2_fid": "IPMA.TX_3D7_ch0.F00",
+          "track2_name": "Tgt3D7_Range_m",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "CmbbObjDistLong_L_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0006152c"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D7_ch0.F01",
+          "track2_name": "Tgt3D7_Val4_49F8",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "CmbbObjClass_D_Stat",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00048df2"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D7_ch0.F02",
+          "track2_name": "Tgt3D7_Val2_49F9",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "CmbbObjConfdnc_D_Stat",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00048df2"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D7_ch0.F03",
+          "track2_name": "Tgt3D7_ValA_m",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "CmbbObjRelLat_V_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00061578"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D7_ch0.F04",
+          "track2_name": "Tgt3D7_Size_m",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "CmbbObjColl_T_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00048df2"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D7_ch0.F05",
+          "track2_name": "Tgt3D7_ValB_x0p1",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "CmbbObjRelLong_V_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_000615c2"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D7_ch0.F06",
+          "track2_name": "Tgt3D7_ValC_m",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "CmbbObjDistLat_L_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0006160e"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D7_ch0.F07",
+          "track2_name": "Tgt3D7_Val2_49FD",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "EsaEnbl_D2_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00048df2"
+          ]
+        }
+      ],
+      "stock_table_dlc": 8
+    },
+    "IPMA.TX_3D4_ch0": {
+      "track2_message": "AutoDriveBeam_Data3",
+      "dbc_message": "AutoDriveBeam_Data1",
+      "direction": "TX",
+      "buffer": "0xFEBDF2A8",
+      "packer": "0x000485DC",
+      "signals": [
+        {
+          "track2_fid": "IPMA.TX_3D4_ch0.F00",
+          "track2_name": "AdbAngH_1_deg",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AdbBrdr1Left_An_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00061666"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D4_ch0.F01",
+          "track2_name": "AdbState_1_2b",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AdbIntns1_D_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_000485dc"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D4_ch0.F02",
+          "track2_name": "AdbState_2_2b",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AdbMde1_D_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_000485dc"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D4_ch0.F03",
+          "track2_name": "AdbAngV_1_deg",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AdbBrdr1Low_An_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_000616b2"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D4_ch0.F04",
+          "track2_name": "AdbAngH_2_deg",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AdbBrdr1Right_An_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_000616fc"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D4_ch0.F05",
+          "track2_name": "AdbAngV_2_deg",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AdbBrdr1Up_An_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00061748"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D4_ch0.F06",
+          "track2_name": "AdbDist_1_100m",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AdbBrdr1CritRigh_T_Stat",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_000485dc"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D4_ch0.F07",
+          "track2_name": "AdbDist_2_100m",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AdbBrdr1CritLeft_T_Stat",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_000485dc"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D4_ch0.F08",
+          "track2_name": "AdbState_3_4b",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AdbBrdr1DistLeft_D_Stat",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_000485dc"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D4_ch0.F09",
+          "track2_name": "AdbState_4_4b",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AdbBrdr1DistRigh_D_Stat",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_000485dc"
+          ]
+        }
+      ],
+      "stock_table_dlc": 8
+    },
+    "IPMA.TX_3D3_ch0": {
+      "track2_message": "LateralMotionControl",
+      "dbc_message": "LateralMotionControl",
+      "direction": "TX",
+      "buffer": "0xFEBDF2A0",
+      "packer": "0x00048374",
+      "signals": [
+        {
+          "track2_fid": "IPMA.TX_3D3_ch0.F00",
+          "track2_name": "LatCtlCurv_No_Actl",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "high",
+          "ford_alias": "LatCtlCurv_No_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_000617a0"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D3_ch0.F01",
+          "track2_name": "LatCtlCurv_NoRate_Actl",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "medium",
+          "ford_alias": "LatCtlCurv_NoRate_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x000617EC"
+          ],
+          "layout_functions": [
+            "FUN_000617ec"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D3_ch0.F02",
+          "track2_name": "LatCtlPath_An_Actl",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "medium",
+          "ford_alias": "LatCtlPath_An_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0006183c"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D3_ch0.F03",
+          "track2_name": "LatCtl_D_Rq",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "LatCtl_D_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00048374"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D3_ch0.F04",
+          "track2_name": "LatCtlRampType_D_Rq",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "LatCtlPrecision_D_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00048374"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D3_ch0.F05",
+          "track2_name": "LatCtlPathOffst_L_Actl",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "medium",
+          "ford_alias": "LatCtlPathOffst_L_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00061888"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D3_ch0.F06",
+          "track2_name": "LatCtlPrecision_D_Rq",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "LatCtlRampType_D_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00048374"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D3_ch0.F07",
+          "track2_name": "HandsOffCnfm_B_Rq",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "HandsOffCnfm_B_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00048374"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D3_ch0.F08",
+          "track2_name": "LatCtlRng_L_Max",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "LatCtlRng_L_Max",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00048374"
+          ]
+        }
+      ],
+      "stock_table_dlc": 8
+    },
+    "IPMA.TX_3D0_ch0": {
+      "track2_message": "IPMA_Target_Data3D0",
+      "dbc_message": "SuspensionRoad_Data",
+      "direction": "TX",
+      "buffer": "0xFEBDF2C0",
+      "packer": "0x00049226",
+      "signals": [
+        {
+          "track2_fid": "IPMA.TX_3D0_ch0.F00",
+          "track2_name": "Tgt3D0_DistA_m",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "SrpDistLeft_L_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_000618d4"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D0_ch0.F01",
+          "track2_name": "Tgt3D0_DistB_m",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "SrpDistRight_L_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0006191e"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D0_ch0.F02",
+          "track2_name": "Tgt3D0_Val2_4A3B",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "SrpEventLeft_D_Stat",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00049226"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D0_ch0.F03",
+          "track2_name": "Tgt3D0_Val2_4A3C",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "SrpEventRight_D_Stat",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00049226"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D0_ch0.F04",
+          "track2_name": "Tgt3D0_ValA_x0p000625",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "SrpHghtLeft_L_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00061976"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D0_ch0.F05",
+          "track2_name": "Tgt3D0_ValB_x0p000625",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "SrpHghtRight_L_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_000619ce"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D0_ch0.F06",
+          "track2_name": "Tgt3D0_Flag_4A6D",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "SrpSigValid_B_Stat",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00049226"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D0_ch0.F07",
+          "track2_name": "Tgt3D0_Gw_RX23A_b7",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "high",
+          "ford_alias": "SuspClkSync_No_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00049512"
+          ]
+        }
+      ],
+      "stock_table_dlc": 8
+    },
+    "IPMA.TX_3C2_ch0": {
+      "track2_message": "AutoDriveBeam_Data2",
+      "dbc_message": "AutoDriveBeam_Data3",
+      "direction": "TX",
+      "buffer": "0xFEBDF290",
+      "packer": "0x00047CA0",
+      "signals": [
+        {
+          "track2_fid": "IPMA.TX_3C2_ch0.F00",
+          "track2_name": "AdbAngH_1_deg",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AdbBrdr3Left_An_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00061a18"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3C2_ch0.F01",
+          "track2_name": "AdbState_1_2b",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AdbIntns3_D_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x00061B06"
+          ],
+          "layout_functions": [
+            "FUN_00061b06"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3C2_ch0.F02",
+          "track2_name": "AdbState_2_2b",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AdbMde3_D_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x00061AAE"
+          ],
+          "layout_functions": [
+            "FUN_00061aae"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3C2_ch0.F03",
+          "track2_name": "AdbAngV_1_deg",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AdbBrdr3Low_An_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00061a64"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3C2_ch0.F04",
+          "track2_name": "AdbAngH_2_deg",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AdbBrdr3Right_An_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00061b5e"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3C2_ch0.F05",
+          "track2_name": "AdbAngV_2_deg",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AdbBrdr3Up_An_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00061baa"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3C2_ch0.F06",
+          "track2_name": "AdbDist_1_100m",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AdbBrdr3CritRigh_T_Stat",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00047ca0"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3C2_ch0.F07",
+          "track2_name": "AdbDist_2_100m",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AdbBrdr3CritLeft_T_Stat",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00047ca0"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3C2_ch0.F08",
+          "track2_name": "AdbState_3_4b",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AdbBrdr3DistLeft_D_Stat",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00061c58"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3C2_ch0.F09",
+          "track2_name": "AdbState_4_4b",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AdbBrdr3DistRigh_D_Stat",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x00061C02"
+          ],
+          "layout_functions": [
+            "FUN_00061c02"
+          ]
+        }
+      ],
+      "stock_table_dlc": 8
+    },
+    "IPMA.TX_3C1_ch0": {
+      "track2_message": "AutoDriveBeam_Data1",
+      "dbc_message": "AutoDriveBeam_Data2",
+      "direction": "TX",
+      "buffer": "0xFEBDF288",
+      "packer": "0x000478F0",
+      "signals": [
+        {
+          "track2_fid": "IPMA.TX_3C1_ch0.F00",
+          "track2_name": "AdbAngH_1_deg",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AdbBrdr2Left_An_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00061cac"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3C1_ch0.F01",
+          "track2_name": "AdbState_1_2b",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AdbIntns2_D_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x00061D9A"
+          ],
+          "layout_functions": [
+            "FUN_00061d9a"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3C1_ch0.F02",
+          "track2_name": "AdbState_2_2b",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AdbMde2_D_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x00061D42"
+          ],
+          "layout_functions": [
+            "FUN_00061d42"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3C1_ch0.F03",
+          "track2_name": "AdbAngV_1_deg",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AdbBrdr2Low_An_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00061cf8"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3C1_ch0.F04",
+          "track2_name": "AdbAngH_2_deg",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AdbBrdr2Right_An_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00061df2"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3C1_ch0.F05",
+          "track2_name": "AdbAngV_2_deg",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AdbBrdr2Up_An_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00061e3e"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3C1_ch0.F06",
+          "track2_name": "AdbDist_1_100m",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AdbBrdr2CritRigh_T_Stat",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_000478f0"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3C1_ch0.F07",
+          "track2_name": "AdbDist_2_100m",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AdbBrdr2CritLeft_T_Stat",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_000478f0"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3C1_ch0.F08",
+          "track2_name": "AdbState_3_4b",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AdbBrdr2DistLeft_D_Stat",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00061eec"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3C1_ch0.F09",
+          "track2_name": "AdbState_4_4b",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AdbBrdr2DistRigh_D_Stat",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x00061E96"
+          ],
+          "layout_functions": [
+            "FUN_00061e96"
+          ]
+        }
+      ],
+      "stock_table_dlc": 8
+    },
+    "IPMA.TX_3E5_ch0": {
+      "track2_message": "IPMA_CamStatus3E5",
+      "dbc_message": "Personality_CCM_Data",
+      "direction": "TX",
+      "buffer": "0xFEBDF4C0",
+      "packer": "0x00048DB2",
+      "signals": [
+        {
+          "track2_fid": "IPMA.TX_3E5_ch0.F00",
+          "track2_name": "Cam3E5_Val16_49D8",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "FeatConfigCcmActl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x0005F930",
+            "0x00061F40"
+          ],
+          "layout_functions": [
+            "FUN_00061f40"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3E5_ch0.F01",
+          "track2_name": "Cam3E5_Val16_49DC",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "FeatNoCcmActl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x0005F96C",
+            "0x00061F92"
+          ],
+          "layout_functions": [
+            "FUN_00061f92"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3E5_ch0.F02",
+          "track2_name": "Cam3E5_Val3_4A08",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "PersIndexCcm_D_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00061fe4"
+          ]
+        }
+      ],
+      "stock_table_dlc": 8
+    },
+    "IPMA.TX_3D8_ch0": {
+      "track2_message": "IPMA_Data",
+      "dbc_message": "IPMA_Data",
+      "direction": "TX",
+      "buffer": "0xFEBDF4B8",
+      "packer": "0x00048A1A",
+      "signals": [
+        {
+          "track2_fid": "IPMA.TX_3D8_ch0.F00",
+          "track2_name": "Ipma3D8_Val16_49DA",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "FeatConfigIpmaActl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x0005F9A8",
+            "0x00062038"
+          ],
+          "layout_functions": [
+            "FUN_00062038"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D8_ch0.F01",
+          "track2_name": "Ipma3D8_Val16_49DE",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "FeatNoIpmaActl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x0005F9E4",
+            "0x0006208A"
+          ],
+          "layout_functions": [
+            "FUN_0006208a"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D8_ch0.F02",
+          "track2_name": "Ipma3D8_Val3_4A09",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "PersIndexIpma_D_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0006222a"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D8_ch0.F03",
+          "track2_name": "Ipma3D8_Flag_x03",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "CamraDefog_B_Req",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_000621d8"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D8_ch0.F04",
+          "track2_name": "Ipma3D8_Val2_49F3",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "CamraStats_D_Dsply",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x00062180"
+          ],
+          "layout_functions": [
+            "FUN_00062180"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D8_ch0.F05",
+          "track2_name": "Ipma3D8_Flag_4A62",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "LaDenyStats_B_Dsply",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_000620dc"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D8_ch0.F06",
+          "track2_name": "Ipma3D8_Val2_49FB",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "DasStats_D_Dsply",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0006237e"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D8_ch0.F07",
+          "track2_name": "Ipma3D8_Val2_49FC",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "DasWarn_D_Dsply",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x000622D4"
+          ],
+          "layout_functions": [
+            "FUN_000622d4"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D8_ch0.F08",
+          "track2_name": "Ipma3D8_Val3_49FA",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "DasAlrtLvl_D_Dsply",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x0006227E"
+          ],
+          "layout_functions": [
+            "FUN_0006227e"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D8_ch0.F09",
+          "track2_name": "Ipma3D8_Val5_4A02",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "LaActvStats_D_Dsply",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0006247c"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D8_ch0.F10",
+          "track2_name": "Ipma3D8_Val2_4A03",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "LaHandsOff_D_Dsply",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x00062424"
+          ],
+          "layout_functions": [
+            "FUN_00062424"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D8_ch0.F11",
+          "track2_name": "Ipma3D8_Flag_4A4C",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": null,
+          "basis": "unresolved",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_000623d2"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D8_ch0.F12",
+          "track2_name": "Ipma3D8_Val2_49F0",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": null,
+          "basis": "unresolved",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_000625d6"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D8_ch0.F13",
+          "track2_name": "Ipma3D8_Val2_49F2",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AhbHiBeam_D_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x00062526"
+          ],
+          "layout_functions": [
+            "FUN_00062526"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3D8_ch0.F14",
+          "track2_name": "Ipma3D8_Val2_49F1",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AhbcRampingV_D_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x000624D0"
+          ],
+          "layout_functions": [
+            "FUN_000624d0"
+          ]
+        }
+      ],
+      "stock_table_dlc": 8
+    },
+    "IPMA.TX_3CD_ch0": {
+      "track2_message": "Traffic_RecognitnData",
+      "dbc_message": "Traffic_RecognitnData",
+      "direction": "TX",
+      "buffer": "0xFEBDF488",
+      "packer": "0x000482C6",
+      "signals": [
+        {
+          "track2_fid": "IPMA.TX_3CD_ch0.F00",
+          "track2_name": "Tsr3CD_Val4_4A0A",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "TsrMsgTxt_D_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_000626d8"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3CD_ch0.F01",
+          "track2_name": "Tsr3CD_Val2_4A3D",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "TsrOswWarnMsgTxt_D_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x00062680"
+          ],
+          "layout_functions": [
+            "FUN_00062680"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3CD_ch0.F02",
+          "track2_name": "Tsr3CD_Val2_4A0D",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "TsrOvtkStatMsgTxt_D_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x0006262A"
+          ],
+          "layout_functions": [
+            "FUN_0006262a"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3CD_ch0.F03",
+          "track2_name": "Tsr3CD_Val3_4A0B",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "TsrOvtkMsgTxt_D_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_000627da"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3CD_ch0.F04",
+          "track2_name": "Tsr3CD_Val3_4A0E",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "TsrStatMsgTxt_D_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x0006272C"
+          ],
+          "layout_functions": [
+            "FUN_0006272c"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3CD_ch0.F05",
+          "track2_name": "Tsr3CD_Val2_4A12",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "TsrVl1StatMsgTxt_D_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x000628DC"
+          ],
+          "layout_functions": [
+            "FUN_000628dc"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3CD_ch0.F06",
+          "track2_name": "TsrSign1_Val8",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "TsrVLim1MsgTxt_D_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x00062988"
+          ],
+          "layout_functions": [
+            "FUN_00062988"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3CD_ch0.F07",
+          "track2_name": "TsrSign2_Val8",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "TsrVLim2MsgTxt_D_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x000629CC"
+          ],
+          "layout_functions": [
+            "FUN_000629cc"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3CD_ch0.F08",
+          "track2_name": "Tsr3CD_Val2_4A16",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "TsrVl2StatMsgTxt_D_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00062b16"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3CD_ch0.F09",
+          "track2_name": "Tsr3CD_Val2_4A19",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "TsrVlUnitMsgTxt_D_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x00062A66"
+          ],
+          "layout_functions": [
+            "FUN_00062a66"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3CD_ch0.F10",
+          "track2_name": "Tsr3CD_Val2_4A0F",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "TsrVl1PrmntMsgTxt_D_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x00062A10"
+          ],
+          "layout_functions": [
+            "FUN_00062a10"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3CD_ch0.F11",
+          "track2_name": "Tsr3CD_Val4_4A0C",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "TsrOvtkMsgTxt2_D_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00062c14"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3CD_ch0.F12",
+          "track2_name": "Tsr3CD_Val3_4A11",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "TsrVl1RstrcMsgTxt2_D_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x00062BBC"
+          ],
+          "layout_functions": [
+            "FUN_00062bbc"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3CD_ch0.F13",
+          "track2_name": "Tsr3CD_Flag_4A67",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "WwaWarn_B_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00062b6a"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3CD_ch0.F14",
+          "track2_name": "Tsr3CD_Val3_4A15",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "TsrVl2RstrcMsgTxt2_D_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00062cc0"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3CD_ch0.F15",
+          "track2_name": "Tsr3CD_Val2_4A13",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "TsrVl2PrmntMsgTxt_D_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x00062C68"
+          ],
+          "layout_functions": [
+            "FUN_00062c68"
+          ]
+        }
+      ],
+      "stock_table_dlc": 8
+    },
+    "IPMA.TX_3CA_ch0": {
+      "track2_message": "Lane_Assist_Data1",
+      "dbc_message": "Lane_Assist_Data1",
+      "direction": "TX",
+      "buffer": "0xFEBDF298",
+      "packer": "0x00048050",
+      "signals": [
+        {
+          "track2_fid": "IPMA.TX_3CA_ch0.F00",
+          "track2_name": "LaStatus3b_Hi_4A06",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "LkaActvStats_D2_Req",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00048050"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3CA_ch0.F01",
+          "track2_name": "LaStatus3b_Mid_4A05",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "LdwActvStats_D_Req",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00048050"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3CA_ch0.F02",
+          "track2_name": "LaStatus2b_Lo_4A04",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "LdwActvIntns_D_Req",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00048050"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3CA_ch0.F03",
+          "track2_name": "LaCurvature_No_Calc",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "medium",
+          "ford_alias": "LaCurvature_No_Calc",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00062d14"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3CA_ch0.F04",
+          "track2_name": "LaRefAng_No_Req",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "medium",
+          "ford_alias": "LaRefAng_No_Req",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x00062D60"
+          ],
+          "layout_functions": [
+            "FUN_00062d60"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3CA_ch0.F05",
+          "track2_name": "La_Flag_4A63",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "LaRampType_B_Req",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00048050"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_3CA_ch0.F06",
+          "track2_name": "La_Val2_4A07",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "LkaDrvOvrrd_D_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00048050"
+          ]
+        }
+      ],
+      "stock_table_dlc": 8
+    },
+    "IPMA.TX_18A_ch0": {
+      "track2_message": "ACCDATA_3",
+      "dbc_message": "ACCDATA_3",
+      "direction": "TX",
+      "buffer": "0xFEBDF4A8",
+      "packer": "0x0004777C",
+      "signals": [
+        {
+          "track2_fid": "IPMA.TX_18A_ch0.F00",
+          "track2_name": "Acc18A_Val3_49FF",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "FcwMsgTxt_D_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00062eac"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_18A_ch0.F01",
+          "track2_name": "Acc18A_Flag_4A5B",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": null,
+          "basis": "unresolved",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00062e5a"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_18A_ch0.F02",
+          "track2_name": "Acc18A_Val3_4A00",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": null,
+          "basis": "unresolved",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00062e02"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_18A_ch0.F03",
+          "track2_name": "Acc18A_Flag_4A47",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AccStopMde_B_Dsply",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00062db0"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_18A_ch0.F04",
+          "track2_name": "Acc18A_Flag_4A56",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "CmbbPostEvnt_B_Dsply",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0006313e"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_18A_ch0.F05",
+          "track2_name": "Acc18A_Flag_4A46",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": null,
+          "basis": "unresolved",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_000630ec"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_18A_ch0.F06",
+          "track2_name": "Acc18A_Flag_4A59",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "FcwMemStat_B_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0006309a"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_18A_ch0.F07",
+          "track2_name": "Acc18A_Flag_4A4D",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "CadsAlignIncplt_B_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00062ff6"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_18A_ch0.F08",
+          "track2_name": "Acc18A_Flag_4A58",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "FcwDeny_B_Dsply",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00062fa4"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_18A_ch0.F09",
+          "track2_name": "Acc18A_Flag_4A57",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "FcwAudioWarn_B_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00062f00"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_18A_ch0.F10",
+          "track2_name": "Acc18A_Flag_4A50",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "CadsRadrBlck_B_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00063330"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_18A_ch0.F11",
+          "track2_name": "Acc18A_Flag_4A5E",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": null,
+          "basis": "unresolved",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_000632de"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_18A_ch0.F12",
+          "track2_name": "Acc18A_Val2_49FE",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "FcwMemSens_D_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x00063286"
+          ],
+          "layout_functions": [
+            "FUN_00063286"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_18A_ch0.F13",
+          "track2_name": "Acc18A_Flag_4A43",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AccFllwMde_B_Dsply",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_000631e2"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_18A_ch0.F14",
+          "track2_name": "Acc18A_Val4_49EC",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AccMsgTxt_D2_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0006342a"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_18A_ch0.F15",
+          "track2_name": "Acc18A_Val4_49EE",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AccTrgDist2_D_Dsply",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x000633D4"
+          ],
+          "layout_functions": [
+            "FUN_000633d4"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_18A_ch0.F16",
+          "track2_name": "Acc18A_Val2_49EF",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AccWarn_D_Dsply",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_000635ca"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_18A_ch0.F17",
+          "track2_name": "Acc18A_Flag_4A5C",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "FdaMem_B_Stat",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00063578"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_18A_ch0.F18",
+          "track2_name": "Acc18A_Flag_4A44",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AccMemEnbl_B_RqDrv",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00063526"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_18A_ch0.F19",
+          "track2_name": "Acc18A_Flag_4A4A",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AccTGap_B_Dsply",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_000634d4"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_18A_ch0.F20",
+          "track2_name": "Acc18A_Val3_49ED",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AccTGap_D_Dsply",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x0006347E"
+          ],
+          "layout_functions": [
+            "FUN_0006347e"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_18A_ch0.F21",
+          "track2_name": "Acc18A_Flag_4A5A",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "FcwVisblWarn_B_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00063724"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_18A_ch0.F22",
+          "track2_name": "Acc18A_Val2_4A1C",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "IaccLamp_D_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x000636CC"
+          ],
+          "layout_functions": [
+            "FUN_000636cc"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_18A_ch0.F23",
+          "track2_name": "Acc18A_Val3_4A1D",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "Tja_D_Stat",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x00063674"
+          ],
+          "layout_functions": [
+            "FUN_00063674"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_18A_ch0.F24",
+          "track2_name": "Acc18A_Val2_x24",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AccStopStat_D_Dsply",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x0006361E"
+          ],
+          "layout_functions": [
+            "FUN_0006361e"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_18A_ch0.F25",
+          "track2_name": "Acc18A_Flag_4A4F",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": null,
+          "basis": "unresolved",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00063876"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_18A_ch0.F26",
+          "track2_name": "Acc18A_Flag_4A48",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AccStopRes_B_Dsply",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00063824"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_18A_ch0.F27",
+          "track2_name": "Acc18A_Val3_4A1F",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "TjaMsgTxt_D_Dsply",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x000637CC"
+          ],
+          "layout_functions": [
+            "FUN_000637cc"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_18A_ch0.F28",
+          "track2_name": "Acc18A_Val3_4A1E",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "TjaWarn_D_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x00063776"
+          ],
+          "layout_functions": [
+            "FUN_00063776"
+          ]
+        }
+      ],
+      "stock_table_dlc": 8
+    },
+    "IPMA.TX_187_ch0": {
+      "track2_message": "ACCDATA_2",
+      "dbc_message": "ACCDATA_2",
+      "direction": "TX",
+      "buffer": "0xFEBDF280",
+      "packer": "0x00047574",
+      "signals": [
+        {
+          "track2_fid": "IPMA.TX_187_ch0.F00",
+          "track2_name": "Acc187_Val8_49F6",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "CmbbBrkDecel_No_Cs",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00047574"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_187_ch0.F01",
+          "track2_name": "Acc187_Flag_4A52",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "CmbbBrkDecel_B_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00047574"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_187_ch0.F02",
+          "track2_name": "Acc187_Val2_49F4",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "CmbbBaSens_D_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00047574"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_187_ch0.F03",
+          "track2_name": "Acc187_A_Val",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "medium",
+          "ford_alias": "CmbbBrkDecel_A_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x000638C8"
+          ],
+          "layout_functions": [
+            "FUN_000638c8"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_187_ch0.F04",
+          "track2_name": "Acc187_Percent",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "medium",
+          "ford_alias": "HudDsplyIntns_No_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00047574"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_187_ch0.F05",
+          "track2_name": "Acc187_Flag_4A61",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "HudBlk3_B_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00047574"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_187_ch0.F06",
+          "track2_name": "Acc187_Val4_49F5",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "CmbbBrkDecel_No_Cnt",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00047574"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_187_ch0.F07",
+          "track2_name": "Acc187_Val2_49F7",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "CmbbBrkPrchg_D_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00047574"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_187_ch0.F08",
+          "track2_name": "Acc187_Val2_4A01",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "HudFlashRate_D_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00047574"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_187_ch0.F09",
+          "track2_name": "Acc187_Flag_4A60",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "HudBlk2_B_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00047574"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_187_ch0.F10",
+          "track2_name": "Acc187_Flag_4A5F",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "HudBlk1_B_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00047574"
+          ]
+        }
+      ],
+      "stock_table_dlc": 8,
+      "diagnostic_note": "Track 1 also has a Ch0 RX handle at the same buffer, 0xFEBDF280. A downstream acknowledgment is unproven."
+    },
+    "IPMA.TX_186_ch0": {
+      "track2_message": "ACCDATA",
+      "dbc_message": "ACCDATA",
+      "direction": "TX",
+      "buffer": "0xFEBDF278",
+      "packer": "0x000472CE",
+      "signals": [
+        {
+          "track2_fid": "IPMA.TX_186_ch0.F00",
+          "track2_name": "Acc186_Const_Bits6_7",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "medium",
+          "ford_alias": "AccAutoResum_D_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_000472ce"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_186_ch0.F01",
+          "track2_name": "AccBrkTot_A_Rq",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "medium",
+          "ford_alias": "AccBrkTot_A_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x00063918"
+          ],
+          "layout_functions": [
+            "FUN_00063918"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_186_ch0.F02",
+          "track2_name": "AccPrpl_A_Rq",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AccPrpl_A_Pred",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x00063968"
+          ],
+          "layout_functions": [
+            "FUN_00063968"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_186_ch0.F03",
+          "track2_name": "Acc186_Flag_4A41",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AccCancl_B_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_000472ce"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_186_ch0.F04",
+          "track2_name": "Acc186_Flag_4A40",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AccBrkPrkEl_B_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_000472ce"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_186_ch0.F05",
+          "track2_name": "Acc186_Flag_4A53",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "CmbbDeny_B_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_000472ce"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_186_ch0.F06",
+          "track2_name": "Acc186_Flag_4A49",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AccStopStat_B_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_000472ce"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_186_ch0.F07",
+          "track2_name": "Acc186_Flag_4A45",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AccResumEnbl_B_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_000472ce"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_186_ch0.F08",
+          "track2_name": "AccVeh_V_Trg",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AccVeh_V_Trg",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_000639b8"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_186_ch0.F09",
+          "track2_name": "Acc186_Flag_4A3E",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AccBrkDecel_B_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_000472ce"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_186_ch0.F10",
+          "track2_name": "Acc186_Flag_4A3F",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AccBrkPrchg_B_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_000472ce"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_186_ch0.F11",
+          "track2_name": "Acc186_Flag_4A42",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AccDeny_B_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_000472ce"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_186_ch0.F12",
+          "track2_name": "Acc186_Flag_4A54",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "CmbbEngTqMn_B_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_000472ce"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_186_ch0.F13",
+          "track2_name": "Acc186_Flag_4A55",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "CmbbOvrrd_B_RqDrv",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_000472ce"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_186_ch0.F14",
+          "track2_name": "Acc186_Flag_4A51",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "Cmbb_B_Enbl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_000472ce"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.TX_186_ch0.F15",
+          "track2_name": "AccPrpl_A_Pred",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AccPrpl_A_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x00063A02"
+          ],
+          "layout_functions": [
+            "FUN_00063a02"
+          ]
+        }
+      ],
+      "stock_table_dlc": 8
+    },
+    "IPMA.RX_416_ch0": {
+      "track2_message": "IPMA_RX_416_Status",
+      "dbc_message": "BrakeSysFeatures_2",
+      "direction": "RX",
+      "buffer": "0xFEBDF2D8",
+      "packer": null,
+      "signals": [
+        {
+          "track2_fid": "IPMA.RX_416_ch0.F00",
+          "track2_name": "IPMA_416_Flag_B1b7",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "TCMode",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00049a5e"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_416_ch0.F01",
+          "track2_name": "IPMA_416_Enum_B5_Lo5",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": null,
+          "basis": "unresolved",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00049a5e"
+          ]
+        }
+      ],
+      "stock_table_dlc": 6,
+      "stock_table_min_dlc": 6
+    },
+    "IPMA.RX_3CC_ch0": {
+      "track2_message": "IPMA_RX_3CC_Status",
+      "dbc_message": "Lane_Assist_Data3_FD1",
+      "direction": "RX",
+      "buffer": "0xFEBDF3B0",
+      "packer": null,
+      "signals": [
+        {
+          "track2_fid": "IPMA.RX_3CC_ch0.F00",
+          "track2_name": "IPMA_3CC_Flag_B7",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "LaHandsOff_B_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0004b7a6"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_3CC_ch0.F01",
+          "track2_name": "IPMA_3CC_Ok_B6",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "LaActDeny_B_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0004b7a6"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_3CC_ch0.F02",
+          "track2_name": "IPMA_3CC_Stat_B4_2b",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "LaActAvail_D_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0004b7a6"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_3CC_ch0.F03",
+          "track2_name": "IPMA_3CC_Flag_B3",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "TjaHandsOnCnfdnc_B_Est",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0004b7a6"
+          ]
+        }
+      ],
+      "stock_table_dlc": 1,
+      "stock_table_min_dlc": 1,
+      "diagnostic_note": "Host handle 24 has length 1; Ford reference message has eight bytes. The later read at 0xFEBDF3B6 in 0x0004B7A6 belongs to 0x417 byte 2."
+    },
+    "IPMA.RX_3C3_ch0": {
+      "track2_message": "IPMA_RX_3C3_Status",
+      "dbc_message": "BCM_Lamp_Stat_FD1",
+      "direction": "RX",
+      "buffer": "0xFEBDF370",
+      "packer": null,
+      "signals": [
+        {
+          "track2_fid": "IPMA.RX_3C3_ch0.F00",
+          "track2_name": "IPMA_3C3_Flag_B0b1",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "HeadLghtHiOn_B_Stat",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0004b26e"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_3C3_ch0.F01",
+          "track2_name": "IPMA_3C3_Stat_B1_Hi2",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "HeadLghtSwtch_D_Stat",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0004b26e"
+          ]
+        }
+      ],
+      "stock_table_dlc": 2,
+      "stock_table_min_dlc": 2
+    },
+    "IPMA.RX_334_ch0": {
+      "track2_message": "IPMA_RX_334_Status",
+      "dbc_message": "Adaptive_Headlamp_Stat",
+      "direction": "RX",
+      "buffer": "0xFEBDF38C",
+      "packer": null,
+      "signals": [
+        {
+          "track2_fid": "IPMA.RX_334_ch0.F00",
+          "track2_name": "IPMA_334_Flag_B4b1",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "HeadLghtDrvSide_B_Stat",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0004b26e"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_334_ch0.F01",
+          "track2_name": "IPMA_334_Status2_B6b4",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AhbStatGfhbFdbk_D_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0004b9aa"
+          ]
+        }
+      ],
+      "stock_table_dlc": 7,
+      "stock_table_min_dlc": 7
+    },
+    "IPMA.RX_230_ch0": {
+      "track2_message": "GearData_230",
+      "dbc_message": "TransGearData",
+      "direction": "RX",
+      "buffer": "0xFEBDF338",
+      "packer": null,
+      "signals": [
+        {
+          "track2_fid": "IPMA.RX_230_ch0.F00",
+          "track2_name": "GearPos_230_5b",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "medium",
+          "ford_alias": null,
+          "basis": "unresolved",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0004a81e"
+          ]
+        }
+      ],
+      "stock_table_dlc": 2,
+      "stock_table_min_dlc": 2
+    },
+    "IPMA.RX_217_ch0": {
+      "track2_message": "WheelSpeed_217",
+      "dbc_message": "WheelSpeed",
+      "direction": "RX",
+      "buffer": "0xFEBDF4A0",
+      "packer": null,
+      "signals": [
+        {
+          "track2_fid": "IPMA.RX_217_ch0.F00",
+          "track2_name": "WhlSpeed_FL_217",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "WhlFl_W_Meas",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x000607E0"
+          ],
+          "layout_functions": [
+            "FUN_000607e0"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_217_ch0.F01",
+          "track2_name": "WhlSpeed_FR_217",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "WhlFr_W_Meas",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x00060820"
+          ],
+          "layout_functions": [
+            "FUN_00060820"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_217_ch0.F02",
+          "track2_name": "WhlSpeed_RL_217",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "WhlRl_W_Meas",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x00060860"
+          ],
+          "layout_functions": [
+            "FUN_00060860"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_217_ch0.F03",
+          "track2_name": "WhlSpeed_RR_217",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "WhlRr_W_Meas",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x000608A0"
+          ],
+          "layout_functions": [
+            "FUN_000608a0"
+          ]
+        }
+      ],
+      "stock_table_dlc": 8,
+      "stock_table_min_dlc": 8
+    },
+    "IPMA.RX_213_ch0": {
+      "track2_message": "Status_213",
+      "dbc_message": "DesiredTorqBrk",
+      "direction": "RX",
+      "buffer": "0xFEBDF2D0",
+      "packer": null,
+      "signals": [
+        {
+          "track2_fid": "IPMA.RX_213_ch0.F00",
+          "track2_name": "Sig213_Flag_b23",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "StabCtlBrkActv_B_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00049a5e"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_213_ch0.F01",
+          "track2_name": "Sig213_Flag_b22",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AccStopActv_B_ActlBrk",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00049a5e"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_213_ch0.F02",
+          "track2_name": "Sig213_Flag_b31",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "TracCtlPtActv_B_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00049a5e"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_213_ch0.F03",
+          "track2_name": "Sig213_Enum2b_b27",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "VehStop_D_Stat",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00049a5e"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_213_ch0.F04",
+          "track2_name": "Sig213_Raw_b24_l3",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "PrkBrkStatus",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00049a5e"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_213_ch0.F05",
+          "track2_name": "Sig213_Flag_b39",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": null,
+          "basis": "unresolved",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00049a5e"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_213_ch0.F06",
+          "track2_name": "Sig213_Flag_b32",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AccDis_B_ActlEpb",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00049a5e"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_213_ch0.F07",
+          "track2_name": "Sig213_Flag_b45",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AbsActv_B_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00049a5e"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_213_ch0.F08",
+          "track2_name": "Sig213_Flag_b44",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AccBrkDis_B_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0004e3d2"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_213_ch0.F09",
+          "track2_name": "Sig213_Flag_b43",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AccBrkActv_B_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00049a5e"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_213_ch0.F10",
+          "track2_name": "Sig213_Flag_b42",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AccBrkDeny_B_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00049a5e"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_213_ch0.F11",
+          "track2_name": "Sig213_Scaled10",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "VehLongOvrGnd_A_Est",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x000608E0"
+          ],
+          "layout_functions": [
+            "FUN_000608e0"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_213_ch0.F12",
+          "track2_name": "Sig213_Flag_b63",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AccBrkWarm_B_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00049a5e"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_213_ch0.F13",
+          "track2_name": "Sig213_Flag_b62",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AccBrkTotTqMn_B_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00049a5e"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_213_ch0.F14",
+          "track2_name": "Sig213_Flag_b61",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AccBrkPrchgActv_B_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00049a5e"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_213_ch0.F15",
+          "track2_name": "Sig213_Flag_b60",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "CmbbDeny_B_ActlBrk",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00049a5e"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_213_ch0.F16",
+          "track2_name": "Sig213_Flag_b59",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "CmbbBrkPrchg_B_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00049a5e"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_213_ch0.F17",
+          "track2_name": "Sig213_Flag_b58",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "CmbbBrkDecel_B_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00049a5e"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_213_ch0.F18",
+          "track2_name": "Sig213_Flag_b57",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "CmbbBaSensInc_B_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00049a5e"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_213_ch0.F19",
+          "track2_name": "Sig213_Flag_b56",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "CmbbBrkDis_B_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_00049a5e"
+          ]
+        }
+      ],
+      "stock_table_dlc": 8,
+      "stock_table_min_dlc": 8
+    },
+    "IPMA.RX_204_ch0": {
+      "track2_message": "EngVehicleSpThrottle_204",
+      "dbc_message": "EngVehicleSpThrottle",
+      "direction": "RX",
+      "buffer": "0xFEBDF32C",
+      "packer": null,
+      "signals": [
+        {
+          "track2_fid": "IPMA.RX_204_ch0.F00",
+          "track2_name": "ApedPos_D_Qf",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "medium",
+          "ford_alias": "ApedPosPcActl_D_Qf",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0004a642"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_204_ch0.F01",
+          "track2_name": "ApedPosScal_Pc_Actl",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "medium",
+          "ford_alias": "ApedPos_Pc_ActlArb",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x00060920"
+          ],
+          "layout_functions": [
+            "FUN_00060920"
+          ]
+        }
+      ],
+      "stock_table_dlc": 3,
+      "stock_table_min_dlc": 3
+    },
+    "IPMA.RX_165_ch0": {
+      "track2_message": "EngBrakeData_165",
+      "dbc_message": "EngBrakeData",
+      "direction": "RX",
+      "buffer": "0xFEBDF320",
+      "packer": null,
+      "signals": [
+        {
+          "track2_fid": "IPMA.RX_165_ch0.F00",
+          "track2_name": "Sig165_Flag_b7",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "CmbbEngTqMn_B_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0004a518"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_165_ch0.F01",
+          "track2_name": "Sig165_Flag_b6",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "CcOvrrdActv_B_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0004a802"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_165_ch0.F02",
+          "track2_name": "Sig165_Field6b",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": null,
+          "basis": "unresolved",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0004a7a4"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_165_ch0.F03",
+          "track2_name": "Sig165_Enum3b",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "CcStat_D_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0004a7cc"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_165_ch0.F04",
+          "track2_name": "Sig165_Byte2",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "Veh_V_DsplyCcSet",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0004a518"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_165_ch0.F05",
+          "track2_name": "Sig165_Enum2b_b38",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AccStopMde_D_Rq",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0004a518"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_165_ch0.F06",
+          "track2_name": "Sig165_Flag_b41",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "PrplTqMnSat_B_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0004a518"
+          ]
+        }
+      ],
+      "stock_table_dlc": 6,
+      "stock_table_min_dlc": 6
+    },
+    "IPMA.RX_091_ch0": {
+      "track2_message": "Yaw_Data_091",
+      "dbc_message": "Yaw_Data_FD1",
+      "direction": "RX",
+      "buffer": "0xFEBDF340",
+      "packer": null,
+      "signals": [
+        {
+          "track2_fid": "IPMA.RX_091_ch0.F00",
+          "track2_name": "VehYaw_W_Actl",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "medium",
+          "ford_alias": "VehYaw_W_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x00060A9C"
+          ],
+          "layout_functions": [
+            "FUN_00060a9c"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_091_ch0.F01",
+          "track2_name": "VehYawWActl_D_Qf",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "medium",
+          "ford_alias": "VehYawWActl_D_Qf",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0004aeba"
+          ]
+        }
+      ],
+      "stock_table_dlc": 7,
+      "stock_table_min_dlc": 7
+    },
+    "IPMA.RX_083_ch0": {
+      "track2_message": "Status_083_Switches",
+      "dbc_message": "Steering_Data_FD1",
+      "direction": "RX",
+      "buffer": "0xFEBDE3C8",
+      "packer": null,
+      "signals": [
+        {
+          "track2_fid": "IPMA.RX_083_ch0.F00",
+          "track2_name": "Sig083_Field6b",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": null,
+          "basis": "unresolved",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0004b08a"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_083_ch0.F01",
+          "track2_name": "Sig083_Enum3b_b13",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "LghtAmb_D_Sns",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0004b08a"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_083_ch0.F02",
+          "track2_name": "Sig083_Flag_b12",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AccButtnGapDecPress",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0004b08a"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_083_ch0.F03",
+          "track2_name": "Sig083_Flag_b11",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "AccButtnGapIncPress",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0004b08a"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_083_ch0.F04",
+          "track2_name": "Sig083_Flag_b8",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "CcAslButtnCnclPress",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0004b08a"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_083_ch0.F05",
+          "track2_name": "Sig083_Enum2b_b22",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "LaSwtchPos_D_Stat",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0004b08a"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_083_ch0.F06",
+          "track2_name": "Sig083_Flag_b21",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "CcAslButtnCnclResPress",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0004b08a"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_083_ch0.F07",
+          "track2_name": "Sig083_Flag_b20",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "CcAslButtnDeny_B_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0004b23c"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_083_ch0.F08",
+          "track2_name": "Sig083_Flag_b31",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "CcAslButtnOnPress",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0004b08a"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_083_ch0.F09",
+          "track2_name": "Sig083_Flag_b29",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "CcAslButtnResIncPress",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0004b08a"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_083_ch0.F10",
+          "track2_name": "Sig083_Flag_b28",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "CcAslButtnSetDecPress",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0004b08a"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_083_ch0.F11",
+          "track2_name": "Sig083_Flag_b27",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "CcAslButtnSetIncPress",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0004b08a"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_083_ch0.F12",
+          "track2_name": "Sig083_Flag_b25",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "CcAsllButtnResPress",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0004b08a"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_083_ch0.F13",
+          "track2_name": "Sig083_Flag_b24",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "CcButtnOffPress",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0004b08a"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_083_ch0.F14",
+          "track2_name": "Sig083_Flag_b39",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "CcButtnOnOffCnclPress",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0004b08a"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_083_ch0.F15",
+          "track2_name": "Sig083_Flag_b38",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "CcButtnOnOffPress",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0004b08a"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_083_ch0.F16",
+          "track2_name": "Sig083_Flag_b37",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "CcButtnOnPress",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0004b08a"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_083_ch0.F17",
+          "track2_name": "Sig083_Enum5b_b32",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": null,
+          "basis": "unresolved",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0004b08a"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_083_ch0.F18",
+          "track2_name": "Sig083_Flag_b40",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "TjaButtnOnOffPress",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0004b08a"
+          ]
+        }
+      ],
+      "stock_table_dlc": 6,
+      "stock_table_min_dlc": 6
+    },
+    "IPMA.RX_07E_ch0": {
+      "track2_message": "Sig_07E_Scaled16",
+      "dbc_message": "SteeringPinion_Data",
+      "direction": "RX",
+      "buffer": "0xFEBDF3B8",
+      "packer": null,
+      "signals": [
+        {
+          "track2_fid": "IPMA.RX_07E_ch0.F00",
+          "track2_name": "Sig07E_Scaled16",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "StePinRelInit_An_Sns",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x00060B14"
+          ],
+          "layout_functions": [
+            "FUN_00060b14"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_07E_ch0.F01",
+          "track2_name": "Sig07E_Raw15",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "StePinComp_An_Est",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x00060B50"
+          ],
+          "layout_functions": [
+            "FUN_00060b50"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_07E_ch0.F02",
+          "track2_name": "Sig07E_Qf",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "StePinCompAnEst_D_Qf",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [],
+          "layout_functions": [
+            "FUN_0004b7a6"
+          ]
+        }
+      ],
+      "stock_table_dlc": 6,
+      "stock_table_min_dlc": 6
+    },
+    "IPMA.RX_077_ch0": {
+      "track2_message": "VehSpeed_077",
+      "dbc_message": "BrakeSnData_3",
+      "direction": "RX",
+      "buffer": "0xFEBDFBAC",
+      "packer": null,
+      "signals": [
+        {
+          "track2_fid": "IPMA.RX_077_ch0.F00",
+          "track2_name": "VehSpeed_V_077",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "medium",
+          "ford_alias": "VehOverGnd_V_Est",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x00060BD0"
+          ],
+          "layout_functions": [
+            "FUN_00060bd0"
+          ]
+        },
+        {
+          "track2_fid": "IPMA.RX_077_ch0.F01",
+          "track2_name": "Sig077_Scaled12",
+          "track2_layout_confidence": "machine-verified",
+          "track2_semantic_confidence": "low",
+          "ford_alias": "VehYawComp_W_Actl",
+          "basis": "unique same-generation DBC occupied-bit match",
+          "accessor_matches": [
+            "0x00060C0C"
+          ],
+          "layout_functions": [
+            "FUN_00060c0c"
+          ]
+        }
+      ],
+      "stock_table_dlc": 4,
+      "stock_table_min_dlc": 4
+    }
+  },
+  "related_frames": {
+    "IPMA.TX_3D0_ch0": "Suspension road preview",
+    "IPMA.TX_3E5_ch0": "CCM personality/status published by IPMA"
+  },
+  "scheduler": [
+    {
+      "task": 0,
+      "entry": "0x0002F0E8",
+      "initial_ticks": null,
+      "period_ticks": null
+    },
+    {
+      "task": 1,
+      "entry": "0x0002F0F8",
+      "initial_ticks": 5000,
+      "period_ticks": 5000
+    },
+    {
+      "task": 2,
+      "entry": "0x0002F6BA",
+      "initial_ticks": 1000,
+      "period_ticks": 1000
+    },
+    {
+      "task": 3,
+      "entry": "0x0002F6A2",
+      "initial_ticks": 100,
+      "period_ticks": 100
+    },
+    {
+      "task": 4,
+      "entry": "0x0002F634",
+      "initial_ticks": 50,
+      "period_ticks": 100
+    },
+    {
+      "task": 5,
+      "entry": "0x0002F58E",
+      "initial_ticks": 50,
+      "period_ticks": 50
+    },
+    {
+      "task": 6,
+      "entry": "0x0002F55C",
+      "initial_ticks": 50,
+      "period_ticks": 50
+    },
+    {
+      "task": 7,
+      "entry": "0x0002F526",
+      "initial_ticks": 50,
+      "period_ticks": 50
+    },
+    {
+      "task": 8,
+      "entry": "0x0002F3A8",
+      "initial_ticks": 25,
+      "period_ticks": 25
+    },
+    {
+      "task": 9,
+      "entry": "0x0002F34E",
+      "initial_ticks": 25,
+      "period_ticks": 25
+    },
+    {
+      "task": 10,
+      "entry": "0x0002F31A",
+      "initial_ticks": 25,
+      "period_ticks": 25
+    },
+    {
+      "task": 11,
+      "entry": "0x0002F2EE",
+      "initial_ticks": 25,
+      "period_ticks": 25
+    },
+    {
+      "task": 12,
+      "entry": "0x0002F2C2",
+      "initial_ticks": 25,
+      "period_ticks": 25
+    },
+    {
+      "task": 13,
+      "entry": "0x0002F296",
+      "initial_ticks": 25,
+      "period_ticks": 25
+    },
+    {
+      "task": 14,
+      "entry": "0x0002F26A",
+      "initial_ticks": 25,
+      "period_ticks": 25
+    },
+    {
+      "task": 15,
+      "entry": "0x0002F23E",
+      "initial_ticks": 25,
+      "period_ticks": 25
+    },
+    {
+      "task": 16,
+      "entry": "0x0002F1F4",
+      "initial_ticks": 25,
+      "period_ticks": 25
+    },
+    {
+      "task": 17,
+      "entry": "0x0002F19A",
+      "initial_ticks": 25,
+      "period_ticks": 25
+    },
+    {
+      "task": 18,
+      "entry": "0x0002F4F6",
+      "initial_ticks": 25,
+      "period_ticks": 25
+    },
+    {
+      "task": 19,
+      "entry": "0x0002F50E",
+      "initial_ticks": 25,
+      "period_ticks": 25
+    },
+    {
+      "task": 20,
+      "entry": "0x0002F3E8",
+      "initial_ticks": 20,
+      "period_ticks": 20
+    },
+    {
+      "task": 21,
+      "entry": "0x0002F4E2",
+      "initial_ticks": 20,
+      "period_ticks": 20
+    },
+    {
+      "task": 22,
+      "entry": "0x0002F41C",
+      "initial_ticks": 20,
+      "period_ticks": 20
+    },
+    {
+      "task": 23,
+      "entry": "0x0002F3D0",
+      "initial_ticks": 10,
+      "period_ticks": 10
+    },
+    {
+      "task": 24,
+      "entry": "0x0002F3BC",
+      "initial_ticks": 10,
+      "period_ticks": 10
+    },
+    {
+      "task": 25,
+      "entry": "0x0002F404",
+      "initial_ticks": 5,
+      "period_ticks": 5
+    },
+    {
+      "task": 26,
+      "entry": "0x0002F0FC",
+      "initial_ticks": 5,
+      "period_ticks": 5
+    },
+    {
+      "task": 27,
+      "entry": "0x0002F134",
+      "initial_ticks": 5,
+      "period_ticks": 5
+    },
+    {
+      "task": 28,
+      "entry": "0x0002F118",
+      "initial_ticks": 5,
+      "period_ticks": 5
+    }
+  ],
+  "eyeq": {
+    "host_payload_readers": {
+      "Vis_Light_Sensor_Data": {
+        "reader": "0x00055854",
+        "snapshot": "0xFEBE7FF4",
+        "bytes": 744,
+        "diagnostic_id": "0x1c",
+        "dispatcher": "0x0005539C",
+        "receive_case": "0xE1"
+      },
+      "Vis_Road_Data": {
+        "reader": "0x000558C0",
+        "snapshot": "0xFEBE82DC",
+        "bytes": 508,
+        "diagnostic_id": "0x1b",
+        "dispatcher": "0x0005539C",
+        "receive_case": "0xE0"
+      },
+      "Vis_Traffic_Signs": {
+        "reader": "0x00055B40",
+        "snapshot": "0xFEBE854C",
+        "bytes": 384,
+        "diagnostic_id": "0x1d",
+        "dispatcher": "0x0005539C",
+        "receive_case": "0xE2"
+      },
+      "Selected_Targets": {
+        "reader": "0x00055C84",
+        "snapshot": "0xFEBE8A1C",
+        "bytes": 1188,
+        "diagnostic_id": "0x20",
+        "dispatcher": "0x0005539C",
+        "receive_case": "0xE5"
+      },
+      "Fused_Ped_Object": {
+        "reader": "0x00055CF0",
+        "snapshot": "0xFEBE8EC0",
+        "bytes": 456,
+        "diagnostic_id": "0x21",
+        "dispatcher": "0x0005539C",
+        "receive_case": "0xE6"
+      }
+    },
+    "default_age_table": {
+      "IPC Msg Begin": 65535,
+      "VFP Boot": 65535,
+      "Base Diag Status": 150,
+      "App Diag Status": 150,
+      "Vis Spc": 110,
+      "Vis Tac": 110,
+      "App Diag Status2": 150,
+      "Vis Road Data": 180,
+      "Vis Light Sensor Data": 180,
+      "Vis Traffic Signs": 180,
+      "Vis Function": 180,
+      "Vis Object": 180,
+      "Selected Targets": 150,
+      "Fused PED Objects": 150,
+      "Vehicle Signals Compens": 180,
+      "Vision SPP Data": 180,
+      "Vision SRP": 180,
+      "Vision Barrier Data": 180
+    },
+    "age_unit": "monitor counts; table values may change with configuration",
+    "monitor": "0x0005079C",
+    "radar_ingress": {
+      "rh850_ch1_handles": [
+        "0x100",
+        "0x101",
+        "0x171",
+        "0x201",
+        "0x76C"
+      ],
+      "eyeq_sensor": "CADS4radarShmem",
+      "eyeq_va": "0xC6A81748",
+      "sensor_name_reference_va": "0xC67824C0",
+      "tracklet_record": "cads4_two_radar_tracklet_info_s",
+      "producer": null,
+      "physical_channel": null,
+      "eyeq_zlib_chunk_file_offsets": [
+        "0x80174",
+        "0x7DF2F4",
+        "0x10BABB4",
+        "0x1624634"
+      ],
+      "tracklet_type_elf_file_offset": "0x35060A0"
+    }
+  },
+  "asbuilt": {
+    "DE00": {
+      "wire_bytes": 23,
+      "read_handler": "0x3F8A2",
+      "record": 1,
+      "mirror_base": "0xFEBE31E0",
+      "mirror_description": "Decoded copy in block 1. Selected fields listed separately.",
+      "runtime_feature_effect": "unresolved unless explicitly cited",
+      "named_fields": {
+        "DistAlert": {
+          "wire_start_bit_msb_first": 16,
+          "width": 2,
+          "firmware_name": "LROS_ModuleCfgDistAlert",
+          "record_offset": "0x33",
+          "mirror_address": "0xFEBE3213",
+          "source": "0x0003F8A2 relative to local copy at stack_88; wire bit 0 is byte 0 MSB"
+        },
+        "HighBeam": {
+          "wire_start_bit_msb_first": 20,
+          "width": 2,
+          "firmware_name": "LROS_ModuleCfgHighBeam",
+          "record_offset": "0x41",
+          "mirror_address": "0xFEBE3221",
+          "source": "0x0003F8A2 relative to local copy at stack_88; wire bit 0 is byte 0 MSB"
+        },
+        "LKS": {
+          "wire_start_bit_msb_first": 22,
+          "width": 3,
+          "firmware_name": "LROS_ModuleCfgLKS",
+          "record_offset": "0x42",
+          "mirror_address": "0xFEBE3222",
+          "source": "0x0003F8A2 relative to local copy at stack_88; wire bit 0 is byte 0 MSB"
+        },
+        "TSRMode": {
+          "wire_start_bit_msb_first": 27,
+          "width": 2,
+          "firmware_name": "LROS_ModuleCfgTSRMode",
+          "record_offset": "0x44",
+          "mirror_address": "0xFEBE3224",
+          "source": "0x0003F8A2 relative to local copy at stack_88; wire bit 0 is byte 0 MSB"
+        },
+        "PCAType": {
+          "wire_start_bit_msb_first": 34,
+          "width": 2,
+          "firmware_name": "LROS_ModuleCfgPCAType",
+          "record_offset": "0x47",
+          "mirror_address": "0xFEBE3227",
+          "source": "0x0003F8A2 relative to local copy at stack_88; wire bit 0 is byte 0 MSB"
+        },
+        "ACCType": {
+          "wire_start_bit_msb_first": 36,
+          "width": 2,
+          "firmware_name": "LROS_ModuleCfgACCType",
+          "record_offset": "0x48",
+          "mirror_address": "0xFEBE3228",
+          "source": "0x0003F8A2 relative to local copy at stack_88; wire bit 0 is byte 0 MSB"
+        },
+        "Region": {
+          "wire_start_bit_msb_first": 40,
+          "width": 4,
+          "firmware_name": "KAM_LROS_ModuleCfgRegion_V",
+          "record_offset": "0x4a",
+          "mirror_address": "0xFEBE322A",
+          "source": "0x0003F8A2 relative to local copy at stack_88; wire bit 0 is byte 0 MSB"
+        },
+        "VehicleType": {
+          "wire_start_bit_msb_first": 44,
+          "width": 8,
+          "firmware_name": "KAM_LROS_ModuleCfgVehicleType_V",
+          "record_offset": "0x4b",
+          "mirror_address": "0xFEBE322B",
+          "source": "0x0003F8A2 relative to local copy at stack_88; wire bit 0 is byte 0 MSB"
+        }
+      }
+    },
+    "DE01": {
+      "wire_bytes": 50,
+      "read_handler": "0x3FB82",
+      "record": 3,
+      "mirror_base": "0xFEBE3B88",
+      "mirror_description": "Five floats at +0x2C through +0x3F and additional bitfields.",
+      "runtime_feature_effect": "unresolved unless explicitly cited"
+    },
+    "DE02": {
+      "wire_bytes": 50,
+      "read_handler": "0x40256",
+      "record": 3,
+      "mirror_base": "0xFEBE3B88",
+      "mirror_description": "Ten floats at +0x04 through +0x2B.",
+      "runtime_feature_effect": "unresolved unless explicitly cited"
+    },
+    "DE03": {
+      "wire_bytes": 10,
+      "read_handler": "0x404DA",
+      "record": 3,
+      "mirror_base": "0xFEBE3B88",
+      "mirror_description": "Two bytes at +0x40 and +0x41 with further packed fields.",
+      "runtime_feature_effect": "unresolved unless explicitly cited"
+    },
+    "DE04": {
+      "wire_bytes": 8,
+      "read_handler": "0x405B6",
+      "record": 1,
+      "mirror_base": "0xFEBE31E0",
+      "mirror_description": "Two 11-bit quantities stored within +0x08 through +0x0B.",
+      "runtime_feature_effect": "unresolved unless explicitly cited"
+    }
+  },
+  "track4_blocks": {
+    "BLK_01": {
+      "flash_start": "0x002A808C",
+      "ram_start": "0xFEF00130",
+      "size_bytes": 744,
+      "track4_interpretation": "Vehicle-Variant Corridor Width, Sensor-Fusion Target Quality & ACC/AEB 3-Target Object Selection",
+      "cited_functions": [
+        "FUN_0009c0de (loader)",
+        "FUN_00026bb2",
+        "FUN_000b0966",
+        "FUN_000bbf74",
+        "FUN_000bdece",
+        "FUN_000c0ef2",
+        "FUN_000cbd42"
+      ]
+    },
+    "BLK_02": {
+      "flash_start": "0x002AA36C",
+      "ram_start": "0xFEF00418",
+      "size_bytes": 9764,
+      "track4_interpretation": "ACC (Adaptive Cruise Control) Longitudinal Regulation, Cut-in/Following, Headway & Curve-Speed Controller",
+      "cited_functions": [
+        "FUN_000cc980",
+        "FUN_000cd110",
+        "FUN_000ce330",
+        "FUN_000d9bd0",
+        "FUN_000db862",
+        "FUN_000dd2d8",
+        "FUN_000df3ea",
+        "FUN_000dfcc0"
+      ]
+    },
+    "BLK_03": {
+      "flash_start": "0x002AC990",
+      "ram_start": null,
+      "size_bytes": 29252,
+      "track4_interpretation": "Flash-Only ACC 3D Braking/Accel Command Maps, Speed-Dependent Time-Headway 2D Table & Jerk Rate Limit Grids",
+      "cited_functions": [
+        "FUN_000dd2d8",
+        "FUN_000ddae4",
+        "FUN_000df3ea",
+        "FUN_000dfe8a",
+        "FUN_000ec3dc",
+        "FUN_000ebe26"
+      ]
+    },
+    "BLK_04": {
+      "flash_start": "0x002B3BD4",
+      "ram_start": "0xFEF02A3C",
+      "size_bytes": 100,
+      "track4_interpretation": "ACC / AEB Longitudinal Decel Ramp Limits & Discrete Gap Headway Preset Table",
+      "cited_functions": [
+        "FUN_000e0690 (ACC/cut-in envelope)",
+        "FUN_000e08b0",
+        "0x000E0B9E (ref to LUT 0x1E834)"
+      ]
+    },
+    "BLK_05": {
+      "flash_start": "0x002B3C38",
+      "ram_start": "0xFEF02AA0",
+      "size_bytes": 128,
+      "track4_interpretation": "ACC / AEB Master Output Arbitrator & CAN Multiplexer (writes 0xFEBD83A8..0xFEBD84CF)",
+      "cited_functions": [
+        "FUN_00026bb2 (task 5)",
+        "FUN_000e11cc",
+        "FUN_000e2462"
+      ]
+    },
+    "BLK_06": {
+      "flash_start": "0x002B3CB8",
+      "ram_start": "0xFEF02B20",
+      "size_bytes": 432,
+      "track4_interpretation": "ACC / AEB Braking State Machine, Decel Tier Limits & Stop&Go Standstill Hold",
+      "cited_functions": [
+        "FUN_000e2f0e",
+        "FUN_000e4574",
+        "FUN_000e487a"
+      ]
+    },
+    "BLK_07": {
+      "flash_start": "0x002B3E68",
+      "ram_start": "0xFEF02CD0",
+      "size_bytes": 192,
+      "track4_interpretation": "Driver Override & Dynamic Inhibit Detection (Throttle Pedal, Steer Angle/Rate/Torque, Lat Accel, Speed)",
+      "cited_functions": [
+        "FUN_000e59ac",
+        "FUN_000e59d0",
+        "FUN_000e5fa4",
+        "FUN_000e6396",
+        "FUN_000e6582",
+        "FUN_000e66e0"
+      ]
+    },
+    "BLK_08": {
+      "flash_start": "0x002B3F28",
+      "ram_start": "0xFEF02D90",
+      "size_bytes": 364,
+      "track4_interpretation": "ACC / AEB System Availability, Pre-Condition & Fault/Inhibit Bitmask Supervisor",
+      "cited_functions": [
+        "FUN_000e68d6",
+        "FUN_000e7b04",
+        "FUN_000e98f4",
+        "FUN_000ea34e"
+      ]
+    },
+    "BLK_10": {
+      "flash_start": "0x002B4164",
+      "ram_start": "0xFEF02FC0",
+      "size_bytes": 2636,
+      "track4_interpretation": "LKA / LDW / LCA Lateral Lane Keeping, Departure Thresholds & Steering Assist Envelope",
+      "cited_functions": [
+        "FUN_0009ca48 (4-profile loader)",
+        "FUN_00106702",
+        "FUN_001078b0",
+        "FUN_00107f1a",
+        "FUN_00109298",
+        "FUN_0010b786",
+        "FUN_0010f876",
+        "FUN_0011b67c"
+      ]
+    },
+    "BLK_14": {
+      "flash_start": "0x002B72A0",
+      "ram_start": "0xFEF04218",
+      "size_bytes": 60,
+      "track4_interpretation": "Target Track Persistence & Multi-Hypothesis Collision Debounce",
+      "cited_functions": [
+        "FUN_000f489a",
+        "FUN_000f5f0e",
+        "FUN_000f685e",
+        "FUN_000f7dbe"
+      ]
+    },
+    "BLK_16": {
+      "flash_start": "0x002B7344",
+      "ram_start": "0xFEF042BC",
+      "size_bytes": 128,
+      "track4_interpretation": "AEB / FCW Collision TTC & Predicted Lateral Miss Assessor",
+      "cited_functions": [
+        "FUN_000f332c",
+        "FUN_000f3492",
+        "FUN_000fb072",
+        "FUN_000fb4ba"
+      ]
+    },
+    "BLK_17": {
+      "flash_start": "0x002B73C4",
+      "ram_start": "0xFEF0433C",
+      "size_bytes": 924,
+      "track4_interpretation": "FCW / AEB Warning Activation Grids, Stopping Distance Curve & Sensitivity Selection",
+      "cited_functions": [
+        "FUN_000fbc58",
+        "FUN_000fbc90",
+        "FUN_000fbeb8",
+        "FUN_000fc426"
+      ]
+    },
+    "BLK_18": {
+      "flash_start": "0x002B7760",
+      "ram_start": "0xFEF046D8",
+      "size_bytes": 1120,
+      "track4_interpretation": "AEB / FCW (Autonomous Emergency Braking / Forward Collision Warning) Dual-Channel Target Kinematics & Distance/TTC Margins",
+      "cited_functions": [
+        "FUN_000fc506",
+        "FUN_000ff696"
+      ]
+    },
+    "BLK_19": {
+      "flash_start": "0x002B7BC0",
+      "ram_start": "0xFEF04B38",
+      "size_bytes": 1112,
+      "track4_interpretation": "AEB / FCW Deceleration Stages (Pre-Fill / Partial / Full AEB) & Ego-Motion Inhibit",
+      "cited_functions": [
+        "FUN_000ffa1c",
+        "FUN_001026de"
+      ]
+    },
+    "BLK_20": {
+      "flash_start": "0x002B8018",
+      "ram_start": "0xFEF04F90",
+      "size_bytes": 180,
+      "track4_interpretation": "AEB / Pre-Collision Target Classification & Confidence Weighting",
+      "cited_functions": [
+        "FUN_00102824"
+      ]
+    },
+    "BLK_21": {
+      "flash_start": "0x002B80CC",
+      "ram_start": "0xFEF05044",
+      "size_bytes": 104,
+      "track4_interpretation": "TSR (Traffic Sign Recognition) Sign Type Validation, Conditional Rules & Cancel Timer",
+      "cited_functions": [
+        "FUN_0011bb80"
+      ]
+    },
+    "BLK_22": {
+      "flash_start": "0x002B8134",
+      "ram_start": "0xFEF050AC",
+      "size_bytes": 44,
+      "track4_interpretation": "TSR Persistence State Machine & HMI Output Marshaling",
+      "cited_functions": [
+        "FUN_0011ff40"
+      ]
+    },
+    "BLK_23": {
+      "flash_start": "0x002B8160",
+      "ram_start": "0xFEF050D8",
+      "size_bytes": 716,
+      "track4_interpretation": "LKA / LCA Lateral Control Intervention Gates, Driver Override & Speed/Curvature Limits",
+      "cited_functions": [
+        "FUN_00125508",
+        "FUN_00128648"
+      ]
+    },
+    "BLK_24": {
+      "flash_start": "0x002B842C",
+      "ram_start": "0xFEF053A4",
+      "size_bytes": 984,
+      "track4_interpretation": "LKA / LCA TLC Corridor Envelope, Lateral Acceleration/Jerk Limits & Intervention Debounce",
+      "cited_functions": [
+        "FUN_00124f9c",
+        "FUN_0012ff6a"
+      ]
+    },
+    "BLK_25": {
+      "flash_start": "0x002B8804",
+      "ram_start": "0xFEF0577C",
+      "size_bytes": 360,
+      "track4_interpretation": "LKA / LCA Mode Arbitration & Hands-On / Winding-Road Distance Integrator",
+      "cited_functions": [
+        "FUN_0012993a",
+        "FUN_0012cc82"
+      ]
+    },
+    "BLK_26": {
+      "flash_start": "0x002B896C",
+      "ram_start": "0xFEF058E4",
+      "size_bytes": 140,
+      "track4_interpretation": "LKA / LCA Predicted Corridor, Turn-Radius & Steering-Torque Inhibition Gate",
+      "cited_functions": [
+        "FUN_00139706"
+      ]
+    },
+    "BLK_27": {
+      "flash_start": "0x002B8A04",
+      "ram_start": "0xFEF05970",
+      "size_bytes": 2988,
+      "track4_interpretation": "AHB / Glare-Free High Beam Regional & Variant Matrix (8 x 0xBAC records)",
+      "cited_functions": [
+        "FUN_001403c6",
+        "FUN_00157830",
+        "FUN_0015f966"
+      ]
+    },
+    "BLK_28": {
+      "flash_start": "0x002BE764",
+      "ram_start": "0xFEF0651C",
+      "size_bytes": 484,
+      "track4_interpretation": "IACC / ISA / Speed Limiter Speed Gates, Unit Conversion & Speed Sign Fusion",
+      "cited_functions": [
+        "FUN_001039c0",
+        "FUN_00105d5a"
+      ]
+    },
+    "BLK_29": {
+      "flash_start": "0x002BE948",
+      "ram_start": "0xFEF06700",
+      "size_bytes": 1840,
+      "track4_interpretation": "LCA / TJA Lateral Path 4-State Kalman Filter & Speed-Scheduled Gain Tracker",
+      "cited_functions": [
+        "FUN_001305da",
+        "FUN_001389e8"
+      ]
+    },
+    "BLK_30": {
+      "flash_start": "0x002BF078",
+      "ram_start": "0xFEF06E30",
+      "size_bytes": 264,
+      "track4_interpretation": "Glare-Free High Beam / Light-Source Zone Arbitrator (6-slot object marshaling)",
+      "cited_functions": [
+        "FUN_0016049c",
+        "FUN_00167656"
+      ]
+    }
+  },
+  "ipma_diagnostic_catalog": {
+    "C1001-54": {
+      "label": "Camera - missing calibration",
+      "rom_row": "0x13D78",
+      "monitor": "0x386A6"
+    },
+    "C1001-78": {
+      "label": "Camera - alignment/adjustment incorrect",
+      "rom_row": "0x13D90",
+      "monitor": "0x3971E"
+    },
+    "C1001-97": {
+      "label": "Camera - obstructed/blocked",
+      "rom_row": "0x13DA8",
+      "monitor": "0x3A28A"
+    },
+    "C1001-98": {
+      "label": "Camera - over temperature",
+      "rom_row": "0x13DC0",
+      "monitor": "0x3A1D8"
+    },
+    "C1A67-08": {
+      "label": "Forward looking sensor - bus signal/message failure",
+      "rom_row": "0x13DD8",
+      "monitor": "0x396DE"
+    },
+    "B120C-11": {
+      "label": "Camera heater - circuit short to ground",
+      "rom_row": "0x13DF0",
+      "monitor": "0x3A30C"
+    },
+    "B120C-13": {
+      "label": "Camera heater - circuit open",
+      "rom_row": "0x13E08",
+      "monitor": "0x39524"
+    },
+    "B13A6-14": {
+      "label": "circuit short to ground or open",
+      "rom_row": "0x13E20",
+      "monitor": "0x39566"
+    },
+    "U0100-00": {
+      "label": "Lost comm with PCM",
+      "rom_row": "0x13E38",
+      "monitor": "0x391C0"
+    },
+    "U0101-00": {
+      "label": "Lost comm with TCM",
+      "rom_row": "0x13E50",
+      "monitor": "0x386B2"
+    },
+    "U0103-00": {
+      "label": "Lost comm with GSM",
+      "rom_row": "0x13E68",
+      "monitor": "0x387C4"
+    },
+    "U0121-00": {
+      "label": "Lost comm with ABS",
+      "rom_row": "0x13E80",
+      "monitor": "0x38CE0"
+    },
+    "U0122-00": {
+      "label": "Lost comm with VDM",
+      "rom_row": "0x13E98",
+      "monitor": "0x38806"
+    },
+    "U0130-00": {
+      "label": "Lost comm with SASM",
+      "rom_row": "0x13EB0",
+      "monitor": "0x3BC5E"
+    },
+    "U0131-00": {
+      "label": "Lost comm with PSCM",
+      "rom_row": "0x13EC8",
+      "monitor": "0x38B10"
+    },
+    "U0140-00": {
+      "label": "Lost comm with BCM",
+      "rom_row": "0x13EE0",
+      "monitor": "0x38B52"
+    },
+    "U0151-00": {
+      "label": "Lost comm with RCM",
+      "rom_row": "0x13EF8",
+      "monitor": "0x38982"
+    },
+    "U0155-00": {
+      "label": "Lost comm with IPC",
+      "rom_row": "0x13F10",
+      "monitor": "0x38900"
+    },
+    "U0158-00": {
+      "label": "Lost comm with HUD",
+      "rom_row": "0x13F28",
+      "monitor": "0x38A64"
+    },
+    "U0212-00": {
+      "label": "Lost comm with SCCM",
+      "rom_row": "0x13F40",
+      "monitor": "0x38ACE"
+    },
+    "U0232-00": {
+      "label": "Lost comm with SODL",
+      "rom_row": "0x13F58",
+      "monitor": "0x38BEC"
+    },
+    "U0233-00": {
+      "label": "Lost comm with SODR",
+      "rom_row": "0x13F70",
+      "monitor": "0x3BBDA"
+    },
+    "U0252-00": {
+      "label": "Lost comm with TRM",
+      "rom_row": "0x13F88",
+      "monitor": "0x3BC1C"
+    },
+    "U0253-00": {
+      "label": "Lost comm with APIM",
+      "rom_row": "0x13FA0",
+      "monitor": "0x3BB98"
+    },
+    "U0401-86": {
+      "label": "Invalid data from PCM",
+      "rom_row": "0x13FB8",
+      "monitor": "0x38C9E"
+    },
+    "U0402-86": {
+      "label": "Invalid data from TCM",
+      "rom_row": "0x13FD0",
+      "monitor": "0x38D22"
+    },
+    "U0404-86": {
+      "label": "Invalid data from GSM",
+      "rom_row": "0x13FE8",
+      "monitor": "0x38E7A"
+    },
+    "U0405-64": {
+      "label": "Invalid data from CCM (radar) - plausibility",
+      "rom_row": "0x14000",
+      "monitor": "0x39244"
+    },
+    "U0416-86": {
+      "label": "Invalid data from VDM",
+      "rom_row": "0x14018",
+      "monitor": "0x3A3A4"
+    },
+    "U0418-86": {
+      "label": "Invalid data from ABS",
+      "rom_row": "0x14030",
+      "monitor": "0x3BAD2"
+    },
+    "U0419-86": {
+      "label": "Invalid data from SASM",
+      "rom_row": "0x14048",
+      "monitor": "0x38E86"
+    },
+    "U0420-86": {
+      "label": "Invalid data from PSCM",
+      "rom_row": "0x14060",
+      "monitor": "0x3917E"
+    },
+    "U0422-82": {
+      "label": "Invalid data from BCM - counter",
+      "rom_row": "0x14078",
+      "monitor": "0x3A41C"
+    },
+    "U0423-82": {
+      "label": "Invalid data from IPC - counter",
+      "rom_row": "0x14090",
+      "monitor": "0x3BD4A"
+    },
+    "U0423-86": {
+      "label": "Invalid data from IPC",
+      "rom_row": "0x140A8",
+      "monitor": "0x39114"
+    },
+    "U0429-86": {
+      "label": "Invalid data from SCCM",
+      "rom_row": "0x140C0",
+      "monitor": "0x39380"
+    },
+    "U0452-86": {
+      "label": "Invalid data from RCM",
+      "rom_row": "0x140D8",
+      "monitor": "0x38FC8"
+    },
+    "U0533-86": {
+      "label": "Invalid data from SODL",
+      "rom_row": "0x140F0",
+      "monitor": "0x39062"
+    },
+    "U0534-86": {
+      "label": "Invalid data from SODR",
+      "rom_row": "0x14108",
+      "monitor": "0x3BB14"
+    },
+    "U1000-11": {
+      "label": "Internal (short to ground) - config/power",
+      "rom_row": "0x14120",
+      "monitor": "0x3BB56"
+    },
+    "U2018-51": {
+      "label": "Not programmed",
+      "rom_row": "0x14138",
+      "monitor": "0x395A8"
+    },
+    "U2100-00": {
+      "label": "Initial configuration not complete",
+      "rom_row": "0x14150",
+      "monitor": "0x395E8"
+    },
+    "U2101-64": {
+      "label": "Configuration signal plausibility",
+      "rom_row": "0x14168",
+      "monitor": "0x39488"
+    },
+    "U2300-55": {
+      "label": "Central configuration not configured",
+      "rom_row": "0x14180",
+      "monitor": "0x394D6"
+    },
+    "U2300-64": {
+      "label": "Central configuration plausibility",
+      "rom_row": "0x14198",
+      "monitor": "0x393C2"
+    },
+    "U3000-41": {
+      "label": "Control module - general checksum failure",
+      "rom_row": "0x141B0",
+      "monitor": "0x39410"
+    },
+    "U3000-42": {
+      "label": "Control module - general memory failure",
+      "rom_row": "0x141C8",
+      "monitor": "0x39760"
+    },
+    "U3000-44": {
+      "label": "Control module - data memory failure",
+      "rom_row": "0x141E0",
+      "monitor": "0x3983A"
+    },
+    "U3000-49": {
+      "label": "Control module - internal electronic failure",
+      "rom_row": "0x141F8",
+      "monitor": "0x399A0"
+    },
+    "U3000-64": {
+      "label": "Control module - signal plausibility",
+      "rom_row": "0x14210",
+      "monitor": "0x39A3A"
+    },
+    "U3003-16": {
+      "label": "Battery voltage below threshold",
+      "rom_row": "0x14228",
+      "monitor": "0x39286"
+    },
+    "U3003-17": {
+      "label": "Battery voltage above threshold",
+      "rom_row": "0x14240",
+      "monitor": "0x3A1C0"
+    }
+  },
+  "sources": [
+    "../RE_TRACK1_CAN_IDS/FF4_CAN_ID_MASTER.json",
+    "../RE_TRACK2_CAN_SIGNALS/ff4_can_signals.json",
+    "../RE_TRACK3_UDS_DID_DTC/ff4_dids_dtcs.json",
+    "../RE_TRACK4_CALIBRATIONS/ipma_cal_map.json",
+    "../RE_TRACK4_CALIBRATIONS/eyeq3_romfs/etc/meio.cfg",
+    "work/ipma3.c",
+    "work/ipma3_disasm.txt",
+    "work/ipma_signal_accessors.tsv",
+    "work/dbc_ipma.md"
+  ],
+  "verified_calibration_reads": [
+    {
+      "function": "0x0011BB80",
+      "flash": "0x002B80D8",
+      "ram": "0xFEF05050",
+      "stock_f32": 3,
+      "meaning": "sign model timer, seconds"
+    },
+    {
+      "function": "0x0011FF40",
+      "flash": "0x002B8148",
+      "ram": "0xFEF050C0",
+      "stock_f32": 10,
+      "meaning": "sign persistence elapsed-time comparison"
+    },
+    {
+      "function": "0x0016049C",
+      "flash": "0x002BF0AC",
+      "ram": "0xFEF06E64",
+      "stock_f32": 7,
+      "meaning": "upper scene classifier boundary; unit unresolved"
+    },
+    {
+      "function": "0x0016049C",
+      "flash": "0x002BF0B0",
+      "ram": "0xFEF06E68",
+      "stock_f32": -7,
+      "meaning": "lower scene classifier boundary; unit unresolved"
+    }
+  ],
+  "image_hashes_sha256": {
+    "JX7T-14F398-AL_b0_00290000.bin": "fe9f9f78db453bf09b6d433f23643781acc6a08d852ea6317b608527e698a6f3",
+    "N1BT-14F397-AA_b0_00010000.bin": "f8ed2a6c0edbb068f8f04d85b422933ffb24065632f93761e32a8b84bb45736d",
+    "N1BT-14F397-BA_b0_B0000000.bin": "de8e7cecebb51e9ab41b46b2036d48c8891dcf50625f300dd021057388d01ab7"
+  },
+  "diagnostic_summary": [
+    {
+      "function": "0x00088662",
+      "ram": [
+        "0xFEBD2DB4",
+        "0xFEBD2DB5"
+      ],
+      "evidence": "Host combines KAM records, model inputs, VFP status, fault flags and calibration masks."
+    },
+    {
+      "function": "0x000386A6",
+      "ram": [
+        "0xFEBD0800"
+      ],
+      "evidence": "C1001-54 test routine returns a cached byte. The causal branch is elsewhere."
+    }
+  ]
+}

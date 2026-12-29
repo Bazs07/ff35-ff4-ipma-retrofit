@@ -1,0 +1,1039 @@
+VERSION ""
+
+NS_ :
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: IPMA
+
+BO_ 1900 UDS_Response_76C: 8 IPMA
+
+BO_ 1806 UDS_Response_70E: 8 IPMA
+
+BO_ 1010 IPMA_PathData3F2: 8 IPMA
+ SG_ Path3F2_Curv_No : 7|11@0+ (2e-05,-0.02) [-0.02|0.02094] "1/m" Vector__XXX
+ SG_ Path3F2_Angle : 12|11@0+ (0.0005,-0.5) [-0.5|0.5235] "rad" Vector__XXX
+ SG_ Path3F2_State_4A38 : 16|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Path3F2_Offset : 31|10@0+ (0.01,-5.12) [-5.12|5.11] "m" Vector__XXX
+ SG_ Path3F2_CurvRate : 37|13@0+ (2.5e-07,-0.001024) [-0.001024|0.00102375] "1/m^2" Vector__XXX
+ SG_ Path3F2_Val6x2_4A39 : 50|6@1+ (2,0) [0|126] "?" Vector__XXX
+
+BO_ 985 IPMA_Data2: 8 IPMA
+ SG_ Ipma3D9_Val8_4A23 : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ Ipma3D9_Val2_4A24 : 14|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Ipma3D9_Val2_4A20 : 12|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Ipma3D9_Val2_4A22 : 10|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Ipma3D9_Flag_4A6C : 9|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Ipma3D9_Flag_4A6B : 8|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Ipma3D9_Val8_4A21 : 16|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ Ipma3D9_Flag_4A6A : 31|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Ipma3D9_Flag_4A69 : 30|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Ipma3D9_Val2_4A2A : 28|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Ipma3D9_Val2_4A29 : 26|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Ipma3D9_Val2_4A2B : 24|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Ipma3D9_Flag_4A64 : 39|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Ipma3D9_Flag_4A65 : 38|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Ipma3D9_Val2_4A28 : 36|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Ipma3D9_Flag_4A4B : 35|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Ipma3D9_Flag_4A66 : 34|1@1+ (1,0) [0|1] "" Vector__XXX
+
+BO_ 983 IPMA_Target_Data3D7: 8 IPMA
+ SG_ Tgt3D7_Range_m : 7|10@0+ (0.1,0) [0|102.3] "m" Vector__XXX
+ SG_ Tgt3D7_Val4_49F8 : 10|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Tgt3D7_Val2_49F9 : 8|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Tgt3D7_ValA_m : 23|9@0+ (0.1,-25.5) [-25.5|25.6] "m?" Vector__XXX
+ SG_ Tgt3D7_Size_m : 24|7@1+ (0.05,0) [0|6.35] "m?" Vector__XXX
+ SG_ Tgt3D7_ValB_x0p1 : 39|10@0+ (0.1,-102.1) [-102.1|0.2] "m/s?" Vector__XXX
+ SG_ Tgt3D7_ValC_m : 45|9@0+ (0.1,-25.5) [-25.5|25.6] "m?" Vector__XXX
+ SG_ Tgt3D7_Val2_49FD : 51|2@1+ (1,0) [0|3] "" Vector__XXX
+
+BO_ 980 AutoDriveBeam_Data3: 8 IPMA
+ SG_ AdbAngH_1_deg : 7|11@0+ (0.02,-20) [-20|20.94] "deg?" Vector__XXX
+ SG_ AdbState_1_2b : 11|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ AdbState_2_2b : 9|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ AdbAngV_1_deg : 8|9@0+ (0.02,-8) [-8|2.22] "deg?" Vector__XXX
+ SG_ AdbAngH_2_deg : 31|11@0+ (0.02,-20) [-20|20.94] "deg?" Vector__XXX
+ SG_ AdbAngV_2_deg : 36|9@0+ (0.02,-8) [-8|2.22] "deg?" Vector__XXX
+ SG_ AdbDist_1_100m : 40|4@1+ (1,0) [0|15] "x100 (clamp 1500/100)" Vector__XXX
+ SG_ AdbDist_2_100m : 52|4@1+ (1,0) [0|15] "x100 (clamp 1500/100)" Vector__XXX
+ SG_ AdbState_3_4b : 60|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ AdbState_4_4b : 56|4@1+ (1,0) [0|15] "" Vector__XXX
+
+BO_ 979 LateralMotionControl: 8 IPMA
+ SG_ LatCtlCurv_No_Actl : 7|11@0+ (2e-05,-0.02) [-0.02|0.02094] "1/m" Vector__XXX
+ SG_ LatCtlCurv_NoRate_Actl : 12|13@0+ (2.5e-07,-0.001024) [-0.001024|0.00102375] "1/m^2" Vector__XXX
+ SG_ LatCtlPath_An_Actl : 31|11@0+ (0.0005,-0.5) [-0.5|0.5235] "rad" Vector__XXX
+ SG_ LatCtl_D_Rq : 34|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ LatCtlRampType_D_Rq : 32|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ LatCtlPathOffst_L_Actl : 47|10@0+ (0.01,-5.12) [-5.12|5.11] "m" Vector__XXX
+ SG_ LatCtlPrecision_D_Rq : 52|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ HandsOffCnfm_B_Rq : 51|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ LatCtlRng_L_Max : 58|6@1+ (2,0) [0|126] "m?" Vector__XXX
+
+BO_ 976 IPMA_Target_Data3D0: 8 IPMA
+ SG_ Tgt3D0_DistA_m : 7|9@0+ (0.02,0) [0|10.21] "m" Vector__XXX
+ SG_ Tgt3D0_DistB_m : 14|9@0+ (0.02,0) [0|10.21] "m" Vector__XXX
+ SG_ Tgt3D0_Val2_4A3B : 20|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Tgt3D0_Val2_4A3C : 18|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Tgt3D0_ValA_x0p000625 : 17|9@0+ (0.000625,-0.16) [-0.16|0.159375] "rad?" Vector__XXX
+ SG_ Tgt3D0_ValB_x0p000625 : 24|9@0+ (0.000625,-0.16) [-0.16|0.159375] "rad?" Vector__XXX
+ SG_ Tgt3D0_Flag_4A6D : 47|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Tgt3D0_Gw_RX23A_b7 : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 962 AutoDriveBeam_Data2: 8 IPMA
+ SG_ AdbAngH_1_deg : 7|11@0+ (0.02,-20) [-20|20.94] "deg?" Vector__XXX
+ SG_ AdbState_1_2b : 11|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ AdbState_2_2b : 9|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ AdbAngV_1_deg : 8|9@0+ (0.02,-8) [-8|2.22] "deg?" Vector__XXX
+ SG_ AdbAngH_2_deg : 31|11@0+ (0.02,-20) [-20|20.94] "deg?" Vector__XXX
+ SG_ AdbAngV_2_deg : 36|9@0+ (0.02,-8) [-8|2.22] "deg?" Vector__XXX
+ SG_ AdbDist_1_100m : 40|4@1+ (1,0) [0|15] "x100 (clamp 1500/100)" Vector__XXX
+ SG_ AdbDist_2_100m : 52|4@1+ (1,0) [0|15] "x100 (clamp 1500/100)" Vector__XXX
+ SG_ AdbState_3_4b : 60|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ AdbState_4_4b : 56|4@1+ (1,0) [0|15] "" Vector__XXX
+
+BO_ 961 AutoDriveBeam_Data1: 8 IPMA
+ SG_ AdbAngH_1_deg : 7|11@0+ (0.02,-20) [-20|20.94] "deg?" Vector__XXX
+ SG_ AdbState_1_2b : 11|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ AdbState_2_2b : 9|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ AdbAngV_1_deg : 8|9@0+ (0.02,-8) [-8|2.22] "deg?" Vector__XXX
+ SG_ AdbAngH_2_deg : 31|11@0+ (0.02,-20) [-20|20.94] "deg?" Vector__XXX
+ SG_ AdbAngV_2_deg : 36|9@0+ (0.02,-8) [-8|2.22] "deg?" Vector__XXX
+ SG_ AdbDist_1_100m : 40|4@1+ (1,0) [0|15] "x100 (clamp 1500/100)" Vector__XXX
+ SG_ AdbDist_2_100m : 52|4@1+ (1,0) [0|15] "x100 (clamp 1500/100)" Vector__XXX
+ SG_ AdbState_3_4b : 60|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ AdbState_4_4b : 56|4@1+ (1,0) [0|15] "" Vector__XXX
+
+BO_ 997 IPMA_CamStatus3E5: 8 IPMA
+ SG_ Cam3E5_Val16_49D8 : 7|16@0+ (1,0) [0|65535] "" Vector__XXX
+ SG_ Cam3E5_Val16_49DC : 23|16@0+ (1,0) [0|65535] "" Vector__XXX
+ SG_ Cam3E5_Val3_4A08 : 37|3@1+ (1,0) [0|7] "" Vector__XXX
+
+BO_ 984 IPMA_Data: 8 IPMA
+ SG_ Ipma3D8_Val16_49DA : 7|16@0+ (1,0) [0|65535] "" Vector__XXX
+ SG_ Ipma3D8_Val16_49DE : 23|16@0+ (1,0) [0|65535] "" Vector__XXX
+ SG_ Ipma3D8_Val3_4A09 : 37|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ Ipma3D8_Flag_x03 : 36|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Ipma3D8_Val2_49F3 : 34|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Ipma3D8_Flag_4A62 : 32|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Ipma3D8_Val2_49FB : 46|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Ipma3D8_Val2_49FC : 43|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Ipma3D8_Val3_49FA : 40|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ Ipma3D8_Val5_4A02 : 51|5@1+ (1,0) [0|31] "" Vector__XXX
+ SG_ Ipma3D8_Val2_4A03 : 49|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Ipma3D8_Flag_4A4C : 48|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Ipma3D8_Val2_49F0 : 62|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Ipma3D8_Val2_49F2 : 58|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Ipma3D8_Val2_49F1 : 56|2@1+ (1,0) [0|3] "" Vector__XXX
+
+BO_ 973 Traffic_RecognitnData: 8 IPMA
+ SG_ Tsr3CD_Val4_4A0A : 4|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Tsr3CD_Val2_4A3D : 2|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Tsr3CD_Val2_4A0D : 0|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Tsr3CD_Val3_4A0B : 13|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ Tsr3CD_Val3_4A0E : 8|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ Tsr3CD_Val2_4A12 : 20|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ TsrSign1_Val8 : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ TsrSign2_Val8 : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ Tsr3CD_Val2_4A16 : 46|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Tsr3CD_Val2_4A19 : 42|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Tsr3CD_Val2_4A0F : 40|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Tsr3CD_Val4_4A0C : 52|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Tsr3CD_Val3_4A11 : 49|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ Tsr3CD_Flag_4A67 : 48|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Tsr3CD_Val3_4A15 : 61|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ Tsr3CD_Val2_4A13 : 59|2@1+ (1,0) [0|3] "" Vector__XXX
+
+BO_ 970 Lane_Assist_Data1: 8 IPMA
+ SG_ LaStatus3b_Hi_4A06 : 5|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ LaStatus3b_Mid_4A05 : 2|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ LaStatus2b_Lo_4A04 : 0|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ LaCurvature_No_Calc : 15|12@0+ (5e-06,-0.01024) [-0.01024|0.01023] "1/m" Vector__XXX
+ SG_ LaRefAng_No_Req : 19|12@0+ (0.05,-102.4) [-102.4|102.35] "deg" Vector__XXX
+ SG_ La_Flag_4A63 : 39|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ La_Val2_4A07 : 37|2@1+ (1,0) [0|3] "" Vector__XXX
+
+BO_ 394 ACCDATA_3: 8 IPMA
+ SG_ Acc18A_Val3_49FF : 5|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ Acc18A_Flag_4A5B : 4|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Acc18A_Val3_4A00 : 1|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ Acc18A_Flag_4A47 : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Acc18A_Flag_4A56 : 15|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Acc18A_Flag_4A46 : 14|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Acc18A_Flag_4A59 : 13|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Acc18A_Flag_4A4D : 11|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Acc18A_Flag_4A58 : 10|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Acc18A_Flag_4A57 : 8|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Acc18A_Flag_4A50 : 22|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Acc18A_Flag_4A5E : 21|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Acc18A_Val2_49FE : 19|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Acc18A_Flag_4A43 : 17|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Acc18A_Val4_49EC : 28|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Acc18A_Val4_49EE : 24|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Acc18A_Val2_49EF : 38|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Acc18A_Flag_4A5C : 37|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Acc18A_Flag_4A44 : 36|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Acc18A_Flag_4A4A : 35|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Acc18A_Val3_49ED : 32|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ Acc18A_Flag_4A5A : 47|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Acc18A_Val2_4A1C : 45|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Acc18A_Val3_4A1D : 42|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ Acc18A_Val2_x24 : 40|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Acc18A_Flag_4A4F : 55|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Acc18A_Flag_4A48 : 54|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Acc18A_Val3_4A1F : 51|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ Acc18A_Val3_4A1E : 48|3@1+ (1,0) [0|7] "" Vector__XXX
+
+BO_ 391 ACCDATA_2: 8 IPMA
+ SG_ Acc187_Val8_49F6 : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ Acc187_Flag_4A52 : 15|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Acc187_Val2_49F4 : 13|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Acc187_A_Val : 12|13@0+ (0.0039,-20) [-20|11.9449] "m/s^2" Vector__XXX
+ SG_ Acc187_Percent : 24|8@1+ (0.5,0) [0|100] "%" Vector__XXX
+ SG_ Acc187_Flag_4A61 : 37|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Acc187_Val4_49F5 : 44|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Acc187_Val2_49F7 : 54|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Acc187_Val2_4A01 : 52|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Acc187_Flag_4A60 : 51|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Acc187_Flag_4A5F : 50|1@1+ (1,0) [0|1] "" Vector__XXX
+
+BO_ 390 ACCDATA: 8 IPMA
+ SG_ Acc186_Const_Bits6_7 : 6|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ AccBrkTot_A_Rq : 4|13@0+ (0.0039,-20) [-20|11.9449] "m/s^2" Vector__XXX
+ SG_ AccPrpl_A_Rq : 17|10@0+ (0.01,-5) [-5|5.23] "m/s^2" Vector__XXX
+ SG_ Acc186_Flag_4A41 : 39|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Acc186_Flag_4A40 : 38|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Acc186_Flag_4A53 : 37|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Acc186_Flag_4A49 : 34|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Acc186_Flag_4A45 : 33|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ AccVeh_V_Trg : 32|9@0+ (0.5,0) [0|255.5] "km/h?" Vector__XXX
+ SG_ Acc186_Flag_4A3E : 55|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Acc186_Flag_4A3F : 54|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Acc186_Flag_4A42 : 53|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Acc186_Flag_4A54 : 52|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Acc186_Flag_4A55 : 51|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Acc186_Flag_4A51 : 50|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ AccPrpl_A_Pred : 49|10@0+ (0.01,-5) [-5|5.23] "m/s^2" Vector__XXX
+
+BO_ 1215 IPMA_RX_4BF_Payload8: 8 Vector__XXX
+ SG_ IPMA_4BF_Byte0 : 0|8@1+ (1,0) [0|255] "" IPMA
+ SG_ IPMA_4BF_Byte1 : 8|8@1+ (1,0) [0|255] "" IPMA
+ SG_ IPMA_4BF_Byte2 : 16|8@1+ (1,0) [0|255] "" IPMA
+ SG_ IPMA_4BF_Byte3 : 24|8@1+ (1,0) [0|255] "" IPMA
+ SG_ IPMA_4BF_Byte4 : 32|8@1+ (1,0) [0|255] "" IPMA
+ SG_ IPMA_4BF_Byte5 : 40|8@1+ (1,0) [0|255] "" IPMA
+ SG_ IPMA_4BF_Byte6 : 48|8@1+ (1,0) [0|255] "" IPMA
+ SG_ IPMA_4BF_Byte7 : 56|8@1+ (1,0) [0|255] "" IPMA
+
+BO_ 1214 IPMA_RX_4BE_Payload8: 8 Vector__XXX
+ SG_ IPMA_4BE_Byte0 : 0|8@1+ (1,0) [0|255] "" IPMA
+ SG_ IPMA_4BE_Byte1 : 8|8@1+ (1,0) [0|255] "" IPMA
+ SG_ IPMA_4BE_Byte2 : 16|8@1+ (1,0) [0|255] "" IPMA
+ SG_ IPMA_4BE_Byte3 : 24|8@1+ (1,0) [0|255] "" IPMA
+ SG_ IPMA_4BE_Byte4 : 32|8@1+ (1,0) [0|255] "" IPMA
+ SG_ IPMA_4BE_Byte5 : 40|8@1+ (1,0) [0|255] "" IPMA
+ SG_ IPMA_4BE_Byte6 : 48|8@1+ (1,0) [0|255] "" IPMA
+ SG_ IPMA_4BE_Byte7 : 56|8@1+ (1,0) [0|255] "" IPMA
+
+BO_ 1200 IPMA_RX_4B0_VehMotion: 7 Vector__XXX
+ SG_ IPMA_4B0_Val9_Minus256 : 0|9@0+ (1,-256) [-256|255] "" IPMA
+ SG_ IPMA_4B0_Stat_B4_Lo3 : 32|3@1+ (1,0) [0|7] "" IPMA
+ SG_ IPMA_4B0_Val13_Inv1FFF : 47|13@0+ (1,0) [0|8191] "" IPMA
+
+BO_ 1126 IPMA_RX_466_GpsUtcTime: 7 Vector__XXX
+ SG_ GpsUtc_Hour : 3|5@1+ (1,0) [0|23] "h" IPMA
+ SG_ GpsUtc_Valid_B0b2 : 2|1@1+ (1,0) [0|1] "" IPMA
+ SG_ GpsUtc_Minute : 10|6@1+ (1,0) [0|59] "min" IPMA
+ SG_ GpsUtc_Second : 18|6@1+ (1,0) [0|59] "s" IPMA
+ SG_ GpsUtc_Day : 33|5@1+ (1,1) [1|32] "day" IPMA
+ SG_ GpsUtc_Month : 44|4@1+ (1,1) [1|16] "month" IPMA
+ SG_ GpsUtc_Year : 51|5@1+ (1,2010) [2010|2041] "year" IPMA
+
+BO_ 1124 IPMA_RX_464_Data: 5 Vector__XXX
+ SG_ IPMA_464_Word_B3B4 : 31|16@0+ (1,0) [0|65535] "" IPMA
+
+BO_ 1122 IPMA_RX_462_Data: 8 Vector__XXX
+ SG_ IPMA_462_B0_Hi4 : 4|4@1+ (1,0) [0|15] "" IPMA
+ SG_ IPMA_462_B1_Hi4 : 12|4@1+ (1,0) [0|15] "" IPMA
+ SG_ IPMA_462_B1_Lo2 : 8|2@1+ (1,0) [0|3] "" IPMA
+ SG_ IPMA_462_Val14_B2B3 : 23|14@0+ (1,0) [0|16383] "" IPMA
+ SG_ IPMA_462_B3_Lo2 : 24|2@1+ (1,0) [0|3] "" IPMA
+ SG_ IPMA_462_Val9_B4B5 : 39|9@0+ (1,0) [0|511] "" IPMA
+ SG_ IPMA_462_Val6_B5 : 41|6@1+ (1,0) [0|63] "" IPMA
+ SG_ IPMA_462_Val14_B6B7 : 55|14@0+ (1,0) [0|16383] "" IPMA
+
+BO_ 1116 IPMA_RX_45C_Unused: 1 Vector__XXX
+
+BO_ 1114 IPMA_RX_45A_Unused: 8 Vector__XXX
+
+BO_ 1100 IPMA_RX_44C_Data: 2 Vector__XXX
+ SG_ IPMA_44C_Byte0_Valid : 15|1@1+ (1,0) [0|1] "" IPMA
+
+BO_ 1091 IPMA_RX_443_Flag: 1 Vector__XXX
+ SG_ IPMA_443_Flag_B0b7 : 7|1@1+ (1,0) [0|1] "" IPMA
+
+BO_ 1082 IPMA_RX_43A_Status: 7 Vector__XXX
+ SG_ IPMA_43A_Flag_B6b6 : 54|1@1+ (1,0) [0|1] "" IPMA
+ SG_ IPMA_43A_Valid_B6b5 : 53|1@1+ (1,0) [0|1] "" IPMA
+
+BO_ 1080 IPMA_RX_438_Status: 7 Vector__XXX
+ SG_ IPMA_438_Enum_B0_Hi2 : 6|2@1+ (1,0) [0|3] "" IPMA
+ SG_ IPMA_438_B0_Lo6 : 0|6@1+ (1,0) [0|63] "" IPMA
+ SG_ IPMA_438_Flag_B6b3 : 51|1@1+ (1,0) [0|1] "" IPMA
+ SG_ IPMA_438_Flag_B6b3_Valid : 50|1@1+ (1,0) [0|1] "" IPMA
+
+BO_ 1073 IPMA_RX_431_Scaled: 2 Vector__XXX
+ SG_ IPMA_431_ValA_Half : 1|3@1+ (0.5,0) [0|3.5] "" IPMA
+ SG_ IPMA_431_ValA_Valid : 0|1@1+ (1,0) [0|1] "" IPMA
+ SG_ IPMA_431_ValB_100plus : 12|4@1+ (0.5,100) [100|107.5] "" IPMA
+ SG_ IPMA_431_ValB_Valid : 11|1@1+ (1,0) [0|1] "" IPMA
+
+BO_ 1072 IPMA_RX_430_Data: 6 Vector__XXX
+ SG_ IPMA_430_Flag_B0b7 : 7|1@1+ (1,0) [0|1] "" IPMA
+ SG_ IPMA_430_Valid_Temp_B0b3 : 3|1@1+ (1,0) [0|1] "" IPMA
+ SG_ IPMA_430_Valid_B4b3_B0b2 : 2|1@1+ (1,0) [0|1] "" IPMA
+ SG_ IPMA_430_Ok_B0b1 : 1|1@1+ (1,0) [0|1] "" IPMA
+ SG_ IPMA_430_Valid24_B0b0 : 0|1@1+ (1,0) [0|1] "" IPMA
+ SG_ IPMA_430_Value24 : 15|24@0+ (1,0) [0|16777215] "" IPMA
+ SG_ IPMA_430_Flag_B4b3 : 35|1@1+ (1,0) [0|1] "" IPMA
+
+BO_ 1059 IPMA_RX_423_Data: 7 Vector__XXX
+ SG_ IPMA_423_Val9 : 46|9@0+ (1,0) [0|511] "" IPMA
+ SG_ IPMA_423_Val9_Valid : 53|1@1+ (1,0) [0|1] "" IPMA
+
+BO_ 1058 IPMA_RX_422_Unused: 6 Vector__XXX
+
+BO_ 1056 IPMA_RX_420_Status: 7 Vector__XXX
+ SG_ IPMA_420_Val_B6_Lo6 : 48|6@1+ (1,0) [0|63] "" IPMA
+
+BO_ 1054 IPMA_RX_41E_Status: 1 Vector__XXX
+ SG_ IPMA_41E_Enum_B0_Hi3 : 5|3@1+ (1,0) [0|7] "" IPMA
+
+BO_ 1047 IPMA_RX_417_Status: 3 Vector__XXX
+ SG_ IPMA_417_Stat_B2_b56 : 21|2@1+ (1,0) [0|3] "" IPMA
+ SG_ IPMA_417_Enum_B2_b24 : 18|3@1+ (1,0) [0|7] "" IPMA
+
+BO_ 1046 IPMA_RX_416_Status: 6 Vector__XXX
+ SG_ IPMA_416_Flag_B1b7 : 15|1@1+ (1,0) [0|1] "" IPMA
+ SG_ IPMA_416_Enum_B5_Lo5 : 40|5@1+ (1,0) [0|31] "" IPMA
+
+BO_ 1034 IPMA_RX_40A_Config8: 8 Vector__XXX
+ SG_ IPMA_40A_Byte0 : 0|8@1+ (1,0) [0|255] "" IPMA
+ SG_ IPMA_40A_Byte1 : 8|8@1+ (1,0) [0|255] "" IPMA
+ SG_ IPMA_40A_Byte2 : 16|8@1+ (1,0) [0|255] "" IPMA
+ SG_ IPMA_40A_Byte3 : 24|8@1+ (1,0) [0|255] "" IPMA
+ SG_ IPMA_40A_Byte4 : 32|8@1+ (1,0) [0|255] "" IPMA
+ SG_ IPMA_40A_Byte5 : 40|8@1+ (1,0) [0|255] "" IPMA
+ SG_ IPMA_40A_Byte6 : 48|8@1+ (1,0) [0|255] "" IPMA
+ SG_ IPMA_40A_Byte7 : 56|8@1+ (1,0) [0|255] "" IPMA
+
+BO_ 1003 IPMA_RX_3EB_Data: 2 Vector__XXX
+ SG_ IPMA_3EB_Byte0 : 0|8@1+ (1,0) [0|255] "" IPMA
+ SG_ IPMA_3EB_Enum_B1_Lo3 : 8|3@1+ (1,0) [0|4] "" IPMA
+
+BO_ 994 IPMA_RX_3E2_Data: 6 Vector__XXX
+ SG_ IPMA_3E2_Word_B0B1 : 7|16@0+ (1,0) [0|65535] "" IPMA
+ SG_ IPMA_3E2_Word_B2B3 : 23|16@0+ (1,0) [0|65535] "" IPMA
+ SG_ IPMA_3E2_Stat_B4_Hi3 : 37|3@1+ (1,0) [0|7] "" IPMA
+ SG_ IPMA_3E2_Stat_B5_Hi3 : 45|3@1+ (1,0) [0|7] "" IPMA
+
+BO_ 992 IPMA_RX_3E0_Data: 5 Vector__XXX
+ SG_ IPMA_3E0_Word_B0B1 : 7|16@0+ (1,0) [0|65535] "" IPMA
+ SG_ IPMA_3E0_Word_B2B3 : 23|16@0+ (1,0) [0|65535] "" IPMA
+ SG_ IPMA_3E0_Enum_B4_Hi3 : 37|3@1+ (1,0) [0|4] "" IPMA
+ SG_ IPMA_3E0_Enum_B4_Lo5 : 32|5@1+ (1,0) [0|31] "" IPMA
+
+BO_ 972 IPMA_RX_3CC_Status: 1 Vector__XXX
+ SG_ IPMA_3CC_Flag_B7 : 7|1@1+ (1,0) [0|1] "" IPMA
+ SG_ IPMA_3CC_Ok_B6 : 6|1@1+ (1,0) [0|1] "" IPMA
+ SG_ IPMA_3CC_Stat_B4_2b : 4|2@1+ (1,0) [0|3] "" IPMA
+ SG_ IPMA_3CC_Flag_B3 : 3|1@1+ (1,0) [0|1] "" IPMA
+
+BO_ 963 IPMA_RX_3C3_Status: 2 Vector__XXX
+ SG_ IPMA_3C3_Flag_B0b1 : 1|1@1+ (1,0) [0|1] "" IPMA
+ SG_ IPMA_3C3_Stat_B1_Hi2 : 14|2@1+ (1,0) [0|3] "" IPMA
+
+BO_ 947 IPMA_RX_3B3_DrvAssistStatus: 8 Vector__XXX
+ SG_ IPMA_3B3_Enum_B0_Hi4 : 4|4@1+ (1,0) [0|15] "" IPMA
+ SG_ IPMA_3B3_Flag_B0b1 : 1|1@1+ (1,0) [0|1] "" IPMA
+ SG_ IPMA_3B3_Enum_B1_Hi2 : 14|2@1+ (1,0) [0|3] "" IPMA
+ SG_ IPMA_3B3_Stat_B1_Lo2 : 8|2@1+ (1,0) [0|3] "" IPMA
+ SG_ IPMA_3B3_Enum_B4_Hi4 : 36|4@1+ (1,0) [0|15] "" IPMA
+ SG_ IPMA_3B3_Enum_B5 : 40|8@1+ (1,0) [0|255] "" IPMA
+ SG_ IPMA_3B3_Enum_B6_b25 : 50|4@1+ (1,0) [0|15] "" IPMA
+ SG_ IPMA_3B3_Stat_B7_Hi2 : 62|2@1+ (1,0) [0|3] "" IPMA
+ SG_ IPMA_3B3_Flag_B7b5 : 61|1@1+ (1,0) [0|1] "" IPMA
+
+BO_ 935 IPMA_RX_3A7_SideObjDet_B: 7 Vector__XXX
+ SG_ IPMA_3A7_Stat_B1_Hi3 : 13|3@1+ (1,0) [0|4] "" IPMA
+ SG_ IPMA_3A7_Stat_B1_b12 : 9|2@1+ (1,0) [0|3] "" IPMA
+ SG_ IPMA_3A7_Stat_B2_Lo3 : 16|3@1+ (1,0) [0|4] "" IPMA
+ SG_ IPMA_3A7_B5_Sub6 : 40|6@1+ (1,0) [0|63] "" IPMA
+ SG_ IPMA_3A7_Stat_B6_b24 : 50|3@1+ (1,0) [0|7] "" IPMA
+
+BO_ 934 IPMA_RX_3A6_SideObjDet_A: 7 Vector__XXX
+ SG_ IPMA_3A6_Stat_B1_Hi3 : 13|3@1+ (1,0) [0|4] "" IPMA
+ SG_ IPMA_3A6_Stat_B1_b12 : 9|2@1+ (1,0) [0|3] "" IPMA
+ SG_ IPMA_3A6_Stat_B2_Lo3 : 16|3@1+ (1,0) [0|4] "" IPMA
+ SG_ IPMA_3A6_B5_Sub6 : 40|6@1+ (1,0) [0|63] "" IPMA
+ SG_ IPMA_3A6_Stat_B6_b24 : 50|3@1+ (1,0) [0|7] "" IPMA
+
+BO_ 820 IPMA_RX_334_Status: 7 Vector__XXX
+ SG_ IPMA_334_Flag_B4b1 : 33|1@1+ (1,0) [0|1] "" IPMA
+ SG_ IPMA_334_Status2_B6b4 : 52|2@1+ (1,0) [0|3] "" IPMA
+
+BO_ 611 Msg_263: 1 Vector__XXX
+
+BO_ 578 Status_242: 5 Vector__XXX
+ SG_ Sig242_Raw16 : 7|16@0+ (1,0) [0|65535] "" IPMA
+ SG_ Sig242_Scaled8 : 32|8@1+ (0.0625,0) [0|15.9375] "" IPMA
+
+BO_ 570 Sig_23A_Scaled9x4: 8 Vector__XXX
+ SG_ Sig23A_A_Scaled : 7|9@0+ (0.782779,-200) [-200|200] "" IPMA
+ SG_ Sig23A_B_9b : 21|9@0+ (0.782779,-200) [-200|200] "" IPMA
+ SG_ Sig23A_C_9b : 35|9@0+ (0.782779,-200) [-200|200] "" IPMA
+ SG_ Sig23A_D_9b : 42|9@0+ (0.782779,-200) [-200|200] "" IPMA
+ SG_ Sig23A_Byte7 : 56|8@1+ (1,0) [0|255] "" IPMA
+
+BO_ 560 GearData_230: 2 Vector__XXX
+ SG_ GearPos_230_5b : 8|5@1+ (1,0) [0|31] "" IPMA
+
+BO_ 535 WheelSpeed_217: 8 Vector__XXX
+ SG_ WhlSpeed_FL_217 : 6|15@0+ (0.01,0) [0|327.67] "rad/s" IPMA
+ SG_ WhlSpeed_FR_217 : 22|15@0+ (0.01,0) [0|327.67] "rad/s" IPMA
+ SG_ WhlSpeed_RL_217 : 38|15@0+ (0.01,0) [0|327.67] "rad/s" IPMA
+ SG_ WhlSpeed_RR_217 : 54|15@0+ (0.01,0) [0|327.67] "rad/s" IPMA
+
+BO_ 534 Status_216: 5 Vector__XXX
+ SG_ Sig216_Enum2b_b38 : 38|2@1+ (1,0) [0|3] "" IPMA
+ SG_ Sig216_Enum2b_b32 : 32|2@1+ (1,0) [0|3] "" IPMA
+
+BO_ 531 Status_213: 8 Vector__XXX
+ SG_ Sig213_Flag_b23 : 23|1@1+ (1,0) [0|1] "" IPMA
+ SG_ Sig213_Flag_b22 : 22|1@1+ (1,0) [0|1] "" IPMA
+ SG_ Sig213_Flag_b31 : 31|1@1+ (1,0) [0|1] "" IPMA
+ SG_ Sig213_Enum2b_b27 : 27|2@1+ (1,0) [0|3] "" IPMA
+ SG_ Sig213_Raw_b24_l3 : 24|3@1+ (1,0) [0|7] "" IPMA
+ SG_ Sig213_Flag_b39 : 39|1@1+ (1,0) [0|1] "" IPMA
+ SG_ Sig213_Flag_b32 : 32|1@1+ (1,0) [0|1] "" IPMA
+ SG_ Sig213_Flag_b45 : 45|1@1+ (1,0) [0|1] "" IPMA
+ SG_ Sig213_Flag_b44 : 44|1@1+ (1,0) [0|1] "" IPMA
+ SG_ Sig213_Flag_b43 : 43|1@1+ (1,0) [0|1] "" IPMA
+ SG_ Sig213_Flag_b42 : 42|1@1+ (1,0) [0|1] "" IPMA
+ SG_ Sig213_Scaled10 : 41|10@0+ (0.035,-17.9) [-17.9|17.905] "" IPMA
+ SG_ Sig213_Flag_b63 : 63|1@1+ (1,0) [0|1] "" IPMA
+ SG_ Sig213_Flag_b62 : 62|1@1+ (1,0) [0|1] "" IPMA
+ SG_ Sig213_Flag_b61 : 61|1@1+ (1,0) [0|1] "" IPMA
+ SG_ Sig213_Flag_b60 : 60|1@1+ (1,0) [0|1] "" IPMA
+ SG_ Sig213_Flag_b59 : 59|1@1+ (1,0) [0|1] "" IPMA
+ SG_ Sig213_Flag_b58 : 58|1@1+ (1,0) [0|1] "" IPMA
+ SG_ Sig213_Flag_b57 : 57|1@1+ (1,0) [0|1] "" IPMA
+ SG_ Sig213_Flag_b56 : 56|1@1+ (1,0) [0|1] "" IPMA
+
+BO_ 516 EngVehicleSpThrottle_204: 3 Vector__XXX
+ SG_ ApedPos_D_Qf : 6|2@1+ (1,0) [0|3] "" IPMA
+ SG_ ApedPosScal_Pc_Actl : 1|10@0+ (0.1,0) [0|102.3] "%" IPMA
+
+BO_ 514 Status_202: 8 Vector__XXX
+ SG_ Sig202_Enum3b : 2|3@1+ (1,0) [0|7] "" IPMA
+ SG_ Sig202_Qf : 37|2@1+ (1,0) [0|3] "" IPMA
+ SG_ Sig202_Scaled9 : 32|9@0+ (0.5,0) [0|255.5] "" IPMA
+ SG_ Sig202_Scaled16 : 55|16@0+ (0.01,0) [0|655.35] "" IPMA
+
+BO_ 512 Status_200: 7 Vector__XXX
+ SG_ Sig200_State4b : 52|4@1+ (1,0) [0|15] "" IPMA
+
+BO_ 392 Status_188: 1 Vector__XXX
+ SG_ Sig188_Flag_b7 : 7|1@1+ (1,0) [0|1] "" IPMA
+ SG_ Sig188_Flag_b6 : 6|1@1+ (1,0) [0|1] "" IPMA
+ SG_ Sig188_Flag_b5 : 5|1@1+ (1,0) [0|1] "" IPMA
+
+BO_ 376 Sig_178_Scaled10: 8 Vector__XXX
+ SG_ Sig178_Qf : 34|2@1+ (1,0) [0|3] "" IPMA
+ SG_ Sig178_Scaled10 : 49|10@0+ (0.25,-128) [-128|127.5] "" IPMA
+
+BO_ 359 Status_167: 1 Vector__XXX
+ SG_ Sig167_Enum2b_b4 : 4|2@1+ (1,0) [0|3] "" IPMA
+ SG_ Sig167_Enum3b_b1 : 0|4@1+ (1,0) [0|15] "" IPMA
+
+BO_ 357 EngBrakeData_165: 6 Vector__XXX
+ SG_ Sig165_Flag_b7 : 7|1@1+ (1,0) [0|1] "" IPMA
+ SG_ Sig165_Flag_b6 : 6|1@1+ (1,0) [0|1] "" IPMA
+ SG_ Sig165_Field6b : 0|6@1+ (1,0) [0|63] "" IPMA
+ SG_ Sig165_Enum3b : 8|3@1+ (1,0) [0|7] "" IPMA
+ SG_ Sig165_Byte2 : 16|8@1+ (1,0) [0|255] "" IPMA
+ SG_ Sig165_Enum2b_b38 : 38|2@1+ (1,0) [0|3] "" IPMA
+ SG_ Sig165_Flag_b41 : 41|1@1+ (1,0) [0|1] "" IPMA
+
+BO_ 146 Accel_Data_092: 4 Vector__XXX
+ SG_ Accel1_092 : 4|13@0+ (0.01,-40) [-40|41.9] "m/s2" IPMA
+ SG_ Accel2_092 : 20|13@0+ (0.01,-40) [-40|41.9] "m/s2" IPMA
+
+BO_ 145 Yaw_Data_091: 7 Vector__XXX
+ SG_ VehYaw_W_Actl : 23|16@0+ (0.0002,-6.5) [-6.5|6.5] "rad/s" IPMA
+ SG_ VehYawWActl_D_Qf : 52|2@1+ (1,0) [0|3] "" IPMA
+
+BO_ 133 Sig_085_Scaled16: 2 Vector__XXX
+ SG_ Sig085_Scaled16 : 7|16@0+ (0.1,-3200) [-3200|3353.5] "" IPMA
+
+BO_ 131 Status_083_Switches: 6 Vector__XXX
+ SG_ Sig083_Field6b : 0|6@1+ (1,0) [0|63] "" IPMA
+ SG_ Sig083_Enum3b_b13 : 13|3@1+ (1,0) [0|7] "" IPMA
+ SG_ Sig083_Flag_b12 : 12|1@1+ (1,0) [0|1] "" IPMA
+ SG_ Sig083_Flag_b11 : 11|1@1+ (1,0) [0|1] "" IPMA
+ SG_ Sig083_Flag_b8 : 8|1@1+ (1,0) [0|1] "" IPMA
+ SG_ Sig083_Enum2b_b22 : 22|2@1+ (1,0) [0|3] "" IPMA
+ SG_ Sig083_Flag_b21 : 21|1@1+ (1,0) [0|1] "" IPMA
+ SG_ Sig083_Flag_b20 : 20|1@1+ (1,0) [0|1] "" IPMA
+ SG_ Sig083_Flag_b31 : 31|1@1+ (1,0) [0|1] "" IPMA
+ SG_ Sig083_Flag_b29 : 29|1@1+ (1,0) [0|1] "" IPMA
+ SG_ Sig083_Flag_b28 : 28|1@1+ (1,0) [0|1] "" IPMA
+ SG_ Sig083_Flag_b27 : 27|1@1+ (1,0) [0|1] "" IPMA
+ SG_ Sig083_Flag_b25 : 25|1@1+ (1,0) [0|1] "" IPMA
+ SG_ Sig083_Flag_b24 : 24|1@1+ (1,0) [0|1] "" IPMA
+ SG_ Sig083_Flag_b39 : 39|1@1+ (1,0) [0|1] "" IPMA
+ SG_ Sig083_Flag_b38 : 38|1@1+ (1,0) [0|1] "" IPMA
+ SG_ Sig083_Flag_b37 : 37|1@1+ (1,0) [0|1] "" IPMA
+ SG_ Sig083_Enum5b_b32 : 32|5@1+ (1,0) [0|31] "" IPMA
+ SG_ Sig083_Flag_b40 : 40|1@1+ (1,0) [0|1] "" IPMA
+
+BO_ 130 Msg_082: 1 Vector__XXX
+
+BO_ 126 Sig_07E_Scaled16: 6 Vector__XXX
+ SG_ Sig07E_Scaled16 : 7|16@0+ (0.1,-3200) [-3200|3353.5] "" IPMA
+ SG_ Sig07E_Raw15 : 22|15@0+ (1,0) [0|32767] "" IPMA
+ SG_ Sig07E_Qf : 42|2@1+ (1,0) [0|3] "" IPMA
+
+BO_ 125 Sig_07D_Raw13: 2 Vector__XXX
+ SG_ Sig07D_Raw13x4 : 4|13@0+ (4,0) [0|32764] "" IPMA
+
+BO_ 119 VehSpeed_077: 4 Vector__XXX
+ SG_ VehSpeed_V_077 : 7|16@0+ (0.01,0) [0|655.35] "km/h" IPMA
+ SG_ Sig077_Scaled12 : 19|12@0+ (0.03663,-75) [-75|74.99985] "" IPMA
+
+BO_ 118 Sig_076_Scaled15: 3 Vector__XXX
+ SG_ Sig076_Scaled15 : 6|15@0+ (0.1,-1600) [-1600|1676.7] "" IPMA
+ SG_ Sig076_Qf : 22|2@1+ (1,0) [0|3] "" IPMA
+
+BO_ 90 Status_05A: 6 Vector__XXX
+ SG_ Sig05A_State3b : 40|3@1+ (1,0) [0|7] "" IPMA
+
+BO_ 76 Status_04C: 4 Vector__XXX
+ SG_ Sig04C_State3b : 1|3@1+ (1,0) [0|7] "" IPMA
+ SG_ Sig04C_Qf : 14|2@1+ (1,0) [0|3] "" IPMA
+ SG_ Sig04C_Flag_b29 : 29|1@1+ (1,0) [0|1] "" IPMA
+
+BO_ 2015 IPMA_RX_7DF_FuncDiagReq: 8 Vector__XXX
+
+BO_ 1892 IPMA_RX_764_DiagReq: 8 Vector__XXX
+
+BO_ 1798 IPMA_RX_706_DiagReq: 8 Vector__XXX
+
+CM_ "Generated by scripts/gen_dbc.py from ff4_can_signals.json. e2e_summary: crc_tables_found=False, ipma_e2e=False, ccm_e2e=False. No CRC8/CRC16 lookup tables (J1850 0x1D, AUTOSAR 0x2F, 0x07, 0x31, 0x9B, CCITT, 0x8005) in IPMA or CCM ROM; CRC strings only for flash/KAM integrity. Alive/frame counters only in CCM TX (see messages).";
+BA_DEF_ BO_  "GenMsgCycleTime" INT 0 65535;
+BA_DEF_DEF_  "GenMsgCycleTime" 0;
+
+CM_ BO_ 1900 "UDS/ISO-TP diagnostic response (reply to request 0x764, RX_764 present). No data fields in bundle. ISO-TP consecutive-frame SN counter is DAT_febdf46e low nibble: 'DAT_febdf46e = (DAT_febdf46e & 0xf) + 1 & 0xf | ...' (FUN_0005b3e6), PCI 0x20|SN; transport-level, not a signal. | ram_buffer=0xFEBDF4B0 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=64";
+CM_ BO_ 1806 "UDS/ISO-TP diagnostic response (reply to request 0x706, RX_706 present). No data fields in bundle. ISO-TP consecutive-frame SN counter is DAT_febdf46e low nibble: 'DAT_febdf46e = (DAT_febdf46e & 0xf) + 1 & 0xf | ...' (FUN_0005b3e6), PCI 0x20|SN; transport-level, not a signal. | ram_buffer=0xFEBDF480 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=64";
+CM_ BO_ 1010 "Path model frame (0x3F2, ch0, FUN_00048bac): same quantity set as 0x3D3 (curvature, path angle, offset, curvature rate) in different bit layout, plus 6-bit value/2. No counter/CRC. | ram_buffer=0xFEBDF2B0 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=11";
+CM_ BO_ 985 "IPMA status bank 2 (0x3D9, ch0), FUN_00048acc: bytes F00/F06 (RAM 4A23/4A21) plus 1-2 bit state fields from 0xFEBE4A20..6C; send-on-change (event 1). No counter/CRC. | ram_buffer=0xFEBDF4C8 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=26";
+CM_ BO_ 983 "Single-target style frame (0x3D7, ch0, FUN_00048df2): range 0..102.3 (0.1), width-like 0..6.35 (0.05), two -25.5..25.6 (0.1) values and a -102.1..0.2 value. Hint said TSR; code shows kinematic values instead. | ram_buffer=0xFEBDF2B8 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=11";
+CM_ BO_ 980 "Glare-free / auto-drive-beam object frame to HCM (0x3D4, ch0): two (H 11b, V 9b) position pairs in 0.02 steps (+/-20 / -8..2.2, likely camera angles), two 4-bit coarse values (/100, 0..15), state nibbles. Built in FUN_000485dc; no counter/CRC. | ram_buffer=0xFEBDF2A8 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=4";
+CM_ BO_ 979 "LCA/path-following request IPMA->PSCM (0x3D3, ch0), FUN_00048374/00048526. Scalings match Ford LatCtl* signals (curvature, curv rate, path angle, path offset). F08 = value/2 6-bit (clamped 0x7e). No counter/CRC in FIELDS (F08 is not a counter: clamped data value). | ram_buffer=0xFEBDF2A0 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=5";
+CM_ BO_ 976 "Camera target/lane geometry frame (0x3D0, ch0), built in FUN_00049226: two 0..10.21 m (0.02) values, two +/-0.16 (0.000625) values, state bits; F07 is a gateway copy of RX_23A_ch0.b7. | ram_buffer=0xFEBDF2C0 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=15";
+CM_ BO_ 962 "Glare-free / auto-drive-beam object frame to HCM (0x3C2, ch0): two (H 11b, V 9b) position pairs in 0.02 steps (+/-20 / -8..2.2, likely camera angles), two 4-bit coarse values (/100, 0..15), state nibbles. Built in FUN_00047ca0; no counter/CRC. | ram_buffer=0xFEBDF290 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=4";
+CM_ BO_ 961 "Glare-free / auto-drive-beam object frame to HCM (0x3C1, ch0): two (H 11b, V 9b) position pairs in 0.02 steps (+/-20 / -8..2.2, likely camera angles), two 4-bit coarse values (/100, 0..15), state nibbles. Built in FUN_000478f0; no counter/CRC. | ram_buffer=0xFEBDF288 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=4";
+CM_ BO_ 997 "Camera/ambient status (0x3E5, ch0), FUN_00048db2: two 16-bit values (RAM 49D8, 49DC) and a 3-bit state (4A08); send-on-change (event 8). Meaning unresolved. | ram_buffer=0xFEBDF4C0 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=29";
+CM_ BO_ 984 "IPMA status bank (0x3D8, ch0), FUN_00048a1a: two 16-bit values (RAM 49DA/49DE) plus many 1-3 bit state fields; send-on-change (event 9). No counter/CRC. | ram_buffer=0xFEBDF4B8 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=4";
+CM_ BO_ 973 "Traffic sign recognition frame (0x3CD, ch0). FUN_000482c6 passes RAM bytes 0xFEBE4A0A..4A3D to setters (send-on-change, event 10). F06/F07 are two 8-bit values (likely sign codes/limits). No counter/CRC. | ram_buffer=0xFEBDF488 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=13";
+CM_ BO_ 970 "LKA/LDW request to PSCM (0x3CA, ch0), built in FUN_00048050. F03 curvature (5e-6, -0.01024) and F04 reference angle (0.05, -102.4 deg) match Ford Lane_Assist_Data1 LaCurvature_No_Calc / LaRefAng_No_Req. No counter/CRC. | ram_buffer=0xFEBDF298 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=29";
+CM_ BO_ 394 "ACC data 3 (0x18A, ch0): bank of 1/2/3-bit state fields set from RAM bytes 0xFEBE49EC..4A5E in FUN_0004777c (flags are '== 1' tests). Meaning unresolved; names carry source RAM tag. | ram_buffer=0xFEBDF4A8 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=13";
+CM_ BO_ 391 "ACC data 2 (0x187, ch0): built in FUN_00047574 from RAM struct 0xFEBE49xx/4Axx. F03 = signed accel-like value -20..11.94 (0.0039), F04 = percent 0..100 step 0.5. | ram_buffer=0xFEBDF280 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=21";
+CM_ BO_ 390 "ACC/AEB style longitudinal request frame (0x186, ch0). F01/F02/F15 scaling quoted from FUN_000472ce; flags are 0/1 copies of RAM bytes at 0xFEBE4A3E..55 (==1 test). Send-on-change (event 0x?). | ram_buffer=0xFEBDF278 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=9";
+CM_ BO_ 1215 "8 opaque bytes copied byte-reversed (byte7->d0983 ... byte0->d098a), gated d0855&0x10. No bit-level use. | ram_buffer=0xFEBDF348 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=0";
+CM_ BO_ 1214 "8 opaque bytes copied byte-reversed (byte7->d097b ... byte0->d0982), gated d0855&8. No bit-level use. | ram_buffer=0xFEBDF350 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=0";
+CM_ BO_ 1200 "Brief hints wheel speeds; code only shows 9-bit (raw-256), 3-bit, 13-bit (0x1FFF invalid, stored <<2 in uRamfebd0946) values; physical meaning unproven. | ram_buffer=0xFEBDF2F0 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=31";
+CM_ BO_ 1126 "UTC date/time: hour/min/sec/day/month/year. Evidence FUN_0004b704: hour<24 else 0x1f, min/sec<60 else 0x3f, day=raw+1, month=raw+1, year=raw+2010 (0x7da). | ram_buffer=0xFEBDE3C0 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=24";
+CM_ BO_ 1124 "16-bit big-endian value (bytes3-4) copied by FUN_00024f20 into the 22-byte record (two bytes) via FUN_000602ee. | ram_buffer=0xFEBDF4D8 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=24";
+CM_ BO_ 1122 "Packed copy of bit-groups into a 22-byte record in FUN_00024f20 (looks like GPS position sample: 9+6+14 bits at B4-B7 resemble deg/min/frac). Semantics unproven; no scaling in code. | ram_buffer=0xFEBDE3B8 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=9";
+CM_ BO_ 1116 "Received (DLC1, buf 0xFEBDFBBC) but no field reads found. | ram_buffer=0xFEBDFBBC | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=8";
+CM_ BO_ 1114 "Received (DLC8, buf 0xFEBDF4D0) but no field reads found. | ram_buffer=0xFEBDF4D0 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=64";
+CM_ BO_ 1100 "Byte0*100 (ushort d094e) validated by byte1 bit7; byte0 itself is not in the fixed field list. | ram_buffer=0xFEBDF3A4 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=15";
+CM_ BO_ 1091 "1-byte frame; bit7 copied to d09ef (gated d0854&4). | ram_buffer=0xFEBDF380 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=7";
+CM_ BO_ 1082 "byte6 bit5 = validity (d0871=3 if set else 0), bit6 value d09f0. | ram_buffer=0xFEBDF384 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=54";
+CM_ BO_ 1080 "Byte0 6-bit group + hi2 enum, byte6 bit3 value with bit2 validity; bit5 of byte0 sets status d086f=3. | ram_buffer=0xFEBDF378 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=46";
+CM_ BO_ 1073 "Two 0.5/bit values each with a validity bit: 0.5*raw3 and 100+0.5*raw4. | ram_buffer=0xFEBDF374 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=7";
+CM_ BO_ 1072 "Flag byte0 gates sub-values: 24-bit value (bit0, forwarded via FUN_00063cf2 to TX buffer 0xFEBDF4F0..2), byte5 temperature-like (0.5/bit, -40) gated by bit3. Task hint GPS/nav not proven by code. | ram_buffer=0xFEBDF308 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=18";
+CM_ BO_ 1059 "9-bit value (Motorola) with validity flag in byte6 bit5; stored d0950. | ram_buffer=0xFEBDF3A8 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=46";
+CM_ BO_ 1058 "Received (DLC6, buf 0xFEBDF490) but no field reads found. | ram_buffer=0xFEBDF490 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=48";
+CM_ BO_ 1056 "Single 6-bit group; bits1-5 stored to d0994 (gated d0855&0x20). | ram_buffer=0xFEBDF3CC | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=50";
+CM_ BO_ 1054 "1-byte frame; hi3 stored to d0955 (all 8 values whitelisted), gated d0854&1. | ram_buffer=0xFEBDF2E0 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=5";
+CM_ BO_ 1047 "Byte2 sub-fields; 3-bit field value 4 means OK (d086e=0 else 3). | ram_buffer=0xFEBDF3B4 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=19";
+CM_ BO_ 1046 "Selected bits/enums of a larger frame handled in FUN_00049a5e (gated d0853&0x80). | ram_buffer=0xFEBDF2D8 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=42";
+CM_ BO_ 1034 "8 opaque bytes read verbatim by FUN_00060dfa into a caller buffer (same byte order); per brief VIN/config style frame. No per-field use visible. | ram_buffer=0xFEBDF498 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=0";
+CM_ BO_ 1003 "2-byte frame; byte0 copied raw to d0997, byte1 low3 (<5 valid) to d095b. Task hint lighting/wiper; not provable. | ram_buffer=0xFEBDF300 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=5";
+CM_ BO_ 994 "Two 16-bit big-endian words and two 3-bit fields (byte4/byte5 hi3). Task hint says lighting/wiper but code only copies raw values (d094a/d094c/d0995/d0996); semantics unproven. | ram_buffer=0xFEBDF394 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=10";
+CM_ BO_ 992 "Two 16-bit big-endian words (gated d0853&0x10) plus 3-bit and 3-bit-in-5 enums. Stored in FUN_0004a336 raw; scaling not visible here. | ram_buffer=0xFEBDF310 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=0";
+CM_ BO_ 972 "1-byte status frame; bit6 drives a signal-status variable (d0865=0 when set else 3 => validity/OK flag). | ram_buffer=0xFEBDF3B0 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=3";
+CM_ BO_ 963 "2-byte status frame, fields stored only when d0853&4 enabled; plain bit/2-bit values. | ram_buffer=0xFEBDF370 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=13";
+CM_ BO_ 947 "Multi-enum status frame gated by flag d0853&2; each enum value whitelisted in FUN_0004a0d6/FUN_0004a2ce (SNA-style 0xF/0xE/0xFF values accepted). Meaning not determinable from code. | ram_buffer=0xFEBDF2F8 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=36";
+CM_ BO_ 935 "Side-object/BLIS-CTA style status frame (sibling of 0x3A7, identical layout, different RAM bank 0x39C vs 0x358). Per-field: byte1 hi3 <5 valid, byte1 b1-2, byte2 lo3 <5 valid, byte5 6-bit sub-field, byte6 b2-4 (7 or <4 valid; 7 sets status 2 else 3). Meaning (left/right radar zone) inferred only. | ram_buffer=0xFEBDF358 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=39";
+CM_ BO_ 934 "Side-object/BLIS-CTA style status frame (sibling of 0x3A6, identical layout, different RAM bank 0x39C vs 0x358). Per-field: byte1 hi3 <5 valid, byte1 b1-2, byte2 lo3 <5 valid, byte5 6-bit sub-field, byte6 b2-4 (7 or <4 valid; 7 sets status 2 else 3). Meaning (left/right radar zone) inferred only. | ram_buffer=0xFEBDF39C | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=39";
+CM_ BO_ 820 "Two small status bits read in FUN_0004b26e/FUN_0004b9aa; no scaling, plain flag/2-bit value stored to RAM. Meaning not provable from code. | ram_buffer=0xFEBDF38C | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=53";
+CM_ BO_ 611 "HS-CAN 0x263 DLC1: no field extracted by firmware (presence/timeout only). | ram_buffer=0xFEBDFBB8 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=8";
+CM_ BO_ 578 "HS-CAN 0x242 DLC5: 16-bit raw (0xFFFF=invalid) and 8-bit *0.0625 value (byte4), used with 0x200 in FUN_0004b26e. | ram_buffer=0xFEBDF368 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=16";
+CM_ BO_ 570 "HS-CAN 0x23A DLC8: four 9-bit values (F00 *0.782779-200, others unproven same) + 8-bit byte passthrough to 0xFEBDF2C6. | ram_buffer=0xFEBDF2C8 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=20";
+CM_ BO_ 560 "HS-CAN 0x230 DLC2: 5-bit field = 4-bit gear/range position (bits9-12; (v>>1)==0xF -> invalid) plus bit8; forwarded to TX 0x3ED high nibble. | ram_buffer=0xFEBDF338 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=11";
+CM_ BO_ 535 "HS-CAN 0x217 DLC8: four 15-bit wheel speeds *0.01 (0x7FFE/7FFF -> clamped 327.67). Order FL,FR,RL,RR per Ford layout (not proven here). | ram_buffer=0xFEBDF4A0 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=4";
+CM_ BO_ 534 "HS-CAN 0x216 DLC5: two 2-bit enums in byte4 (bits6-7 and 0-1); value 3 = signal-invalid in both checks. | ram_buffer=0xFEBDF2E8 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=36";
+CM_ BO_ 531 "HS-CAN 0x213 DLC8: many flags/enums + 10-bit *0.035-17.9 (clamped 17.905 at >=0x3FE) value, FUN_00049a5e; one bit feeds a locally generated counter/checksum (not in frame). | ram_buffer=0xFEBDF2D0 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=32";
+CM_ BO_ 516 "HS-CAN 0x204 DLC3: accelerator pedal position 10-bit *0.1 % + 2-bit qualifier (matches Ford EngVehicleSpThrottle layout). | ram_buffer=0xFEBDF32C | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=12";
+CM_ BO_ 514 "HS-CAN 0x202 DLC8: enum(3b), qualifier(2b), 9-bit *0.5 and 16-bit *0.01 values (FUN_0004a686/a6c6/a748/a70a). | ram_buffer=0xFEBDF330 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=34";
+CM_ BO_ 512 "HS-CAN 0x200 DLC7: 4-bit enum at bits52-55 (0..7 valid, 0xF=unavailable) gated by DAT_febd0852&0x40. | ram_buffer=0xFEBDF360 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=52";
+CM_ BO_ 392 "HS-CAN 0x188 DLC1: three single-bit flags (bits 7,6,5). | ram_buffer=0xFEBDF304 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=5";
+CM_ BO_ 376 "HS-CAN 0x178 DLC8: 10-bit *0.25-128 plus 2-bit qualifier (0=invalid); value also forwarded (FUN_00063d3e). | ram_buffer=0xFEBDF318 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=52";
+CM_ BO_ 359 "HS-CAN 0x167 DLC1: 4-bit field (bits1-3 enum 0..4 used) and 2-bit enum; also forwarded to TX buffer 0x3F0 (FUN_0005f70a). | ram_buffer=0xFEBDF328 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=2";
+CM_ BO_ 357 "HS-CAN 0x165 DLC6: mix of flags/enums/8-bit raw (FUN_0004a518 + helpers); resembles Ford EngBrakeData but names not provable. | ram_buffer=0xFEBDF320 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=26";
+CM_ BO_ 146 "HS-CAN 0x092 DLC4: two 13-bit accelerations *0.01-40 (0x1FFF=invalid, 0x1FFE=fault-state). Lateral/longitudinal assignment not provable. | ram_buffer=0xFEBDFBB0 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=6";
+CM_ BO_ 145 "HS-CAN 0x091 DLC7: F00 yaw rate *0.0002-6.5 rad/s (0xFFFF invalid, FUN_0004e42e) + 2-bit qualifier; yaw value is also forwarded (FUN_00063e24). | ram_buffer=0xFEBDF340 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=38";
+CM_ BO_ 133 "HS-CAN 0x085 DLC2: single 16-bit *0.1-3200 value (angle-like); sibling of 0x07E F00. | ram_buffer=0xFEBDFBB4 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=0";
+CM_ BO_ 131 "HS-CAN 0x083 DLC6: many single-bit flags + small enums read in FUN_0004b08a; looks like a driver switch/status frame (steering-column/cruise buttons style). Names positional. | ram_buffer=0xFEBDE3C8 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=17";
+CM_ BO_ 130 "HS-CAN 0x082 DLC1: no field extracted by firmware (only receive-timeout/presence use). | ram_buffer=0xFEBDF3C0 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=8";
+CM_ BO_ 126 "HS-CAN 0x07E DLC6: 16-bit *0.1-3200 (angle-like, +-3276), 15-bit second value, 2-bit qualifier. Pairs with 0x085 (same scaling). | ram_buffer=0xFEBDF3B8 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=15";
+CM_ BO_ 125 "HS-CAN 0x07D DLC2: one 13-bit value used as raw<<2 (accepts 0x1FFE/0x1FFF specials). Meaning unknown (pressure/torque-like). | ram_buffer=0xFEBDFBA8 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=3";
+CM_ BO_ 119 "HS-CAN 0x077 DLC4: F00 16-bit *0.01 (0xFFFF=invalid) used as vehicle speed (km/h) history input; F01 12-bit *0.03663-75. | ram_buffer=0xFEBDFBAC | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=4";
+CM_ BO_ 118 "HS-CAN 0x076 DLC3: 15-bit value *0.1-1600 plus 2-bit qualifier (0=invalid). Physical meaning not provable (angle-like/rate-like). | ram_buffer=0xFEBDF2E4 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=7";
+CM_ BO_ 90 "HS-CAN 0x05A DLC6: one 3-bit enum (byte5 bits0-2), 7 = signal unavailable. Gated by DAT_febd0856&8. | ram_buffer=0xFEBDF3C4 | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=45";
+CM_ BO_ 76 "HS-CAN 0x04C DLC4 (not named in code): 3-bit enum, 2-bit qualifier and 1 flag read in FUN_0004aeba (same function also reads 0x091/0x092). No counter/CRC seen. | ram_buffer=0xFEBDF33C | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=26";
+CM_ BO_ 2015 "Functional (broadcast) OBD/UDS request 0x7DF; no signal fields. | ram_buffer=None | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=64";
+CM_ BO_ 1892 "Diagnostic-range frame (0x764) with no signal fields; handled by diag/TP stack. | ram_buffer=None | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=64";
+CM_ BO_ 1798 "Diagnostic (UDS) physical request to the camera; no signal fields, handled by diag stack. | ram_buffer=None | e2e counter_fid=None, checksum_fid=None, checksum_formula=None | unresolved_bits=64";
+CM_ SG_ 1010 Path3F2_Curv_No "raw; semantic confidence high; layout evidence ipma_emu_setter/FUN_00060e6a; semantics evidence: FUN_00048bac: FUN_00060e6a((int)((fVar6 - -0.02) / 2e-05) & 0xffff)";
+CM_ SG_ 1010 Path3F2_Angle "raw; semantic confidence medium; layout evidence ipma_emu_setter/FUN_00060eb6; semantics evidence: FUN_00048bac: FUN_00060eb6((int)((fVar6 - -0.5) / 0.0005) & 0xffff)";
+CM_ SG_ 1010 Path3F2_State_4A38 "raw; semantic confidence low; layout evidence ipma_emu_section/FUN_00048bac; semantics evidence: FUN_00048bac: bRamfebdf2b2 & 0xfc | bRamfebe4a38 & 3";
+CM_ SG_ 1010 Path3F2_Offset "raw; semantic confidence medium; layout evidence ipma_emu_setter/FUN_00060f0e; semantics evidence: FUN_00048bac: FUN_00060f0e((int)((fVar6 - -5.12) / 0.01) & 0xffff)";
+CM_ SG_ 1010 Path3F2_CurvRate "raw; semantic confidence medium; layout evidence ipma_emu_setter/FUN_00060f5a; semantics evidence: FUN_00048bac: FUN_00060f5a((int)((fVar6 - -0.001024) / 2.5e-07) & 0xffff)";
+CM_ SG_ 1010 Path3F2_Val6x2_4A39 "raw; semantic confidence low; layout evidence ipma_emu_section/FUN_00048bac; semantics evidence: FUN_00048bac: clamp bRamfebe4a39<=0x7e; >>1 stored in bits 2..7 of bRamfebdf2b6";
+CM_ SG_ 985 Ipma3D9_Val8_4A23 "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00060fb2; semantics evidence: caller: FUN_00060fb2(DAT_febe4a23)";
+CM_ SG_ 985 Ipma3D9_Val2_4A24 "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_0006114a; semantics evidence: caller: FUN_0006114a(DAT_febe4a24)";
+CM_ SG_ 985 Ipma3D9_Val2_4A20 "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_000610f2; semantics evidence: caller: FUN_000610f2(DAT_febe4a20)";
+CM_ SG_ 985 Ipma3D9_Val2_4A22 "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_0006109a; semantics evidence: caller: FUN_0006109a(DAT_febe4a22)";
+CM_ SG_ 985 Ipma3D9_Flag_4A6C "flag; semantic confidence low; layout evidence ipma_emu_setter/FUN_00061048; semantics evidence: caller: FUN_00061048(DAT_febe4a6c == '/x01')";
+CM_ SG_ 985 Ipma3D9_Flag_4A6B "flag; semantic confidence low; layout evidence ipma_emu_setter/FUN_00060ff6; semantics evidence: caller: FUN_00060ff6(DAT_febe4a6b == '/x01')";
+CM_ SG_ 985 Ipma3D9_Val8_4A21 "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_0006119e; semantics evidence: caller: FUN_0006119e(DAT_febe4a21)";
+CM_ SG_ 985 Ipma3D9_Flag_4A6A "flag; semantic confidence low; layout evidence ipma_emu_setter/FUN_0006133a; semantics evidence: caller: FUN_0006133a(DAT_febe4a6a == '/x01')";
+CM_ SG_ 985 Ipma3D9_Flag_4A69 "flag; semantic confidence low; layout evidence ipma_emu_setter/FUN_000612e8; semantics evidence: caller: FUN_000612e8(DAT_febe4a69 == '/x01')";
+CM_ SG_ 985 Ipma3D9_Val2_4A2A "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00061290; semantics evidence: caller: FUN_00061290(DAT_febe4a2a)";
+CM_ SG_ 985 Ipma3D9_Val2_4A29 "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00061238; semantics evidence: caller: FUN_00061238(DAT_febe4a29)";
+CM_ SG_ 985 Ipma3D9_Val2_4A2B "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_000611e2; semantics evidence: caller: FUN_000611e2(DAT_febe4a2b)";
+CM_ SG_ 985 Ipma3D9_Flag_4A64 "flag; semantic confidence low; layout evidence ipma_emu_setter/FUN_000614da; semantics evidence: caller: FUN_000614da(DAT_febe4a64 == '/x01')";
+CM_ SG_ 985 Ipma3D9_Flag_4A65 "flag; semantic confidence low; layout evidence ipma_emu_setter/FUN_00061488; semantics evidence: caller: FUN_00061488(DAT_febe4a65 == '/x01')";
+CM_ SG_ 985 Ipma3D9_Val2_4A28 "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00061430; semantics evidence: caller: FUN_00061430(DAT_febe4a28)";
+CM_ SG_ 985 Ipma3D9_Flag_4A4B "flag; semantic confidence low; layout evidence ipma_emu_setter/FUN_000613de; semantics evidence: caller: FUN_000613de(DAT_febe4a4b == '/x01')";
+CM_ SG_ 985 Ipma3D9_Flag_4A66 "flag; semantic confidence low; layout evidence ipma_emu_setter/FUN_0006138c; semantics evidence: caller: FUN_0006138c(DAT_febe4a66 == '/x01')";
+CM_ SG_ 983 Tgt3D7_Range_m "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_0006152c; semantics evidence: FUN_00048df2: FUN_0006152c((int)(fRamfebe4960 / 0.1)); clamp 102.3";
+CM_ SG_ 983 Tgt3D7_Val4_49F8 "raw; semantic confidence low; layout evidence ipma_emu_section/FUN_00048df2; semantics evidence: ipma_emu_section FUN_00048df2 RAM_FEBE49F8";
+CM_ SG_ 983 Tgt3D7_Val2_49F9 "raw; semantic confidence low; layout evidence ipma_emu_section/FUN_00048df2; semantics evidence: ipma_emu_section FUN_00048df2 RAM_FEBE49F9";
+CM_ SG_ 983 Tgt3D7_ValA_m "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00061578; semantics evidence: FUN_00048df2: FUN_00061578((fRamfebe4964 - -25.5)/0.1); clamp 25.6";
+CM_ SG_ 983 Tgt3D7_Size_m "raw; semantic confidence low; layout evidence ipma_emu_section/FUN_00048df2; semantics evidence: FUN_00048df2: dVar7 = fRamfebe4958 / 0.05; DAT_febdf2bb & 0x80 | bVar5 & 0x7f; clamp 6.35";
+CM_ SG_ 983 Tgt3D7_ValB_x0p1 "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_000615c2; semantics evidence: FUN_00048df2: FUN_000615c2((fRamfebe4968 - -102.1)/0.1); clamp 0.2";
+CM_ SG_ 983 Tgt3D7_ValC_m "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_0006160e; semantics evidence: FUN_00048df2: FUN_0006160e((fRamfebe495c - -25.5)/0.1); clamp 25.6";
+CM_ SG_ 983 Tgt3D7_Val2_49FD "raw; semantic confidence low; layout evidence ipma_emu_section/FUN_00048df2; semantics evidence: ipma_emu_section FUN_00048df2 RAM_FEBE49FD";
+CM_ SG_ 980 AdbAngH_1_deg "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00061666; semantics evidence: caller: FUN_00061666((fRam - -20.0)/0.02) rounded; clamp 20.94 (unit deg is a guess: camera FOV)";
+CM_ SG_ 980 AdbState_1_2b "raw; semantic confidence low; layout evidence ipma_emu_section/FUN_000485dc; semantics evidence: ipma_emu_section FUN_000485dc RAM_FEBE4A2D";
+CM_ SG_ 980 AdbState_2_2b "raw; semantic confidence low; layout evidence ipma_emu_section/FUN_000485dc; semantics evidence: ipma_emu_section FUN_000485dc RAM_FEBE4A2C";
+CM_ SG_ 980 AdbAngV_1_deg "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_000616b2; semantics evidence: caller: (fRam - -8.0)/0.02 rounded; clamp 2.22";
+CM_ SG_ 980 AdbAngH_2_deg "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_000616fc; semantics evidence: caller: (fRam - -20.0)/0.02 rounded; clamp 20.94";
+CM_ SG_ 980 AdbAngV_2_deg "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00061748; semantics evidence: caller: (fRam - -8.0)/0.02 rounded; clamp 2.22";
+CM_ SG_ 980 AdbDist_1_100m "raw; semantic confidence low; layout evidence ipma_emu_section/FUN_000485dc; semantics evidence: caller: clamp uRam<=0x5dc; byte = (uVar2 / 100) & 0xf";
+CM_ SG_ 980 AdbDist_2_100m "raw; semantic confidence low; layout evidence ipma_emu_section/FUN_000485dc; semantics evidence: caller: clamp uRam<=0x5dc; (uVar2 / 100 & 0xf) << 4";
+CM_ SG_ 980 AdbState_3_4b "raw; semantic confidence low; layout evidence ipma_emu_section/FUN_000485dc; semantics evidence: ipma_emu_section FUN_000485dc RAM_FEBE4A33";
+CM_ SG_ 980 AdbState_4_4b "raw; semantic confidence low; layout evidence ipma_emu_section/FUN_000485dc; semantics evidence: ipma_emu_section FUN_000485dc RAM_FEBE4A32";
+CM_ SG_ 979 LatCtlCurv_No_Actl "raw; semantic confidence high; layout evidence ipma_emu_setter/FUN_000617a0; semantics evidence: FUN_00048374: FUN_000617a0((int)((fVar6 - -0.02) / 2e-05) & 0xffff); clamp 0.02094";
+CM_ SG_ 979 LatCtlCurv_NoRate_Actl "raw; semantic confidence medium; layout evidence ipma_emu_setter/FUN_000617ec; semantics evidence: FUN_00048374: FUN_000617ec((int)((fRamfebe497c - -0.001024) / 2.5e-07) & 0xffff); clamp 0.00102375";
+CM_ SG_ 979 LatCtlPath_An_Actl "raw; semantic confidence medium; layout evidence ipma_emu_setter/FUN_0006183c; semantics evidence: FUN_00048374: FUN_0006183c((int)((fVar6 - -0.5) / 0.0005) & 0xffff); clamp 0.5235";
+CM_ SG_ 979 LatCtl_D_Rq "raw; semantic confidence low; layout evidence ipma_emu_section/FUN_00048374; semantics evidence: FUN_00048374: DAT_febdf2a4 & 0xe3 | (bRamfebe4a25 & 7) << 2 (3-bit request state; name by Ford convention)";
+CM_ SG_ 979 LatCtlRampType_D_Rq "raw; semantic confidence low; layout evidence ipma_emu_section/FUN_00048374; semantics evidence: FUN_00048374: DAT_febdf2a4 & 0xfc | bRamfebe4a26 & 3 (name guessed)";
+CM_ SG_ 979 LatCtlPathOffst_L_Actl "raw; semantic confidence medium; layout evidence ipma_emu_setter/FUN_00061888; semantics evidence: FUN_00048374: FUN_00061888((int)((fVar6 - -5.12) / 0.01) & 0xffff); clamp 5.11";
+CM_ SG_ 979 LatCtlPrecision_D_Rq "raw; semantic confidence low; layout evidence ipma_emu_section/FUN_00048374; semantics evidence: FUN_00048374: DAT_febdf2a6 & 0xcf | (bRamfebe4a27 & 3) << 4 (name guessed)";
+CM_ SG_ 979 HandsOffCnfm_B_Rq "flag; semantic confidence low; layout evidence ipma_emu_section/FUN_00048374; semantics evidence: FUN_00048374: DAT_febdf2a6 | 8 if cRamfebe4a68 == 1 (name guessed)";
+CM_ SG_ 979 LatCtlRng_L_Max "raw; semantic confidence low; layout evidence ipma_emu_section/FUN_00048374; semantics evidence: FUN_00048374: clamp bRamfebe4a3a<=0x7e; bVar5 = bRamfebe4a3a >> 1; bRamfebdf2a7 = ... | bVar5 << 2";
+CM_ SG_ 976 Tgt3D0_DistA_m "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_000618d4; semantics evidence: FUN_00049226: FUN_000618d4((int)(fVar5 / 0.02) & 0xffff) from DAT_febe49c8; clamp 10.21";
+CM_ SG_ 976 Tgt3D0_DistB_m "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_0006191e; semantics evidence: FUN_00049226: FUN_0006191e((int)(fVar5 / 0.02) & 0xffff) from DAT_febe49cc; clamp 10.21";
+CM_ SG_ 976 Tgt3D0_Val2_4A3B "raw; semantic confidence low; layout evidence ipma_emu_section/FUN_00049226; semantics evidence: ipma_emu_section FUN_00049226 RAM_FEBE4A3B";
+CM_ SG_ 976 Tgt3D0_Val2_4A3C "raw; semantic confidence low; layout evidence ipma_emu_section/FUN_00049226; semantics evidence: ipma_emu_section FUN_00049226 RAM_FEBE4A3C";
+CM_ SG_ 976 Tgt3D0_ValA_x0p000625 "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00061976; semantics evidence: FUN_00049226: FUN_00061976((fVar5 - -0.16) / 0.000625); clamp 0.159375 (DAT_febe49d0)";
+CM_ SG_ 976 Tgt3D0_ValB_x0p000625 "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_000619ce; semantics evidence: FUN_00049226: FUN_000619ce((fVar5 - -0.16) / 0.000625); clamp 0.159375 (DAT_febe49d4)";
+CM_ SG_ 976 Tgt3D0_Flag_4A6D "flag; semantic confidence low; layout evidence ipma_emu_section/FUN_00049226; semantics evidence: ipma_emu_section FUN_00049226 RAM_FEBE4A6D";
+CM_ SG_ 976 Tgt3D0_Gw_RX23A_b7 "raw; semantic confidence high; layout evidence ipma_emu_section/FUN_00049512; semantics evidence: FUN_00049512: DAT_febdf2c6 = DAT_febdf2cf (RX 0x23A buf 0xFEBDF2C8 +7); gateway copy RX_23A_ch0.b7";
+CM_ SG_ 962 AdbAngH_1_deg "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00061a18; semantics evidence: caller: FUN_00061a18((fRam - -20.0)/0.02) rounded; clamp 20.94 (unit deg is a guess: camera FOV)";
+CM_ SG_ 962 AdbState_1_2b "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00061b06; semantics evidence: caller: FUN_00061b06(uRamfebe4a31)";
+CM_ SG_ 962 AdbState_2_2b "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00061aae; semantics evidence: caller: FUN_00061aae(uRamfebe4a30)";
+CM_ SG_ 962 AdbAngV_1_deg "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00061a64; semantics evidence: caller: (fRam - -8.0)/0.02 rounded; clamp 2.22";
+CM_ SG_ 962 AdbAngH_2_deg "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00061b5e; semantics evidence: caller: (fRam - -20.0)/0.02 rounded; clamp 20.94";
+CM_ SG_ 962 AdbAngV_2_deg "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00061baa; semantics evidence: caller: (fRam - -8.0)/0.02 rounded; clamp 2.22";
+CM_ SG_ 962 AdbDist_1_100m "raw; semantic confidence low; layout evidence ipma_emu_section/FUN_00047ca0; semantics evidence: caller: clamp uRam<=0x5dc; byte = (uVar2 / 100) & 0xf";
+CM_ SG_ 962 AdbDist_2_100m "raw; semantic confidence low; layout evidence ipma_emu_section/FUN_00047ca0; semantics evidence: caller: clamp uRam<=0x5dc; (uVar2 / 100 & 0xf) << 4";
+CM_ SG_ 962 AdbState_3_4b "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00061c58; semantics evidence: caller: FUN_00061c58(uRamfebe4a37)";
+CM_ SG_ 962 AdbState_4_4b "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00061c02; semantics evidence: caller: FUN_00061c02(uRamfebe4a36)";
+CM_ SG_ 961 AdbAngH_1_deg "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00061cac; semantics evidence: caller: FUN_00061cac((fRam - -20.0)/0.02) rounded; clamp 20.94 (unit deg is a guess: camera FOV)";
+CM_ SG_ 961 AdbState_1_2b "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00061d9a; semantics evidence: caller: FUN_00061d9a(uRamfebe4a2f)";
+CM_ SG_ 961 AdbState_2_2b "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00061d42; semantics evidence: caller: FUN_00061d42(uRamfebe4a2e)";
+CM_ SG_ 961 AdbAngV_1_deg "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00061cf8; semantics evidence: caller: (fRam - -8.0)/0.02 rounded; clamp 2.22";
+CM_ SG_ 961 AdbAngH_2_deg "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00061df2; semantics evidence: caller: (fRam - -20.0)/0.02 rounded; clamp 20.94";
+CM_ SG_ 961 AdbAngV_2_deg "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00061e3e; semantics evidence: caller: (fRam - -8.0)/0.02 rounded; clamp 2.22";
+CM_ SG_ 961 AdbDist_1_100m "raw; semantic confidence low; layout evidence ipma_emu_section/FUN_000478f0; semantics evidence: caller: clamp uRam<=0x5dc; byte = (uVar2 / 100) & 0xf";
+CM_ SG_ 961 AdbDist_2_100m "raw; semantic confidence low; layout evidence ipma_emu_section/FUN_000478f0; semantics evidence: caller: clamp uRam<=0x5dc; (uVar2 / 100 & 0xf) << 4";
+CM_ SG_ 961 AdbState_3_4b "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00061eec; semantics evidence: caller: FUN_00061eec(uRamfebe4a35)";
+CM_ SG_ 961 AdbState_4_4b "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00061e96; semantics evidence: caller: FUN_00061e96(uRamfebe4a34)";
+CM_ SG_ 997 Cam3E5_Val16_49D8 "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00061f40; semantics evidence: FUN_00048db2: FUN_00061f40(uRamfebe49d8); big-endian 16-bit store";
+CM_ SG_ 997 Cam3E5_Val16_49DC "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00061f92; semantics evidence: FUN_00048db2: FUN_00061f92(uRamfebe49dc); big-endian 16-bit store";
+CM_ SG_ 997 Cam3E5_Val3_4A08 "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00061fe4; semantics evidence: FUN_00048db2: FUN_00061fe4(uRamfebe4a08)";
+CM_ SG_ 984 Ipma3D8_Val16_49DA "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00062038; semantics evidence: caller: FUN_00062038(uRamfebe49da)";
+CM_ SG_ 984 Ipma3D8_Val16_49DE "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_0006208a; semantics evidence: caller: FUN_0006208a(uRamfebe49de)";
+CM_ SG_ 984 Ipma3D8_Val3_4A09 "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_0006222a; semantics evidence: caller: FUN_0006222a(uRamfebe4a09)";
+CM_ SG_ 984 Ipma3D8_Flag_x03 "flag; semantic confidence low; layout evidence ipma_emu_setter/FUN_000621d8; semantics evidence: caller: FUN_000621d8(iVar1 == 1)";
+CM_ SG_ 984 Ipma3D8_Val2_49F3 "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00062180; semantics evidence: caller: FUN_00062180(uRamfebe49f3)";
+CM_ SG_ 984 Ipma3D8_Flag_4A62 "flag; semantic confidence low; layout evidence ipma_emu_setter/FUN_000620dc; semantics evidence: caller: FUN_000620dc(cRamfebe4a62 == '/x01')";
+CM_ SG_ 984 Ipma3D8_Val2_49FB "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_0006237e; semantics evidence: caller: FUN_0006237e(uRamfebe49fb)";
+CM_ SG_ 984 Ipma3D8_Val2_49FC "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_000622d4; semantics evidence: caller: FUN_000622d4(uRamfebe49fc)";
+CM_ SG_ 984 Ipma3D8_Val3_49FA "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_0006227e; semantics evidence: caller: FUN_0006227e(uRamfebe49fa)";
+CM_ SG_ 984 Ipma3D8_Val5_4A02 "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_0006247c; semantics evidence: caller: FUN_0006247c(uRamfebe4a02)";
+CM_ SG_ 984 Ipma3D8_Val2_4A03 "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00062424; semantics evidence: caller: FUN_00062424(uRamfebe4a03)";
+CM_ SG_ 984 Ipma3D8_Flag_4A4C "flag; semantic confidence low; layout evidence ipma_emu_setter/FUN_000623d2; semantics evidence: caller: FUN_000623d2(cRamfebe4a4c == '/x01')";
+CM_ SG_ 984 Ipma3D8_Val2_49F0 "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_000625d6; semantics evidence: caller: FUN_000625d6(uRamfebe49f0)";
+CM_ SG_ 984 Ipma3D8_Val2_49F2 "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00062526; semantics evidence: caller: FUN_00062526(uRamfebe49f2)";
+CM_ SG_ 984 Ipma3D8_Val2_49F1 "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_000624d0; semantics evidence: caller: FUN_000624d0(uRamfebe49f1)";
+CM_ SG_ 973 Tsr3CD_Val4_4A0A "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_000626d8; semantics evidence: caller: FUN_000626d8(uRamfebe4a0a)";
+CM_ SG_ 973 Tsr3CD_Val2_4A3D "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00062680; semantics evidence: caller: FUN_00062680(uRamfebe4a3d)";
+CM_ SG_ 973 Tsr3CD_Val2_4A0D "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_0006262a; semantics evidence: caller: FUN_0006262a(uRamfebe4a0d)";
+CM_ SG_ 973 Tsr3CD_Val3_4A0B "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_000627da; semantics evidence: caller: FUN_000627da(uRamfebe4a0b)";
+CM_ SG_ 973 Tsr3CD_Val3_4A0E "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_0006272c; semantics evidence: caller: FUN_0006272c(uRamfebe4a0e)";
+CM_ SG_ 973 Tsr3CD_Val2_4A12 "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_000628dc; semantics evidence: caller: FUN_000628dc(uRamfebe4a12)";
+CM_ SG_ 973 TsrSign1_Val8 "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00062988; semantics evidence: FUN_000482c6: FUN_00062988(uRamfebe4a17) byte store";
+CM_ SG_ 973 TsrSign2_Val8 "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_000629cc; semantics evidence: FUN_000482c6: FUN_000629cc(uRamfebe4a18) byte store";
+CM_ SG_ 973 Tsr3CD_Val2_4A16 "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00062b16; semantics evidence: caller: FUN_00062b16(uRamfebe4a16)";
+CM_ SG_ 973 Tsr3CD_Val2_4A19 "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00062a66; semantics evidence: caller: FUN_00062a66(uRamfebe4a19)";
+CM_ SG_ 973 Tsr3CD_Val2_4A0F "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00062a10; semantics evidence: caller: FUN_00062a10(uRamfebe4a0f)";
+CM_ SG_ 973 Tsr3CD_Val4_4A0C "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00062c14; semantics evidence: caller: FUN_00062c14(uRamfebe4a0c)";
+CM_ SG_ 973 Tsr3CD_Val3_4A11 "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00062bbc; semantics evidence: caller: FUN_00062bbc(uRamfebe4a11)";
+CM_ SG_ 973 Tsr3CD_Flag_4A67 "flag; semantic confidence low; layout evidence ipma_emu_setter/FUN_00062b6a; semantics evidence: caller: FUN_00062b6a(cRamfebe4a67 == '/x01')";
+CM_ SG_ 973 Tsr3CD_Val3_4A15 "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00062cc0; semantics evidence: caller: FUN_00062cc0(uRamfebe4a15)";
+CM_ SG_ 973 Tsr3CD_Val2_4A13 "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00062c68; semantics evidence: caller: FUN_00062c68(uRamfebe4a13)";
+CM_ SG_ 970 LaStatus3b_Hi_4A06 "raw; semantic confidence low; layout evidence ipma_emu_section/FUN_00048050; semantics evidence: FUN_00048050: DAT_febdf298 & 0x1f | cRamfebe4a06 << 5";
+CM_ SG_ 970 LaStatus3b_Mid_4A05 "raw; semantic confidence low; layout evidence ipma_emu_section/FUN_00048050; semantics evidence: FUN_00048050: DAT_febdf298 & 0xe3 | (bRamfebe4a05 & 7) << 2";
+CM_ SG_ 970 LaStatus2b_Lo_4A04 "raw; semantic confidence low; layout evidence ipma_emu_section/FUN_00048050; semantics evidence: FUN_00048050: DAT_febdf298 & 0xfc | bRamfebe4a04 & 3";
+CM_ SG_ 970 LaCurvature_No_Calc "raw; semantic confidence medium; layout evidence ipma_emu_setter/FUN_00062d14; semantics evidence: FUN_00048050: dVar7=(fRamfebe4970 - -0.01024)/5e-06 -> FUN_00062d14; clamp 0.010235";
+CM_ SG_ 970 LaRefAng_No_Req "raw; semantic confidence medium; layout evidence ipma_emu_setter/FUN_00062d60; semantics evidence: FUN_00048050: (fRamfebe4974 - -102.4)/0.05 -> FUN_00062d60; clamp 102.35";
+CM_ SG_ 970 La_Flag_4A63 "flag; semantic confidence low; layout evidence ipma_emu_section/FUN_00048050; semantics evidence: FUN_00048050: bRamfebdf29c|0x80 if cRamfebe4a63 == 1";
+CM_ SG_ 970 La_Val2_4A07 "raw; semantic confidence low; layout evidence ipma_emu_section/FUN_00048050; semantics evidence: FUN_00048050: bRamfebdf29c & 0x9f | (bRamfebe4a07 & 3) << 5";
+CM_ SG_ 394 Acc18A_Val3_49FF "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00062eac; semantics evidence: caller: FUN_00062eac(DAT_febe49ff)";
+CM_ SG_ 394 Acc18A_Flag_4A5B "flag; semantic confidence low; layout evidence ipma_emu_setter/FUN_00062e5a; semantics evidence: caller: FUN_00062e5a(DAT_febe4a5b == '/x01')";
+CM_ SG_ 394 Acc18A_Val3_4A00 "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00062e02; semantics evidence: caller: FUN_00062e02(DAT_febe4a00)";
+CM_ SG_ 394 Acc18A_Flag_4A47 "flag; semantic confidence low; layout evidence ipma_emu_setter/FUN_00062db0; semantics evidence: caller: FUN_00062db0(DAT_febe4a47 == '/x01')";
+CM_ SG_ 394 Acc18A_Flag_4A56 "flag; semantic confidence low; layout evidence ipma_emu_setter/FUN_0006313e; semantics evidence: caller: FUN_0006313e(DAT_febe4a56 == '/x01')";
+CM_ SG_ 394 Acc18A_Flag_4A46 "flag; semantic confidence low; layout evidence ipma_emu_setter/FUN_000630ec; semantics evidence: caller: FUN_000630ec(DAT_febe4a46 == '/x01')";
+CM_ SG_ 394 Acc18A_Flag_4A59 "flag; semantic confidence low; layout evidence ipma_emu_setter/FUN_0006309a; semantics evidence: caller: FUN_0006309a(DAT_febe4a59 == '/x01')";
+CM_ SG_ 394 Acc18A_Flag_4A4D "flag; semantic confidence low; layout evidence ipma_emu_setter/FUN_00062ff6; semantics evidence: caller: FUN_00062ff6(DAT_febe4a4d == '/x01')";
+CM_ SG_ 394 Acc18A_Flag_4A58 "flag; semantic confidence low; layout evidence ipma_emu_setter/FUN_00062fa4; semantics evidence: caller: FUN_00062fa4(DAT_febe4a58 == '/x01')";
+CM_ SG_ 394 Acc18A_Flag_4A57 "flag; semantic confidence low; layout evidence ipma_emu_setter/FUN_00062f00; semantics evidence: caller: FUN_00062f00(DAT_febe4a57 == '/x01')";
+CM_ SG_ 394 Acc18A_Flag_4A50 "flag; semantic confidence low; layout evidence ipma_emu_setter/FUN_00063330; semantics evidence: caller: FUN_00063330(DAT_febe4a50 == '/x01')";
+CM_ SG_ 394 Acc18A_Flag_4A5E "flag; semantic confidence low; layout evidence ipma_emu_setter/FUN_000632de; semantics evidence: caller: FUN_000632de(DAT_febe4a5e == '/x01')";
+CM_ SG_ 394 Acc18A_Val2_49FE "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00063286; semantics evidence: caller: FUN_00063286(DAT_febe49fe)";
+CM_ SG_ 394 Acc18A_Flag_4A43 "flag; semantic confidence low; layout evidence ipma_emu_setter/FUN_000631e2; semantics evidence: caller: FUN_000631e2(DAT_febe4a43 == '/x01')";
+CM_ SG_ 394 Acc18A_Val4_49EC "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_0006342a; semantics evidence: caller: FUN_0006342a(DAT_febe49ec)";
+CM_ SG_ 394 Acc18A_Val4_49EE "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_000633d4; semantics evidence: caller: FUN_000633d4(DAT_febe49ee)";
+CM_ SG_ 394 Acc18A_Val2_49EF "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_000635ca; semantics evidence: caller: FUN_000635ca(DAT_febe49ef)";
+CM_ SG_ 394 Acc18A_Flag_4A5C "flag; semantic confidence low; layout evidence ipma_emu_setter/FUN_00063578; semantics evidence: caller: FUN_00063578(DAT_febe4a5c == '/x01')";
+CM_ SG_ 394 Acc18A_Flag_4A44 "flag; semantic confidence low; layout evidence ipma_emu_setter/FUN_00063526; semantics evidence: caller: FUN_00063526(DAT_febe4a44 == '/x01')";
+CM_ SG_ 394 Acc18A_Flag_4A4A "flag; semantic confidence low; layout evidence ipma_emu_setter/FUN_000634d4; semantics evidence: caller: FUN_000634d4(DAT_febe4a4a == '/x01')";
+CM_ SG_ 394 Acc18A_Val3_49ED "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_0006347e; semantics evidence: caller: FUN_0006347e(DAT_febe49ed)";
+CM_ SG_ 394 Acc18A_Flag_4A5A "flag; semantic confidence low; layout evidence ipma_emu_setter/FUN_00063724; semantics evidence: caller: FUN_00063724(DAT_febe4a5a == '/x01')";
+CM_ SG_ 394 Acc18A_Val2_4A1C "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_000636cc; semantics evidence: caller: FUN_000636cc(DAT_febe4a1c)";
+CM_ SG_ 394 Acc18A_Val3_4A1D "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00063674; semantics evidence: caller: FUN_00063674(DAT_febe4a1d)";
+CM_ SG_ 394 Acc18A_Val2_x24 "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_0006361e; semantics evidence: caller: FUN_0006361e(0)";
+CM_ SG_ 394 Acc18A_Flag_4A4F "flag; semantic confidence low; layout evidence ipma_emu_setter/FUN_00063876; semantics evidence: caller: FUN_00063876(DAT_febe4a4f == '/x01')";
+CM_ SG_ 394 Acc18A_Flag_4A48 "flag; semantic confidence low; layout evidence ipma_emu_setter/FUN_00063824; semantics evidence: caller: FUN_00063824(DAT_febe4a48 == '/x01')";
+CM_ SG_ 394 Acc18A_Val3_4A1F "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_000637cc; semantics evidence: caller: FUN_000637cc(DAT_febe4a1f)";
+CM_ SG_ 394 Acc18A_Val3_4A1E "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00063776; semantics evidence: caller: FUN_00063776(DAT_febe4a1e)";
+CM_ SG_ 391 Acc187_Val8_49F6 "raw; semantic confidence low; layout evidence ipma_emu_section/FUN_00047574; semantics evidence: FUN_00047574: DAT_febdf280 = uRamfebe49f6 (byte copy)";
+CM_ SG_ 391 Acc187_Flag_4A52 "flag; semantic confidence low; layout evidence ipma_emu_section/FUN_00047574; semantics evidence: ipma_emu_section FUN_00047574 RAM_FEBE4A52";
+CM_ SG_ 391 Acc187_Val2_49F4 "raw; semantic confidence low; layout evidence ipma_emu_section/FUN_00047574; semantics evidence: ipma_emu_section FUN_00047574 RAM_FEBE49F4";
+CM_ SG_ 391 Acc187_A_Val "raw; semantic confidence medium; layout evidence ipma_emu_setter/FUN_000638c8; semantics evidence: FUN_00047574: FUN_000638c8((int)((fRamfebe4954 - -20.0) / 0.0039) & 0xffff)";
+CM_ SG_ 391 Acc187_Percent "raw; semantic confidence medium; layout evidence ipma_emu_section/FUN_00047574; semantics evidence: FUN_00047574: clamp fRamfebe496c to 100.0; uRamfebdf283 = (char)(int)(fRamfebe496c * 2.0)";
+CM_ SG_ 391 Acc187_Flag_4A61 "flag; semantic confidence low; layout evidence ipma_emu_section/FUN_00047574; semantics evidence: ipma_emu_section FUN_00047574 RAM_FEBE4A61";
+CM_ SG_ 391 Acc187_Val4_49F5 "raw; semantic confidence low; layout evidence ipma_emu_section/FUN_00047574; semantics evidence: ipma_emu_section FUN_00047574 RAM_FEBE49F5";
+CM_ SG_ 391 Acc187_Val2_49F7 "raw; semantic confidence low; layout evidence ipma_emu_section/FUN_00047574; semantics evidence: ipma_emu_section FUN_00047574 RAM_FEBE49F7";
+CM_ SG_ 391 Acc187_Val2_4A01 "raw; semantic confidence low; layout evidence ipma_emu_section/FUN_00047574; semantics evidence: ipma_emu_section FUN_00047574 RAM_FEBE4A01";
+CM_ SG_ 391 Acc187_Flag_4A60 "flag; semantic confidence low; layout evidence ipma_emu_section/FUN_00047574; semantics evidence: ipma_emu_section FUN_00047574 RAM_FEBE4A60";
+CM_ SG_ 391 Acc187_Flag_4A5F "flag; semantic confidence low; layout evidence ipma_emu_section/FUN_00047574; semantics evidence: ipma_emu_section FUN_00047574 RAM_FEBE4A5F";
+CM_ SG_ 390 Acc186_Const_Bits6_7 "const; semantic confidence medium; layout evidence ipma_emu_const/FUN_000472ce; semantics evidence: FUN_000472ce emu_const 0; 'DAT_febdf278 = DAT_febdf278 & 0x3f' clears bits 6-7 of byte0";
+CM_ SG_ 390 AccBrkTot_A_Rq "raw; semantic confidence medium; layout evidence ipma_emu_setter/FUN_00063918; semantics evidence: FUN_000472ce: FUN_00063918((int)((fVar6 - -20.0) / 0.0039) & 0xffff); clamp 11.9449 (name by Ford convention)";
+CM_ SG_ 390 AccPrpl_A_Rq "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00063968; semantics evidence: FUN_000472ce: FUN_00063968((int)((fVar6 - -5.0) / 0.01) & 0xffff); clamp 5.23 (name guessed from Ford ACCDATA layout)";
+CM_ SG_ 390 Acc186_Flag_4A41 "flag; semantic confidence low; layout evidence ipma_emu_section/FUN_000472ce; semantics evidence: ipma_emu_section FUN_000472ce RAM_FEBE4A41";
+CM_ SG_ 390 Acc186_Flag_4A40 "flag; semantic confidence low; layout evidence ipma_emu_section/FUN_000472ce; semantics evidence: ipma_emu_section FUN_000472ce RAM_FEBE4A40";
+CM_ SG_ 390 Acc186_Flag_4A53 "flag; semantic confidence low; layout evidence ipma_emu_section/FUN_000472ce; semantics evidence: ipma_emu_section FUN_000472ce RAM_FEBE4A53";
+CM_ SG_ 390 Acc186_Flag_4A49 "flag; semantic confidence low; layout evidence ipma_emu_section/FUN_000472ce; semantics evidence: ipma_emu_section FUN_000472ce RAM_FEBE4A49";
+CM_ SG_ 390 Acc186_Flag_4A45 "flag; semantic confidence low; layout evidence ipma_emu_section/FUN_000472ce; semantics evidence: ipma_emu_section FUN_000472ce RAM_FEBE4A45";
+CM_ SG_ 390 AccVeh_V_Trg "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_000639b8; semantics evidence: FUN_000472ce: FUN_000639b8((int)(DAT_febe4950 * 2.0) & 0xffff); clamp 255.5, factor 0.5 (unit unverified)";
+CM_ SG_ 390 Acc186_Flag_4A3E "flag; semantic confidence low; layout evidence ipma_emu_section/FUN_000472ce; semantics evidence: ipma_emu_section FUN_000472ce RAM_FEBE4A3E";
+CM_ SG_ 390 Acc186_Flag_4A3F "flag; semantic confidence low; layout evidence ipma_emu_section/FUN_000472ce; semantics evidence: ipma_emu_section FUN_000472ce RAM_FEBE4A3F";
+CM_ SG_ 390 Acc186_Flag_4A42 "flag; semantic confidence low; layout evidence ipma_emu_section/FUN_000472ce; semantics evidence: ipma_emu_section FUN_000472ce RAM_FEBE4A42";
+CM_ SG_ 390 Acc186_Flag_4A54 "flag; semantic confidence low; layout evidence ipma_emu_section/FUN_000472ce; semantics evidence: ipma_emu_section FUN_000472ce RAM_FEBE4A54";
+CM_ SG_ 390 Acc186_Flag_4A55 "flag; semantic confidence low; layout evidence ipma_emu_section/FUN_000472ce; semantics evidence: ipma_emu_section FUN_000472ce RAM_FEBE4A55";
+CM_ SG_ 390 Acc186_Flag_4A51 "flag; semantic confidence low; layout evidence ipma_emu_section/FUN_000472ce; semantics evidence: ipma_emu_section FUN_000472ce RAM_FEBE4A51";
+CM_ SG_ 390 AccPrpl_A_Pred "raw; semantic confidence low; layout evidence ipma_emu_setter/FUN_00063a02; semantics evidence: FUN_000472ce: FUN_00063a02((int)((fVar6 - -5.0) / 0.01) & 0xffff) from DAT_febe494c; clamp 5.23";
+CM_ SG_ 1215 IPMA_4BF_Byte0 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: DAT_febd098a = DAT_febdf348 (byte0, reversed copy)";
+CM_ SG_ 1215 IPMA_4BF_Byte1 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: DAT_febd0989 = DAT_febdf349 (byte1, reversed copy)";
+CM_ SG_ 1215 IPMA_4BF_Byte2 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: DAT_febd0988 = DAT_febdf34a (byte2, reversed copy)";
+CM_ SG_ 1215 IPMA_4BF_Byte3 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: DAT_febd0987 = DAT_febdf34b (byte3, reversed copy)";
+CM_ SG_ 1215 IPMA_4BF_Byte4 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: DAT_febd0986 = DAT_febdf34c (byte4, reversed copy)";
+CM_ SG_ 1215 IPMA_4BF_Byte5 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: DAT_febd0985 = DAT_febdf34d (byte5, reversed copy)";
+CM_ SG_ 1215 IPMA_4BF_Byte6 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: DAT_febd0984 = DAT_febdf34e (byte6, reversed copy)";
+CM_ SG_ 1215 IPMA_4BF_Byte7 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: DAT_febd0983 = DAT_febdf34f (byte7, reversed copy)";
+CM_ SG_ 1214 IPMA_4BE_Byte0 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: DAT_febd0982 = DAT_febdf350 (byte0, reversed copy)";
+CM_ SG_ 1214 IPMA_4BE_Byte1 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: DAT_febd0981 = DAT_febdf351 (byte1, reversed copy)";
+CM_ SG_ 1214 IPMA_4BE_Byte2 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: DAT_febd0980 = DAT_febdf352 (byte2, reversed copy)";
+CM_ SG_ 1214 IPMA_4BE_Byte3 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: DAT_febd097f = DAT_febdf353 (byte3, reversed copy)";
+CM_ SG_ 1214 IPMA_4BE_Byte4 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: DAT_febd097e = DAT_febdf354 (byte4, reversed copy)";
+CM_ SG_ 1214 IPMA_4BE_Byte5 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: DAT_febd097d = DAT_febdf355 (byte5, reversed copy)";
+CM_ SG_ 1214 IPMA_4BE_Byte6 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: DAT_febd097c = DAT_febdf356 (byte6, reversed copy)";
+CM_ SG_ 1214 IPMA_4BE_Byte7 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: DAT_febd097b = DAT_febdf357 (byte7, reversed copy)";
+CM_ SG_ 1200 IPMA_4B0_Val9_Minus256 "data; semantic confidence low; layout evidence ipma_emu_getter/FUN_00060222; semantics evidence: FUN_0004a086: sRamfebd0934 = FUN_00060222()-0x100 ((b0&1)<<8|b1)";
+CM_ SG_ 1200 IPMA_4B0_Stat_B4_Lo3 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004a0ba; semantics evidence: FUN_0004a0ba: DAT_febd0990 = byte4 & 7";
+CM_ SG_ 1200 IPMA_4B0_Val13_Inv1FFF "data; semantic confidence low; layout evidence ipma_emu_getter/FUN_00060262; semantics evidence: FUN_0004a042: v=FUN_00060262(); if(v<0x1fff) d0946=v<<2 else 0x7ffc";
+CM_ SG_ 1126 GpsUtc_Hour "data; semantic confidence medium; layout evidence ipma_c_inline_read/FUN_0004b704; semantics evidence: FUN_0004b704: if(b0>>3<0x18) d098b=b0>>3 else 0x1f";
+CM_ SG_ 1126 GpsUtc_Valid_B0b2 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_00024f20; semantics evidence: FUN_00024f20: (byte0&4) copied to record bit7";
+CM_ SG_ 1126 GpsUtc_Minute "data; semantic confidence medium; layout evidence ipma_c_inline_read/FUN_0004b704; semantics evidence: FUN_0004b704: if(b1>>2<0x3c) d098c=b1>>2 else 0x3f";
+CM_ SG_ 1126 GpsUtc_Second "data; semantic confidence medium; layout evidence ipma_c_inline_read/FUN_0004b704; semantics evidence: FUN_0004b704: if(b2>>2<0x3c) d098d=b2>>2 else 0x3f";
+CM_ SG_ 1126 GpsUtc_Day "data; semantic confidence medium; layout evidence ipma_c_inline_read/FUN_0004b704; semantics evidence: FUN_0004b704: d098e=((b4&0x3f)>>1)+1";
+CM_ SG_ 1126 GpsUtc_Month "data; semantic confidence medium; layout evidence ipma_c_inline_read/FUN_0004b704; semantics evidence: FUN_0004b704: d098f=(b5>>4)+1";
+CM_ SG_ 1126 GpsUtc_Year "data; semantic confidence medium; layout evidence ipma_c_inline_read/FUN_0004b704; semantics evidence: FUN_0004b704: d0948=(b6>>3)+0x7da (2010 base)";
+CM_ SG_ 1124 IPMA_464_Word_B3B4 "raw; semantic confidence low; layout evidence ipma_emu_getter/FUN_000602ee; semantics evidence: FUN_000602ee: CONCAT11(byte3,byte4); stored to record bytes";
+CM_ SG_ 1122 IPMA_462_B0_Hi4 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_00024f20; semantics evidence: FUN_00024f20: (DAT_febde3b8&0xf0)>>4 -> record";
+CM_ SG_ 1122 IPMA_462_B1_Hi4 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_00024f20; semantics evidence: FUN_00024f20: (b1>>2&0x3c)>>2 -> record";
+CM_ SG_ 1122 IPMA_462_B1_Lo2 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_00024f20; semantics evidence: FUN_00024f20: b1&3 -> record";
+CM_ SG_ 1122 IPMA_462_Val14_B2B3 "raw; semantic confidence low; layout evidence ipma_emu_getter/FUN_0006032a; semantics evidence: FUN_0006032a: byte3>>2 | byte2<<6 (14 bit)";
+CM_ SG_ 1122 IPMA_462_B3_Lo2 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_00024f20; semantics evidence: FUN_00024f20: b3&3 -> record";
+CM_ SG_ 1122 IPMA_462_Val9_B4B5 "raw; semantic confidence low; layout evidence ipma_emu_getter/FUN_0006036e; semantics evidence: FUN_0006036e: byte5>>7 | byte4<<1 (9 bit)";
+CM_ SG_ 1122 IPMA_462_Val6_B5 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_00024f20; semantics evidence: FUN_00024f20: ((b5&0x7f)>>1)<<2 -> record";
+CM_ SG_ 1122 IPMA_462_Val14_B6B7 "raw; semantic confidence low; layout evidence ipma_emu_getter/FUN_000603b2; semantics evidence: FUN_000603b2: byte7>>2 | byte6<<6 (14 bit)";
+CM_ SG_ 1100 IPMA_44C_Byte0_Valid "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: if(byte1&0x80) d094e=(ushort)byte0*100";
+CM_ SG_ 1091 IPMA_443_Flag_B0b7 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: DAT_febd09ef = DAT_febdf380>>7";
+CM_ SG_ 1082 IPMA_43A_Flag_B6b6 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: d09f0=(byte6<<0x19)>>0x1f";
+CM_ SG_ 1082 IPMA_43A_Valid_B6b5 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: if((byte6&0x20)==0) d0871=0 else {..d0871=3}";
+CM_ SG_ 1080 IPMA_438_Enum_B0_Hi2 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: if((byte0&0x20) && byte0>>6<4) d0979=byte0>>6";
+CM_ SG_ 1080 IPMA_438_B0_Lo6 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b6d4; semantics evidence: FUN_0004b6d4: bit5 set -> d086f=3 else 0; rest unused";
+CM_ SG_ 1080 IPMA_438_Flag_B6b3 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: d09fa=(byte6<<0x1c)>>0x1f if(byte6&4)";
+CM_ SG_ 1080 IPMA_438_Flag_B6b3_Valid "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: if(DAT_febdf37e&4) d09fa=...";
+CM_ SG_ 1073 IPMA_431_ValA_Half "data; semantic confidence medium; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: d0910=(float)((byte0&0xf)>>1)*0.5";
+CM_ SG_ 1073 IPMA_431_ValA_Valid "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: if(byte0&1) d0910=...";
+CM_ SG_ 1073 IPMA_431_ValB_100plus "data; semantic confidence medium; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: d0914=(float)(byte1>>4)*0.5+100.0";
+CM_ SG_ 1073 IPMA_431_ValB_Valid "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: if(byte1&8) d0914=...";
+CM_ SG_ 1072 IPMA_430_Flag_B0b7 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004a468; semantics evidence: FUN_0004a468: if(byte0&2) DAT_febd09d7=byte0>>7";
+CM_ SG_ 1072 IPMA_430_Valid_Temp_B0b3 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004a336; semantics evidence: FUN_0004a336: if(byte0&8) d0908 = byte5*0.5-40 (>=0xFE -> 87.5)";
+CM_ SG_ 1072 IPMA_430_Valid_B4b3_B0b2 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004a336; semantics evidence: FUN_0004a336: if(byte0&4) d09d8=(byte4<<0x1c)>>0x1f";
+CM_ SG_ 1072 IPMA_430_Ok_B0b1 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004a434; semantics evidence: FUN_0004a434: d09d9=-(char)(bit1); ==0 -> d085f=0 else 3";
+CM_ SG_ 1072 IPMA_430_Valid24_B0b0 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004a336; semantics evidence: FUN_0004a336: if(byte0&1) DAT_febd093c=FUN_0006047e() (24-bit)";
+CM_ SG_ 1072 IPMA_430_Value24 "raw; semantic confidence low; layout evidence ipma_emu_getter/FUN_0006047e; semantics evidence: FUN_0006047e: CONCAT12(byte1,CONCAT11(byte2,byte3)) -> d093c; FUN_00063cf2 writes it to 0xFEBDF4F0..2";
+CM_ SG_ 1072 IPMA_430_Flag_B4b3 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004a336; semantics evidence: FUN_0004a336: DAT_febd09d8=(DAT_febdf30c<<0x1c)>>0x1f";
+CM_ SG_ 1059 IPMA_423_Val9 "raw; semantic confidence low; layout evidence ipma_emu_getter/FUN_000604c0; semantics evidence: FUN_000604c0: (byte5&0x7f)<<2 | byte6>>6; <0x200 -> d0950";
+CM_ SG_ 1059 IPMA_423_Val9_Valid "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: if(byte6&0x20 && v<0x200) d0950=v";
+CM_ SG_ 1056 IPMA_420_Val_B6_Lo6 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004e610; semantics evidence: FUN_0004e610: DAT_febd0994=(byte6<<0x1a)>>0x1b (bits1-5)";
+CM_ SG_ 1054 IPMA_41E_Enum_B0_Hi3 "enum; semantic confidence low; layout evidence ipma_c_inline_read/FUN_00049a5e; semantics evidence: FUN_00049a5e: byte0>>5 in 0..7 -> DAT_febd0955";
+CM_ SG_ 1047 IPMA_417_Stat_B2_b56 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b7a6; semantics evidence: FUN_0004b7a6: DAT_febd0999=(byte2<<0x19)>>0x1e";
+CM_ SG_ 1047 IPMA_417_Enum_B2_b24 "enum; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b7a6; semantics evidence: FUN_0004b7a6: u=(byte2&0x1f)>>2; if(u<8) d09b0=u; u==4 -> d086e=0 else 3";
+CM_ SG_ 1046 IPMA_416_Flag_B1b7 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_00049a5e; semantics evidence: FUN_00049a5e: DAT_febd09d1 = DAT_febdf2d9>>7";
+CM_ SG_ 1046 IPMA_416_Enum_B5_Lo5 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_00049a5e; semantics evidence: FUN_00049a5e: bits1-2 (<4) -> d0962; bits3-4 (<4) -> d0963; bit0 unused";
+CM_ SG_ 1034 IPMA_40A_Byte0 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_00060dfa; semantics evidence: FUN_00060dfa: param_1[0] = byte0 (verbatim copy)";
+CM_ SG_ 1034 IPMA_40A_Byte1 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_00060dfa; semantics evidence: FUN_00060dfa: param_1[1] = byte1 (verbatim copy)";
+CM_ SG_ 1034 IPMA_40A_Byte2 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_00060dfa; semantics evidence: FUN_00060dfa: param_1[2] = byte2 (verbatim copy)";
+CM_ SG_ 1034 IPMA_40A_Byte3 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_00060dfa; semantics evidence: FUN_00060dfa: param_1[3] = byte3 (verbatim copy)";
+CM_ SG_ 1034 IPMA_40A_Byte4 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_00060dfa; semantics evidence: FUN_00060dfa: param_1[4] = byte4 (verbatim copy)";
+CM_ SG_ 1034 IPMA_40A_Byte5 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_00060dfa; semantics evidence: FUN_00060dfa: param_1[5] = byte5 (verbatim copy)";
+CM_ SG_ 1034 IPMA_40A_Byte6 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_00060dfa; semantics evidence: FUN_00060dfa: param_1[6] = byte6 (verbatim copy)";
+CM_ SG_ 1034 IPMA_40A_Byte7 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_00060dfa; semantics evidence: FUN_00060dfa: param_1[7] = byte7 (verbatim copy)";
+CM_ SG_ 1003 IPMA_3EB_Byte0 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: DAT_febd0997 = DAT_febdf300 (raw byte)";
+CM_ SG_ 1003 IPMA_3EB_Enum_B1_Lo3 "enum; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004a0d6; semantics evidence: FUN_0004a0d6: if(d0853&0x20 && (byte1&7)<5) DAT_febd095b=byte1&7";
+CM_ SG_ 994 IPMA_3E2_Word_B0B1 "raw; semantic confidence low; layout evidence ipma_emu_getter/FUN_00060508; semantics evidence: FUN_0004b26e: DAT_febd094c = FUN_00060508() = CONCAT11(byte0,byte1)";
+CM_ SG_ 994 IPMA_3E2_Word_B2B3 "raw; semantic confidence low; layout evidence ipma_emu_getter/FUN_00060544; semantics evidence: FUN_0004b26e: DAT_febd094a = FUN_00060544() = CONCAT11(byte2,byte3)";
+CM_ SG_ 994 IPMA_3E2_Stat_B4_Hi3 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: DAT_febd0996 = DAT_febdf398>>5 (byte4)";
+CM_ SG_ 994 IPMA_3E2_Stat_B5_Hi3 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: DAT_febd0995 = DAT_febdf399>>5 (byte5)";
+CM_ SG_ 992 IPMA_3E0_Word_B0B1 "raw; semantic confidence low; layout evidence ipma_emu_getter/FUN_00060580; semantics evidence: FUN_00060580: CONCAT11(byte0,byte1) -> DAT_febd0940";
+CM_ SG_ 992 IPMA_3E0_Word_B2B3 "raw; semantic confidence low; layout evidence ipma_emu_getter/FUN_000605bc; semantics evidence: FUN_000605bc: CONCAT11(byte2,byte3) -> DAT_febd0942";
+CM_ SG_ 992 IPMA_3E0_Enum_B4_Hi3 "enum; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004a336; semantics evidence: FUN_0004a336: if(byte4>>5 <5) DAT_febd0967=byte4>>5";
+CM_ SG_ 992 IPMA_3E0_Enum_B4_Lo5 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004a336; semantics evidence: FUN_0004a336: if((byte4&0x1f)>>2 <6) DAT_febd0968=(byte4<<0x1b)>>0x1d (bits2-4 used)";
+CM_ SG_ 972 IPMA_3CC_Flag_B7 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b7a6; semantics evidence: FUN_0004b7a6: DAT_febd09ed=byte0>>7";
+CM_ SG_ 972 IPMA_3CC_Ok_B6 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b7a6; semantics evidence: FUN_0004b7a6: d09ee=-(char)(..bit6); if ==1 d0865=0 else 3";
+CM_ SG_ 972 IPMA_3CC_Stat_B4_2b "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b7a6; semantics evidence: FUN_0004b7a6: DAT_febd0978=(byte0<<0x1a)>>0x1e (bits4-5)";
+CM_ SG_ 972 IPMA_3CC_Flag_B3 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b7a6; semantics evidence: FUN_0004b7a6: DAT_febd09f4=(byte0<<0x1c)>>0x1f";
+CM_ SG_ 963 IPMA_3C3_Flag_B0b1 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: DAT_febd09ec=(byte0<<0x1e)>>0x1f";
+CM_ SG_ 963 IPMA_3C3_Stat_B1_Hi2 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: DAT_febd0977=byte1>>6";
+CM_ SG_ 947 IPMA_3B3_Enum_B0_Hi4 "enum; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004a0d6; semantics evidence: FUN_0004a0d6: nibble in {0,1,2,4,8,0xF} -> DAT_febd09ac";
+CM_ SG_ 947 IPMA_3B3_Flag_B0b1 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004a0d6; semantics evidence: FUN_0004a0d6: DAT_febd09eb=(byte0<<0x1e)>>0x1f";
+CM_ SG_ 947 IPMA_3B3_Enum_B1_Hi2 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004a0d6; semantics evidence: FUN_0004a0d6: if(byte1>>6 <4) DAT_febd0964=byte1>>6";
+CM_ SG_ 947 IPMA_3B3_Stat_B1_Lo2 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004a0d6; semantics evidence: FUN_0004a0d6: DAT_febd0975=byte1&3";
+CM_ SG_ 947 IPMA_3B3_Enum_B4_Hi4 "enum; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004a2ce; semantics evidence: FUN_0004a2ce: nibble in {0,1,2,3,0xE,0xF} -> DAT_febd0966";
+CM_ SG_ 947 IPMA_3B3_Enum_B5 "enum; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004a0d6; semantics evidence: FUN_0004a0d6: byte5 in {0..5,0xFE,0xFF} -> DAT_febd0965";
+CM_ SG_ 947 IPMA_3B3_Enum_B6_b25 "enum; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004a0d6; semantics evidence: FUN_0004a0d6: u=(byte6&0x3f)>>2 in {0,1,3} -> DAT_febd095c";
+CM_ SG_ 947 IPMA_3B3_Stat_B7_Hi2 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004a0d6; semantics evidence: FUN_0004a0d6: DAT_febd0976=byte7>>6";
+CM_ SG_ 947 IPMA_3B3_Flag_B7b5 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004a0d6; semantics evidence: FUN_0004a0d6: DAT_febd09d3=(byte7<<0x1a)>>0x1f";
+CM_ SG_ 935 IPMA_3A7_Stat_B1_Hi3 "enum; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: if(byte1>>5 < 5) d09a0 = byte1>>5 (values 5-7 rejected)";
+CM_ SG_ 935 IPMA_3A7_Stat_B1_b12 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: d09aa = (byte1<<0x1d)>>0x1e (2 bits), no check";
+CM_ SG_ 935 IPMA_3A7_Stat_B2_Lo3 "enum; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: if((byte2&7)<5) d099f = byte2&7 (5-7 rejected)";
+CM_ SG_ 935 IPMA_3A7_B5_Sub6 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: bit1,bit0 -> flags; (b>>3)<7 -> 3-bit field d09a7; 6-bit group read as sub-fields";
+CM_ SG_ 935 IPMA_3A7_Stat_B6_b24 "enum; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: u=(byte6&0x1f)>>2; if(u==7||u<4) d09a2=u; ==7 -> status 2 else 3";
+CM_ SG_ 934 IPMA_3A6_Stat_B1_Hi3 "enum; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: if(byte1>>5 < 5) d099c = byte1>>5 (values 5-7 rejected)";
+CM_ SG_ 934 IPMA_3A6_Stat_B1_b12 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: d09a9 = (byte1<<0x1d)>>0x1e (2 bits), no check";
+CM_ SG_ 934 IPMA_3A6_Stat_B2_Lo3 "enum; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: if((byte2&7)<5) d099b = byte2&7 (5-7 rejected)";
+CM_ SG_ 934 IPMA_3A6_B5_Sub6 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: bit1,bit0 -> flags; (b>>3)<7 -> 3-bit field d09a8; 6-bit group read as sub-fields";
+CM_ SG_ 934 IPMA_3A6_Stat_B6_b24 "enum; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: u=(byte6&0x1f)>>2; if(u==7||u<4) d099e=u; ==7 -> status 2 else 3";
+CM_ SG_ 820 IPMA_334_Flag_B4b1 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: DAT_febd09f3 = (DAT_febdf390<<0x1e)>>0x1f (byte4 bit1)";
+CM_ SG_ 820 IPMA_334_Status2_B6b4 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b9aa; semantics evidence: FUN_0004b9aa: DAT_febd09a4 = (DAT_febdf392<<0x1a)>>0x1e (byte6 bits4-5), no range check";
+CM_ SG_ 578 Sig242_Raw16 "raw; semantic confidence low; layout evidence ipma_emu_getter/FUN_000605f8; semantics evidence: FUN_0004b26e: DAT_febd0944 = raw (0xFFFF clamp)";
+CM_ SG_ 578 Sig242_Scaled8 "data; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0005f70a; semantics evidence: FUN_0004b26e: DAT_febd090c = DAT_febdf36c*0.0625; forwarded DAT_febdf3ec";
+CM_ SG_ 570 Sig23A_A_Scaled "data; semantic confidence low; layout evidence ipma_emu_getter/FUN_00060634; semantics evidence: FUN_0004b9da: DAT_febd0920 = raw*0.782779 + -200.0 if raw<0x1ff else 511";
+CM_ SG_ 570 Sig23A_B_9b "data; semantic confidence low; layout evidence ipma_emu_getter/FUN_000606c0; semantics evidence: getter only; same scaling assumed as F00 (not shown in context)";
+CM_ SG_ 570 Sig23A_C_9b "data; semantic confidence low; layout evidence ipma_emu_getter/FUN_00060750; semantics evidence: getter only; same scaling assumed as F00 (not shown in context)";
+CM_ SG_ 570 Sig23A_D_9b "data; semantic confidence low; layout evidence ipma_emu_getter/FUN_00060798; semantics evidence: getter only; same scaling assumed as F00 (not shown in context)";
+CM_ SG_ 570 Sig23A_Byte7 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_00049512; semantics evidence: FUN_00049512: DAT_febdf2c6 = DAT_febdf2cf (passthrough)";
+CM_ SG_ 560 GearPos_230_5b "enum; semantic confidence medium; layout evidence ipma_c_inline_read/FUN_0004a81e; semantics evidence: FUN_0004a81e: bits9-12 -> DAT_febd096e; (b&0x1f)>>1==0xf -> state 0";
+CM_ SG_ 535 WhlSpeed_FL_217 "data; semantic confidence low; layout evidence ipma_emu_getter/FUN_000607e0; semantics evidence: FUN_00049f02/f52/fa2/ff2: raw*0.01 if raw<0x7ffe else 327.67";
+CM_ SG_ 535 WhlSpeed_FR_217 "data; semantic confidence low; layout evidence ipma_emu_getter/FUN_00060820; semantics evidence: FUN_00049f02/f52/fa2/ff2: raw*0.01 if raw<0x7ffe else 327.67";
+CM_ SG_ 535 WhlSpeed_RL_217 "data; semantic confidence low; layout evidence ipma_emu_getter/FUN_00060860; semantics evidence: FUN_00049f02/f52/fa2/ff2: raw*0.01 if raw<0x7ffe else 327.67";
+CM_ SG_ 535 WhlSpeed_RR_217 "data; semantic confidence low; layout evidence ipma_emu_getter/FUN_000608a0; semantics evidence: FUN_00049f02/f52/fa2/ff2: raw*0.01 if raw<0x7ffe else 327.67";
+CM_ SG_ 534 Sig216_Enum2b_b38 "enum; semantic confidence low; layout evidence ipma_c_inline_read/FUN_00049cc4; semantics evidence: FUN_00049cc4: DAT_febd0953; ==3 -> state 0";
+CM_ SG_ 534 Sig216_Enum2b_b32 "enum; semantic confidence low; layout evidence ipma_c_inline_read/FUN_00049d00; semantics evidence: FUN_00049d00: DAT_febd0954; ==3 -> state 0";
+CM_ SG_ 531 Sig213_Flag_b23 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_00049a5e; semantics evidence: read expr: ipma_c_inline_read FUN_00049a5e DAT_febdf2d2 >> 7";
+CM_ SG_ 531 Sig213_Flag_b22 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_00049a5e; semantics evidence: read expr: ipma_c_inline_read FUN_00049a5e (byte)(((uint)DAT_febdf2d2 << 0x19) >> 0x1f)";
+CM_ SG_ 531 Sig213_Flag_b31 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_00049a5e; semantics evidence: read expr: ipma_c_inline_read FUN_00049a5e DAT_febdf2d3 >> 7";
+CM_ SG_ 531 Sig213_Enum2b_b27 "enum; semantic confidence low; layout evidence ipma_c_inline_read/FUN_00049a5e; semantics evidence: FUN_00049a5e: (b3&0x1f)>>3<4 -> DAT_febd097a; ==3 -> state 0";
+CM_ SG_ 531 Sig213_Raw_b24_l3 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_00049a5e; semantics evidence: read expr: ipma_c_inline_read FUN_00049a5e DAT_febdf2d3 & 7";
+CM_ SG_ 531 Sig213_Flag_b39 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_00049a5e; semantics evidence: read expr: ipma_c_inline_read FUN_00049a5e DAT_febdf2d4 >> 7";
+CM_ SG_ 531 Sig213_Flag_b32 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_00049a5e; semantics evidence: read expr: ipma_c_inline_read FUN_00049a5e DAT_febdf2d4 & 1";
+CM_ SG_ 531 Sig213_Flag_b45 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_00049a5e; semantics evidence: read expr: ipma_c_inline_read FUN_00049a5e (byte)(((uint)DAT_febdf2d5 << 0x1a) >> 0x1f)";
+CM_ SG_ 531 Sig213_Flag_b44 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004e3d2; semantics evidence: FUN_0004e3d2: DAT_febd09c7=bit; local DAT_febd0993=~(bit+counter) generated by IPMA, not a frame CRC";
+CM_ SG_ 531 Sig213_Flag_b43 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_00049a5e; semantics evidence: read expr: ipma_c_inline_read FUN_00049a5e (byte)(((uint)DAT_febdf2d5 << 0x1c) >> 0x1f)";
+CM_ SG_ 531 Sig213_Flag_b42 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_00049a5e; semantics evidence: read expr: ipma_c_inline_read FUN_00049a5e (byte)(((uint)DAT_febdf2d5 << 0x1d) >> 0x1f)";
+CM_ SG_ 531 Sig213_Scaled10 "data; semantic confidence low; layout evidence ipma_emu_getter/FUN_000608e0; semantics evidence: FUN_00049d38: DAT_febd08c8 = raw*0.035 + -17.9 if raw<0x3fe else 17.905";
+CM_ SG_ 531 Sig213_Flag_b63 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_00049a5e; semantics evidence: read expr: ipma_c_inline_read FUN_00049a5e DAT_febdf2d7 >> 7";
+CM_ SG_ 531 Sig213_Flag_b62 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_00049a5e; semantics evidence: read expr: ipma_c_inline_read FUN_00049a5e (byte)(((uint)DAT_febdf2d7 << 0x19) >> 0x1f)";
+CM_ SG_ 531 Sig213_Flag_b61 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_00049a5e; semantics evidence: read expr: ipma_c_inline_read FUN_00049a5e (byte)(((uint)DAT_febdf2d7 << 0x1a) >> 0x1f)";
+CM_ SG_ 531 Sig213_Flag_b60 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_00049a5e; semantics evidence: read expr: ipma_c_inline_read FUN_00049a5e (byte)(((uint)DAT_febdf2d7 << 0x1b) >> 0x1f)";
+CM_ SG_ 531 Sig213_Flag_b59 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_00049a5e; semantics evidence: read expr: ipma_c_inline_read FUN_00049a5e (byte)(((uint)DAT_febdf2d7 << 0x1c) >> 0x1f)";
+CM_ SG_ 531 Sig213_Flag_b58 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_00049a5e; semantics evidence: read expr: ipma_c_inline_read FUN_00049a5e (byte)(((uint)DAT_febdf2d7 << 0x1d) >> 0x1f)";
+CM_ SG_ 531 Sig213_Flag_b57 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_00049a5e; semantics evidence: read expr: ipma_c_inline_read FUN_00049a5e (byte)(((uint)DAT_febdf2d7 << 0x1e) >> 0x1f)";
+CM_ SG_ 531 Sig213_Flag_b56 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_00049a5e; semantics evidence: read expr: ipma_c_inline_read FUN_00049a5e DAT_febdf2d7 & 1";
+CM_ SG_ 516 ApedPos_D_Qf "enum; semantic confidence medium; layout evidence ipma_c_inline_read/FUN_0004a642; semantics evidence: FUN_0004a642: b>>6 -> DAT_febd0969; ==0 -> state 0 else 3";
+CM_ SG_ 516 ApedPosScal_Pc_Actl "data; semantic confidence medium; layout evidence ipma_emu_getter/FUN_00060920; semantics evidence: FUN_0004a5fe: fRamfebd08f0 = raw*0.1 if raw<0x400";
+CM_ SG_ 514 Sig202_Enum3b "enum; semantic confidence medium; layout evidence ipma_c_inline_read/FUN_0004a686; semantics evidence: FUN_0004a686: stored if <4 or 7 (DAT_febd096f); ==7 -> state 0";
+CM_ SG_ 514 Sig202_Qf "enum; semantic confidence medium; layout evidence ipma_c_inline_read/FUN_0004a6c6; semantics evidence: FUN_0004a6c6: ==0 -> state 0 else 3 (DAT_febd096a)";
+CM_ SG_ 514 Sig202_Scaled9 "data; semantic confidence low; layout evidence ipma_emu_getter/FUN_00060960; semantics evidence: FUN_0004a748: DAT_febd08ec = raw*0.5";
+CM_ SG_ 514 Sig202_Scaled16 "data; semantic confidence low; layout evidence ipma_emu_getter/FUN_000609a0; semantics evidence: FUN_0004a70a: fRamfebd08e8 = raw*0.01 (signedness per int cast not proven)";
+CM_ SG_ 512 Sig200_State4b "enum; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b26e; semantics evidence: FUN_0004b26e: stored if <8 or ==0xf (DAT_febd0974)";
+CM_ SG_ 392 Sig188_Flag_b7 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004a306; semantics evidence: FUN_0004a306: DAT_febd09d6 = byte>>7";
+CM_ SG_ 392 Sig188_Flag_b6 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004a306; semantics evidence: FUN_0004a306: DAT_febd09d4";
+CM_ SG_ 392 Sig188_Flag_b5 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004a306; semantics evidence: FUN_0004a306: DAT_febd09d5";
+CM_ SG_ 376 Sig178_Qf "enum; semantic confidence medium; layout evidence ipma_c_inline_read/FUN_0004a488; semantics evidence: FUN_0004a488: (b&0xf)>>2 <4 -> uRamfebd09b4; ==0 -> state 0 else 3";
+CM_ SG_ 376 Sig178_Scaled10 "data; semantic confidence low; layout evidence ipma_emu_getter/FUN_000609dc; semantics evidence: FUN_0004a488: fRamfebd08f4 = raw*0.25 + -128.0";
+CM_ SG_ 359 Sig167_Enum2b_b4 "enum; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004a518; semantics evidence: FUN_0004a518: DAT_febd0971 = bits4-5 of byte0";
+CM_ SG_ 359 Sig167_Enum3b_b1 "enum; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004a518; semantics evidence: FUN_0004a518: ((b&0xf)>>1)<5 -> DAT_febd0970 (bit0 unused)";
+CM_ SG_ 357 Sig165_Flag_b7 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004a518; semantics evidence: read expr: ipma_c_inline_read FUN_0004a518 DAT_febdf320 >> 7";
+CM_ SG_ 357 Sig165_Flag_b6 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004a802; semantics evidence: read expr: ipma_c_inline_read FUN_0004a802 (byte)(((uint)DAT_febdf320 << 0x19) >> 0x1f)";
+CM_ SG_ 357 Sig165_Field6b "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004a7a4; semantics evidence: FUN_0004a7a4: bits4-5 (enum 0..3) -> DAT_febd096c; bit3 -> bRamfebd09e9";
+CM_ SG_ 357 Sig165_Enum3b "enum; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004a7cc; semantics evidence: FUN_0004a7cc: stored if <6; ==1 -> state 0 else 3";
+CM_ SG_ 357 Sig165_Byte2 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004a518; semantics evidence: FUN_0004a518: uRamfebd09a6 = uRamfebdf322";
+CM_ SG_ 357 Sig165_Enum2b_b38 "enum; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004a518; semantics evidence: FUN_0004a518: bRamfebd095d = byte4>>6";
+CM_ SG_ 357 Sig165_Flag_b41 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004a518; semantics evidence: read expr: ipma_c_inline_read FUN_0004a518 (byte)(((uint)bRamfebdf325 << 0x1e) >> 0x1f)";
+CM_ SG_ 146 Accel1_092 "data; semantic confidence low; layout evidence ipma_emu_getter/FUN_00060a1c; semantics evidence: FUN_00060a1c->fRamfebd08fc = raw*0.01 + -40.0 (F00 = FUN_00060a1c)";
+CM_ SG_ 146 Accel2_092 "data; semantic confidence low; layout evidence ipma_emu_getter/FUN_00060a5c; semantics evidence: FUN_00060a5c->fRamfebd08f8 = raw*0.01 + -40.0 (F01 = FUN_00060a5c)";
+CM_ SG_ 145 VehYaw_W_Actl "data; semantic confidence medium; layout evidence ipma_emu_getter/FUN_00060a9c; semantics evidence: FUN_0004e42e: raw<0xfffe ? raw*0.0002 + -6.5 : 6.607; ==0xFFFF -> valid-state 0";
+CM_ SG_ 145 VehYawWActl_D_Qf "enum; semantic confidence medium; layout evidence ipma_c_inline_read/FUN_0004aeba; semantics evidence: FUN_0004aeba: (b6&0x3f)>>4 <4 -> uRamfebd09bc; ==0 -> state 0 else 3";
+CM_ SG_ 133 Sig085_Scaled16 "data; semantic confidence low; layout evidence ipma_emu_getter/FUN_00060ad8; semantics evidence: FUN_0004b7a6: DAT_febd0904 = raw*0.1 + -3200.0";
+CM_ SG_ 131 Sig083_Field6b "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b08a; semantics evidence: FUN_0004b08a: low4 -> DAT_febd0959 (b&0xf); bits4-5 -> DAT_febd095a enum";
+CM_ SG_ 131 Sig083_Enum3b_b13 "enum; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b08a; semantics evidence: FUN_0004b08a: b9>>5 stored if <5 or ==7 (DAT_febd0972)";
+CM_ SG_ 131 Sig083_Flag_b12 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b08a; semantics evidence: FUN_0004b08a: DAT_febd09df";
+CM_ SG_ 131 Sig083_Flag_b11 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b08a; semantics evidence: FUN_0004b08a: DAT_febd09de";
+CM_ SG_ 131 Sig083_Flag_b8 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b08a; semantics evidence: read expr: ipma_c_inline_read FUN_0004b08a DAT_febde3c9 & 1";
+CM_ SG_ 131 Sig083_Enum2b_b22 "enum; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b08a; semantics evidence: FUN_0004b08a: b10>>6 stored if 0,1,3 (DAT_febd0973); consistency check with cStack_52";
+CM_ SG_ 131 Sig083_Flag_b21 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b08a; semantics evidence: read expr: ipma_c_inline_read FUN_0004b08a (byte)(((uint)DAT_febde3ca << 0x1a) >> 0x1f)";
+CM_ SG_ 131 Sig083_Flag_b20 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b23c; semantics evidence: read expr: ipma_c_inline_read FUN_0004b23c -(char)((int)((uint)DAT_febde3ca << 0x1b) >> 0x1f)";
+CM_ SG_ 131 Sig083_Flag_b31 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b08a; semantics evidence: read expr: ipma_c_inline_read FUN_0004b08a DAT_febde3cb >> 7";
+CM_ SG_ 131 Sig083_Flag_b29 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b08a; semantics evidence: read expr: ipma_c_inline_read FUN_0004b08a (byte)(((uint)DAT_febde3cb << 0x1a) >> 0x1f)";
+CM_ SG_ 131 Sig083_Flag_b28 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b08a; semantics evidence: read expr: ipma_c_inline_read FUN_0004b08a (byte)(((uint)DAT_febde3cb << 0x1b) >> 0x1f)";
+CM_ SG_ 131 Sig083_Flag_b27 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b08a; semantics evidence: read expr: ipma_c_inline_read FUN_0004b08a (byte)(((uint)DAT_febde3cb << 0x1c) >> 0x1f)";
+CM_ SG_ 131 Sig083_Flag_b25 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b08a; semantics evidence: read expr: ipma_c_inline_read FUN_0004b08a (byte)(((uint)DAT_febde3cb << 0x1e) >> 0x1f)";
+CM_ SG_ 131 Sig083_Flag_b24 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b08a; semantics evidence: read expr: ipma_c_inline_read FUN_0004b08a DAT_febde3cb & 1";
+CM_ SG_ 131 Sig083_Flag_b39 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b08a; semantics evidence: read expr: ipma_c_inline_read FUN_0004b08a DAT_febde3cc >> 7";
+CM_ SG_ 131 Sig083_Flag_b38 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b08a; semantics evidence: read expr: ipma_c_inline_read FUN_0004b08a (byte)(((uint)DAT_febde3cc << 0x19) >> 0x1f)";
+CM_ SG_ 131 Sig083_Flag_b37 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b08a; semantics evidence: read expr: ipma_c_inline_read FUN_0004b08a (byte)(((uint)DAT_febde3cc << 0x1a) >> 0x1f)";
+CM_ SG_ 131 Sig083_Enum5b_b32 "raw; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b08a; semantics evidence: FUN_0004b08a: (b12&0x1f)>>3 <3 -> DAT_febd09a5 (bits 35-36)";
+CM_ SG_ 131 Sig083_Flag_b40 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b08a; semantics evidence: read expr: ipma_c_inline_read FUN_0004b08a DAT_febde3cd & 1";
+CM_ SG_ 126 Sig07E_Scaled16 "data; semantic confidence low; layout evidence ipma_emu_getter/FUN_00060b14; semantics evidence: FUN_0004b7a6: DAT_febd091c = raw*0.1 + -3200.0";
+CM_ SG_ 126 Sig07E_Raw15 "raw; semantic confidence low; layout evidence ipma_emu_getter/FUN_00060b50; semantics evidence: getter FUN_00060b50 (15-bit); consumer not located in context";
+CM_ SG_ 126 Sig07E_Qf "enum; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004b7a6; semantics evidence: FUN_0004b7a6 reads (DAT_febdf3bd&0xf)>>2; consumer partially visible";
+CM_ SG_ 125 Sig07D_Raw13x4 "raw; semantic confidence low; layout evidence ipma_emu_getter/FUN_00060b90; semantics evidence: FUN_00049e62: fRamfebd08e4 = (float)(raw<<2)";
+CM_ SG_ 119 VehSpeed_V_077 "data; semantic confidence medium; layout evidence ipma_emu_getter/FUN_00060bd0; semantics evidence: FUN_0004e45e(raw): 0xFFFF->655.35 else raw*0.01 (DAT_febd08d0); also forwarded FUN_00063de0";
+CM_ SG_ 119 Sig077_Scaled12 "data; semantic confidence low; layout evidence ipma_emu_getter/FUN_00060c0c; semantics evidence: FUN_00049dde: raw*0.03663 + -75.0 if raw<0xfff else 74.99985";
+CM_ SG_ 118 Sig076_Scaled15 "data; semantic confidence low; layout evidence ipma_emu_getter/FUN_00060c4c; semantics evidence: FUN_00049d92: fRamfebd08cc = raw*0.1 + -1600.0 if raw<0x8000";
+CM_ SG_ 118 Sig076_Qf "enum; semantic confidence medium; layout evidence ipma_c_inline_read/FUN_00049c8a; semantics evidence: FUN_00049c8a: b>>6<4 -> DAT_febd0952; ==0 -> state 0 else 3";
+CM_ SG_ 90 Sig05A_State3b "enum; semantic confidence medium; layout evidence ipma_c_inline_read/FUN_0004b968; semantics evidence: FUN_0004b968: stored if <4 or 6 or 7; ==7 -> valid-state 0 else 3";
+CM_ SG_ 76 Sig04C_State3b "enum; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004aeba; semantics evidence: FUN_0004aeba: u=(b&0xf)>>1; stored only if u in {0,3,5,7} (bRamfebd0956)";
+CM_ SG_ 76 Sig04C_Qf "enum; semantic confidence medium; layout evidence ipma_c_inline_read/FUN_0004aeba; semantics evidence: FUN_0004aeba: b>>6 <4 -> bRamfebd0958; ==0 -> valid-state 0 else 3";
+CM_ SG_ 76 Sig04C_Flag_b29 "flag; semantic confidence low; layout evidence ipma_c_inline_read/FUN_0004aeba; semantics evidence: FUN_0004aeba: bRamfebd09dd = byte3 bit5";
+VAL_ 1200 IPMA_4B0_Val13_Inv1FFF 8191 "Invalid (stored 0x7FFC)" ;
+VAL_ 1126 GpsUtc_Hour 31 "Invalid" ;
+VAL_ 1126 GpsUtc_Minute 63 "Invalid" ;
+VAL_ 1126 GpsUtc_Second 63 "Invalid" ;
+VAL_ 1047 IPMA_417_Enum_B2_b24 4 "Normal (clears d086e status)" ;
+VAL_ 947 IPMA_3B3_Enum_B0_Hi4 0 "0" 1 "1" 2 "2" 4 "4" 8 "8" 15 "Invalid/SNA?" ;
+VAL_ 947 IPMA_3B3_Enum_B4_Hi4 14 "Error?" 15 "SNA?" ;
+VAL_ 947 IPMA_3B3_Enum_B5 254 "Error?" 255 "SNA?" ;
+VAL_ 947 IPMA_3B3_Enum_B6_b25 0 "0" 1 "1" 3 "3" ;
+VAL_ 935 IPMA_3A7_Stat_B6_b24 7 "Invalid/SNA (sets status 2)" ;
+VAL_ 934 IPMA_3A6_Stat_B6_b24 7 "Invalid/SNA (sets status 2)" ;
+VAL_ 560 GearPos_230_5b 15 "invalid ((v>>1)==0xF)" ;
+VAL_ 534 Sig216_Enum2b_b38 3 "invalid" ;
+VAL_ 534 Sig216_Enum2b_b32 3 "invalid" ;
+VAL_ 516 ApedPos_D_Qf 0 "invalid/faulty (code sets valid-flag=0)" ;
+VAL_ 514 Sig202_Enum3b 7 "unavailable" ;
+VAL_ 514 Sig202_Qf 0 "invalid/faulty (code sets valid-flag=0)" ;
+VAL_ 512 Sig200_State4b 15 "unavailable" ;
+VAL_ 376 Sig178_Qf 0 "invalid/faulty (code sets valid-flag=0)" ;
+VAL_ 357 Sig165_Enum3b 1 "valid(state 0)" ;
+VAL_ 146 Accel1_092 8191 "invalid" 8190 "fault state" ;
+VAL_ 146 Accel2_092 8191 "invalid" 8190 "fault state" ;
+VAL_ 145 VehYawWActl_D_Qf 0 "invalid/faulty (code sets valid-flag=0)" ;
+VAL_ 126 Sig07E_Qf 0 "invalid/faulty (code sets valid-flag=0)" ;
+VAL_ 118 Sig076_Qf 0 "invalid/faulty (code sets valid-flag=0)" ;
+VAL_ 90 Sig05A_State3b 7 "unavailable" ;
+VAL_ 76 Sig04C_State3b 0 "v0" 3 "v3" 5 "v5" 7 "v7" ;
+VAL_ 76 Sig04C_Qf 0 "invalid/faulty (code sets valid-flag=0)" ;

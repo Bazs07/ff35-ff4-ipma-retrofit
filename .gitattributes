@@ -1,0 +1,3 @@
+* text=auto
+docs/data/*.json linguist-generated
+docs/dbc/*.dbc -text

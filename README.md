@@ -31,13 +31,15 @@ What it does **not** do:
 
 The switch rules, with the measurements behind them, are in [docs/switch_protocol.md](docs/switch_protocol.md).
 
+**Research:** how the camera decides, what blocks lane centering and ACC, CAN, DIDs, DTCs, calibration, wiring: [docs/README.md](docs/README.md).
+
 ## Layout
 
 ```
 src/      shim source (V3A = previous version, V3B = current), ABI header, linker script
 tools/    build, packaging, calibration builder, log and event memory readers
 sim/      RH850 emulator of the camera and the V3B test suite
-docs/     switch protocol, debug frame layout
+docs/     everything we know about the camera, start with docs/README.md
 private/  your own stock files, logs and VIN (ignored by git), see private/README.md
 build/    build output and test results (ignored)
 dist/     finished package (ignored)
