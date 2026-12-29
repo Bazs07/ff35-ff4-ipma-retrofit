@@ -227,6 +227,9 @@ def unpack_romfs(swp3_path: str, out_dir: str):
         f_off, f_size, _, f_crc = struct.unpack_from("<4I", entry, 0xE0)
         fdata = swp3[data_base + f_off : data_base + f_off + f_size]
         assert crc32_mpeg2_init0(fdata) == f_crc, f"CRC mismatch on {fname}"
+        # the name comes from the image: never write outside out_dir
+        if not fname or "\\" in fname or ":" in fname or fname.startswith("/") or ".." in fname.split("/"):
+            raise ValueError(f"unsafe file name in image: {fname!r}")
         dst = os.path.join(out_dir, fname.replace("/", os.sep))
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         with open(dst, "wb") as out_f:
