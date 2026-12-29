@@ -1,0 +1,2792 @@
+{
+  "metadata": {
+    "title": "Ford Focus MK4 (FF4) IPMA Autocode Calibration & CAN TX Map - Part 1 (BLK_01..BLK_17)",
+    "calibration_binary": "JX7T-14F398-AL_b0_00290000.bin",
+    "calibration_base": "0x00290000",
+    "application_binary": "N1BT-14F397-AA_b0_00010000.bin",
+    "swp2_loader": "FUN_0009c0de (@ 0x0009C104) + linker table 0x0016B454 copying Flash 0x002A808C..0x002BF470 -> Retention RAM 0xFEF00130..0xFEF07228",
+    "critical_correction": "autocode_blocks_summary.json mistakenly mapped BLK_01 to 0xFEF00000. Verified in FUN_0009c0de and 0x0016B454: BLK_01 copies 0x2E8 (744B) to 0xFEF00130..0xFEF00418. Retention RAM 0xFEF00000..0xFEF0012F (304B) is the vehicle config prefix (6B) + 0x128B redundant safety shadow of CAN TX bus 0xFEBE2DFC (verified by FUN_00025b62 -> DTC 0x44).",
+    "base_task_rate_s": 0.025
+  },
+  "can_tx_architecture": {
+    "pipeline": [
+      "1. Subsystems (ACC/AEB/LKA/LCA/TSR/AHB/Fusion) compute outputs into Simulink globals (e.g. BLK_05 arbitrator outputs 0xFEBD83A8..0xFEBD84CF).",
+      "2. FUN_0011ff40 aggregates 0x128 (296B) into primary CAN TX bus 0xFEBE2DFC..0xFEBE2F23 and safety shadow 0xFEF00008..0xFEF0012F.",
+      "3. FUN_000255e8 (via FUN_0002f35c) marshals 300B via FUN_00026ec4 into staging struct 0xFEBD0380..0xFEBD04AB.",
+      "4. FUN_00047278 (via FUN_0002f4e2) calls FUN_00025eee(&DAT_febe4944) to snapshot 300B into 0xFEBE4944..0xFEBE4A6F, then executes BLK_100/BLK_101 CAN packers into DMA TX buffers 0xFEBDF278..0xFEBDF4CF (ch 0)."
+    ],
+    "frames": [
+      {
+        "can_id": "0x186",
+        "can_dec": 390,
+        "handle": 16,
+        "tx_buf": "0xFEBDF278",
+        "packer_func": "FUN_000472ce",
+        "staging_addrs": [
+          "0xFEBE4944 (f32 [-20,11.9449] res 0.0039)",
+          "0xFEBE4948 (f32 [-5,5.23] res 0.01)",
+          "0xFEBE494C (f32 [-5,5.23] res 0.01)",
+          "0xFEBE4950 (f32 [0,255.5] *2)",
+          "0xFEBE4A3E..0xFEBE4A55 (status/mode bits)"
+        ],
+        "bus_sources_blk05": [
+          "0xFEBD83A8 (decel/accel)",
+          "0xFEBD83AC",
+          "0xFEBD83B0",
+          "0xFEBD83B4 (km/h speed req)",
+          "0xFEBD8450..0xFEBD8481"
+        ],
+        "subsystem": "ACC / AEB longitudinal command (PCM/ABS)"
+      },
+      {
+        "can_id": "0x187",
+        "can_dec": 391,
+        "handle": 15,
+        "tx_buf": "0xFEBDF280",
+        "packer_func": "FUN_00047574",
+        "staging_addrs": [
+          "0xFEBE4954 (f32 [-20,11.9449] res 0.0039)",
+          "0xFEBE496C (f32 [0,100.0] *2)",
+          "0xFEBE49F4..0xFEBE49F7",
+          "0xFEBE4A01",
+          "0xFEBE4A52",
+          "0xFEBE4A5F..0xFEBE4A61"
+        ],
+        "bus_sources_blk05": [
+          "0xFEBD8400 (AEB decel/dist)",
+          "0xFEBD83E8..0xFEBD83FC",
+          "0xFEBD847B..0xFEBD849F"
+        ],
+        "subsystem": "AEB / FCW braking & prefill/chime status"
+      },
+      {
+        "can_id": "0x18A",
+        "can_dec": 394,
+        "handle": 14,
+        "tx_buf": "0xFEBDF4A8",
+        "packer_func": "FUN_0004777c",
+        "staging_addrs": [
+          "0xFEBE49EC..0xFEBE49EF",
+          "0xFEBE49FE..0xFEBE4A00",
+          "0xFEBE4A1C..0xFEBE4A1F",
+          "0xFEBE4A43..0xFEBE4A5E"
+        ],
+        "bus_sources_blk05": [
+          "0xFEBD847C..0xFEBD84BF"
+        ],
+        "subsystem": "ACC / AEB extended HMI & target flags"
+      },
+      {
+        "can_id": "0x3C1",
+        "can_dec": 961,
+        "handle": 9,
+        "tx_buf": "0xFEBDF288",
+        "packer_func": "FUN_000478f0",
+        "staging_addrs": [
+          "0xFEBE4998 ([-8,2.22])",
+          "0xFEBE499C ([-20,20.94])",
+          "0xFEBE49A0",
+          "0xFEBE49A4 ((x+20)/0.02)",
+          "0xFEBE49E4 (cap 0x5DC)",
+          "0xFEBE4A2E",
+          "0xFEBE4A2F"
+        ],
+        "bus_sources_blk05": [
+          "0xFEBD83C8..0xFEBD83D4",
+          "0xFEBD8440..0xFEBD8446"
+        ],
+        "subsystem": "Fusion / AHB Glare-Free segment 1"
+      },
+      {
+        "can_id": "0x3C2",
+        "can_dec": 962,
+        "handle": 8,
+        "tx_buf": "0xFEBDF290",
+        "packer_func": "FUN_00047ca0",
+        "staging_addrs": [
+          "0xFEBE49A8..0xFEBE49B4",
+          "0xFEBE49E8",
+          "0xFEBE4A30",
+          "0xFEBE4A31"
+        ],
+        "bus_sources_blk05": [
+          "0xFEBD83D8..0xFEBD83E4",
+          "0xFEBD8444..0xFEBD8446"
+        ],
+        "subsystem": "Fusion / AHB Glare-Free segment 2"
+      },
+      {
+        "can_id": "0x3CA",
+        "can_dec": 970,
+        "handle": 13,
+        "tx_buf": "0xFEBDF298",
+        "packer_func": "FUN_00048050",
+        "staging_addrs": [
+          "0xFEBE4970 ([-0.01024,0.010235] res 5e-6)",
+          "0xFEBE4974 ([-102.4,102.35] res 0.05)",
+          "0xFEBE4A04..0xFEBE4A07",
+          "0xFEBE4A63"
+        ],
+        "bus_sources_blk05": [
+          "0xFEBD8404 (LKA curvature)",
+          "0xFEBD8408 (LKA lateral offset/heading)",
+          "0xFEBD84A4..0xFEBD84AC"
+        ],
+        "subsystem": "LKA / LDW steering assist (Lane_Assist_Data1 -> PSCM)"
+      },
+      {
+        "can_id": "0x3CD",
+        "can_dec": 973,
+        "handle": 12,
+        "tx_buf": "0xFEBDF488",
+        "packer_func": "FUN_000482c6 / FUN_000482d4",
+        "staging_addrs": [
+          "0xFEBE4A0A..0xFEBE4A19",
+          "0xFEBE4A3D",
+          "0xFEBE4A67"
+        ],
+        "bus_sources_blk05": [
+          "0xFEBD84BE..0xFEBD84CD (from TSR 0xFEBDE093..0xFEBDE0A2)"
+        ],
+        "subsystem": "TSR / Speed Sign Recognition (Traffic_RecognitnData -> IPC)"
+      },
+      {
+        "can_id": "0x3D0",
+        "can_dec": 976,
+        "handle": 7,
+        "tx_buf": "0xFEBDF2C0",
+        "packer_func": "FUN_00049226",
+        "staging_addrs": [
+          "0xFEBE49C8/9CC ([0,10.21] res 0.02)",
+          "0xFEBE49D0/9D4 ([-0.16,0.159375] res 0.000625)"
+        ],
+        "bus_sources_blk05": [
+          "0xFEBD842C..0xFEBD8438 (from 0xFEBDB744..50)"
+        ],
+        "subsystem": "Lane / Path geometry / Target fusion output"
+      },
+      {
+        "can_id": "0x3D3",
+        "can_dec": 979,
+        "handle": 6,
+        "tx_buf": "0xFEBDF2A0",
+        "packer_func": "FUN_00048374",
+        "staging_addrs": [
+          "0xFEBE4978 ([-0.02,0.02094] res 2e-5)",
+          "0xFEBE497C ([-0.001024,0.00102375] res 2.5e-7)",
+          "0xFEBE4980 ([-0.5,0.5235] res 5e-4)",
+          "0xFEBE4984 ([-5.12,5.11] res 0.01)",
+          "0xFEBE4A25..27",
+          "0xFEBE4A3A",
+          "0xFEBE4A68"
+        ],
+        "bus_sources_blk05": [
+          "0xFEBD840C..0xFEBD8418 (from 0xFEBDD3A4..B0)"
+        ],
+        "subsystem": "LCA Lateral Motion Control (-> PSCM)"
+      },
+      {
+        "can_id": "0x3D4",
+        "can_dec": 980,
+        "handle": 5,
+        "tx_buf": "0xFEBDF2A8",
+        "packer_func": "FUN_000485dc / FUN_00048684",
+        "staging_addrs": [
+          "0xFEBE4xxx via FUN_00061666..61748"
+        ],
+        "bus_sources_blk05": [
+          "0xFEBD841C..0xFEBD8428"
+        ],
+        "subsystem": "AHB / AutoDriveBeam_Data"
+      },
+      {
+        "can_id": "0x3D7",
+        "can_dec": 983,
+        "handle": 4,
+        "tx_buf": "0xFEBDF2B8",
+        "packer_func": "FUN_00048df2 / 48e48 / 48e74 / 48f34 / 48f5a",
+        "staging_addrs": [
+          "direct & FUN_0006152c"
+        ],
+        "bus_sources_blk05": [
+          "TSR / AHB / status bytes"
+        ],
+        "subsystem": "TSR / IPMA secondary sign/beam flags"
+      },
+      {
+        "can_id": "0x3D8",
+        "can_dec": 984,
+        "handle": 11,
+        "tx_buf": "0xFEBDF4B8",
+        "packer_func": "FUN_00048a1a / FUN_00048a28",
+        "staging_addrs": [
+          "0xFEBE49DA",
+          "0xFEBE49DE",
+          "0xFEBE49F0..FC",
+          "0xFEBE4A02",
+          "0xFEBE4A03",
+          "0xFEBE4A09",
+          "0xFEBE4A4C",
+          "0xFEBE4A62"
+        ],
+        "bus_sources_blk05": [
+          "0xFEBD844A..4E",
+          "0xFEBD84A2"
+        ],
+        "subsystem": "IPMA_Data (IPC/BCM/HCM cluster & chime/status)"
+      },
+      {
+        "can_id": "0x3D9",
+        "can_dec": 985,
+        "handle": 3,
+        "tx_buf": "0xFEBDF4C8",
+        "packer_func": "FUN_00048acc",
+        "staging_addrs": [
+          "0xFEBE4A20..0xFEBE4A2B",
+          "0xFEBE4A4B",
+          "0xFEBE4A64..0xFEBE4A6C"
+        ],
+        "bus_sources_blk05": [
+          "0xFEBD84A9..0xFEBD84B8"
+        ],
+        "subsystem": "DAS / Driver Alert & IPMA status"
+      },
+      {
+        "can_id": "0x3E5",
+        "can_dec": 997,
+        "handle": 10,
+        "tx_buf": "0xFEBDF4C0",
+        "packer_func": "FUN_00048db2 / FUN_00048dc0",
+        "staging_addrs": [
+          "0xFEBE49D8",
+          "0xFEBE49DC",
+          "0xFEBE4A08"
+        ],
+        "bus_sources_blk05": [
+          "0xFEBD8448",
+          "0xFEBD844C"
+        ],
+        "subsystem": "IPMA auxiliary data"
+      },
+      {
+        "can_id": "0x3F2",
+        "can_dec": 1010,
+        "handle": 2,
+        "tx_buf": "0xFEBDF2B0",
+        "packer_func": "FUN_00048bac / FUN_00048bc8",
+        "staging_addrs": [
+          "0xFEBE49B8 ([-0.02,0.02094] res 2e-5)",
+          "0xFEBE49BC ([-0.001024,0.00102375] res 2.5e-7)",
+          "0xFEBE49C0 ([-0.5,0.5235] res 5e-4)",
+          "0xFEBE49C4 ([-5.12,5.11] res 0.01)",
+          "0xFEBE4A39"
+        ],
+        "bus_sources_blk05": [
+          "0xFEBD841C..0xFEBD8428 (from 0xFEBDB404..10)"
+        ],
+        "subsystem": "Secondary lateral path / lane boundary polynomials"
+      }
+    ]
+  },
+  "blocks": {
+    "BLK_01": {
+      "flash_start": "0x002A808C",
+      "ram_start": "0xFEF00130",
+      "size_bytes": 744,
+      "variant_count": 12,
+      "total_flash_bytes": 8928,
+      "tlv_header": {
+        "block_id": 72220674,
+        "version": "0x01000001",
+        "byte_size": 1077936128,
+        "raw_words": [
+          "0x044E0002",
+          "0x01000001",
+          "0x40400000"
+        ]
+      },
+      "subsystem": "Vehicle-Variant Corridor Width, Sensor-Fusion Target Quality & ACC/AEB 3-Target Object Selection",
+      "callers": [
+        "FUN_0009c0de (loader)",
+        "FUN_00026bb2",
+        "FUN_000b0966",
+        "FUN_000bbf74",
+        "FUN_000bdece",
+        "FUN_000c0ef2",
+        "FUN_000cbd42"
+      ],
+      "luts": [
+        {
+          "descriptor": "0x0001E020",
+          "kind": "1D(6)",
+          "x_ram": "0xFEF00198",
+          "x_flash": "0x002A80F4",
+          "x_values": [
+            0.0,
+            50.0,
+            100.0,
+            200.0,
+            500.0,
+            1000.0
+          ],
+          "y_ram": "0xFEF00278",
+          "y_flash": "0x002A81D4",
+          "y_values": [
+            2.1,
+            1.8,
+            1.5,
+            1.3,
+            1.3,
+            1.3
+          ],
+          "unit": "X: m (curve radius), Y: m (lateral corridor threshold)"
+        },
+        {
+          "descriptor": "0x0001E02C",
+          "kind": "1D(6)",
+          "x_ram": "0xFEF00198",
+          "x_flash": "0x002A80F4",
+          "x_values": [
+            0.0,
+            50.0,
+            100.0,
+            200.0,
+            500.0,
+            1000.0
+          ],
+          "y_ram": "0xFEF00260",
+          "y_flash": "0x002A81BC",
+          "y_values": [
+            2.1,
+            1.8,
+            1.5,
+            1.3,
+            1.3,
+            1.3
+          ],
+          "unit": "X: m (curve radius), Y: m (lateral corridor threshold)"
+        },
+        {
+          "descriptor": "0x0001E038",
+          "kind": "1D(6)",
+          "x_ram": "0xFEF00198",
+          "x_flash": "0x002A80F4",
+          "x_values": [
+            0.0,
+            50.0,
+            100.0,
+            200.0,
+            500.0,
+            1000.0
+          ],
+          "y_ram": "0xFEF002A8",
+          "y_flash": "0x002A8204",
+          "y_values": [
+            3.0,
+            2.8,
+            2.4,
+            1.8,
+            1.0,
+            1.0
+          ],
+          "unit": "X: m (curve radius), Y: m (lateral corridor threshold)"
+        },
+        {
+          "descriptor": "0x0001E044",
+          "kind": "1D(6)",
+          "x_ram": "0xFEF00198",
+          "x_flash": "0x002A80F4",
+          "x_values": [
+            0.0,
+            50.0,
+            100.0,
+            200.0,
+            500.0,
+            1000.0
+          ],
+          "y_ram": "0xFEF00290",
+          "y_flash": "0x002A81EC",
+          "y_values": [
+            3.0,
+            2.8,
+            2.4,
+            1.8,
+            1.0,
+            1.0
+          ],
+          "unit": "X: m (curve radius), Y: m (lateral corridor threshold)"
+        },
+        {
+          "descriptor": "0x0001E050",
+          "kind": "1D(6)",
+          "x_ram": "0xFEF00198",
+          "x_flash": "0x002A80F4",
+          "x_values": [
+            0.0,
+            50.0,
+            100.0,
+            200.0,
+            500.0,
+            1000.0
+          ],
+          "y_ram": "0xFEF002D8",
+          "y_flash": "0x002A8234",
+          "y_values": [
+            2.1,
+            1.8,
+            1.5,
+            1.3,
+            1.3,
+            1.3
+          ],
+          "unit": "X: m (curve radius), Y: m (lateral corridor threshold)"
+        },
+        {
+          "descriptor": "0x0001E05C",
+          "kind": "1D(6)",
+          "x_ram": "0xFEF00198",
+          "x_flash": "0x002A80F4",
+          "x_values": [
+            0.0,
+            50.0,
+            100.0,
+            200.0,
+            500.0,
+            1000.0
+          ],
+          "y_ram": "0xFEF002C0",
+          "y_flash": "0x002A821C",
+          "y_values": [
+            2.1,
+            1.8,
+            1.5,
+            1.3,
+            1.3,
+            1.3
+          ],
+          "unit": "X: m (curve radius), Y: m (lateral corridor threshold)"
+        }
+      ],
+      "variant_diffs": [
+        {
+          "offset": "+0x004",
+          "ram": "0xFEF00134",
+          "flash_slot0": "0x002A8090",
+          "variants_u32": [
+            "0x01000001",
+            "0x00000002",
+            "0x00000003",
+            "0x00000004",
+            "0x01000005",
+            "0x01000006",
+            "0x01000007",
+            "0x01000008",
+            "0x01000009",
+            "0x0100000A",
+            "0x0100000B",
+            "0x0100000C"
+          ],
+          "variants_f32": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset": "+0x050",
+          "ram": "0xFEF00180",
+          "flash_slot0": "0x002A80DC",
+          "variants_u32": [
+            "0x00000001",
+            "0x00000000",
+            "0x00000001",
+            "0x00000000",
+            "0x00000001",
+            "0x00000001",
+            "0x00000001",
+            "0x00000001",
+            "0x00000001",
+            "0x00000001",
+            "0x00000001",
+            "0x00000001"
+          ],
+          "variants_f32": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset": "+0x0D4",
+          "ram": "0xFEF00204",
+          "flash_slot0": "0x002A8160",
+          "variants_u32": [
+            "0x01010101",
+            "0x00010101",
+            "0x01010101",
+            "0x01010100",
+            "0x01010101",
+            "0x01010101",
+            "0x01010101",
+            "0x01010101",
+            "0x01010101",
+            "0x01010101",
+            "0x01010101",
+            "0x01010101"
+          ],
+          "variants_f32": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset": "+0x100",
+          "ram": "0xFEF00230",
+          "flash_slot0": "0x002A818C",
+          "variants_u32": [
+            "0x42200000",
+            "0x42500000",
+            "0x42200000",
+            "0x42200000",
+            "0x42200000",
+            "0x42200000",
+            "0x42200000",
+            "0x42200000",
+            "0x42200000",
+            "0x42200000",
+            "0x42200000",
+            "0x42200000"
+          ],
+          "variants_f32": [
+            40.0,
+            52.0,
+            40.0,
+            40.0,
+            40.0,
+            40.0,
+            40.0,
+            40.0,
+            40.0,
+            40.0,
+            40.0,
+            40.0
+          ]
+        },
+        {
+          "offset": "+0x104",
+          "ram": "0xFEF00234",
+          "flash_slot0": "0x002A8190",
+          "variants_u32": [
+            "0x41F00000",
+            "0x42300000",
+            "0x41F00000",
+            "0x41F00000",
+            "0x41F00000",
+            "0x41F00000",
+            "0x41F00000",
+            "0x41F00000",
+            "0x41F00000",
+            "0x41F00000",
+            "0x41F00000",
+            "0x41F00000"
+          ],
+          "variants_f32": [
+            30.0,
+            44.0,
+            30.0,
+            30.0,
+            30.0,
+            30.0,
+            30.0,
+            30.0,
+            30.0,
+            30.0,
+            30.0,
+            30.0
+          ]
+        },
+        {
+          "offset": "+0x1E0",
+          "ram": "0xFEF00310",
+          "flash_slot0": "0x002A826C",
+          "variants_u32": [
+            "0x03E803E8",
+            "0x03E803E8",
+            "0x03E803E8",
+            "0x0258012C",
+            "0x03E803E8",
+            "0x03E803E8",
+            "0x03E803E8",
+            "0x03E803E8",
+            "0x03E803E8",
+            "0x03E803E8",
+            "0x03E803E8",
+            "0x03E803E8"
+          ],
+          "variants_f32": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset": "+0x1E4",
+          "ram": "0xFEF00314",
+          "flash_slot0": "0x002A8270",
+          "variants_u32": [
+            "0x03E803E8",
+            "0x03E803E8",
+            "0x03E803E8",
+            "0x0258012C",
+            "0x03E803E8",
+            "0x03E803E8",
+            "0x03E803E8",
+            "0x03E803E8",
+            "0x03E803E8",
+            "0x03E803E8",
+            "0x03E803E8",
+            "0x03E803E8"
+          ],
+          "variants_f32": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset": "+0x1E8",
+          "ram": "0xFEF00318",
+          "flash_slot0": "0x002A8274",
+          "variants_u32": [
+            "0x010203E8",
+            "0x010203E8",
+            "0x010203E8",
+            "0x010201AE",
+            "0x010203E8",
+            "0x010203E8",
+            "0x010203E8",
+            "0x010203E8",
+            "0x010203E8",
+            "0x010203E8",
+            "0x010203E8",
+            "0x010203E8"
+          ],
+          "variants_f32": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset": "+0x230",
+          "ram": "0xFEF00360",
+          "flash_slot0": "0x002A82BC",
+          "variants_u32": [
+            "0x41000000",
+            "0x40400000",
+            "0x41000000",
+            "0x00000000",
+            "0x41000000",
+            "0x41000000",
+            "0x41000000",
+            "0x41000000",
+            "0x41000000",
+            "0x41000000",
+            "0x41000000",
+            "0x41000000"
+          ],
+          "variants_f32": [
+            8.0,
+            3.0,
+            8.0,
+            0.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0
+          ]
+        },
+        {
+          "offset": "+0x2CC",
+          "ram": "0xFEF003FC",
+          "flash_slot0": "0x002A8358",
+          "variants_u32": [
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000001",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000",
+            "0x00000000"
+          ],
+          "variants_f32": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "key_params": [
+        {
+          "ram": "0xFEF00134",
+          "flash": "0x002A8090",
+          "type": "u32",
+          "value": "0x01000001",
+          "unit": "variant_id/flags",
+          "usage": "Variant selector/bitfield (v0=0x01000001..v11=0x0100000C)"
+        },
+        {
+          "ram": "0xFEF00138",
+          "flash": "0x002A8094",
+          "type": "f32",
+          "value": 3.0,
+          "unit": "m?",
+          "usage": "15-object target gate scalar checked in FUN_000b0966"
+        },
+        {
+          "ram": "0xFEF0013C",
+          "flash": "0x002A8098",
+          "type": "f32",
+          "value": 3.0,
+          "unit": "m?",
+          "usage": "15-object target gate scalar checked in FUN_000b0966"
+        },
+        {
+          "ram": "0xFEF00198",
+          "flash": "0x002A80F4",
+          "type": "f32[6]",
+          "value": [
+            0.0,
+            50.0,
+            100.0,
+            200.0,
+            500.0,
+            1000.0
+          ],
+          "unit": "m",
+          "usage": "Shared curve-radius X-axis [0,50,100,200,500,1000] for 6 corridor-width LUTs"
+        },
+        {
+          "ram": "0xFEF00230",
+          "flash": "0x002A818C",
+          "type": "f32[2]",
+          "value": [
+            40.0,
+            30.0
+          ],
+          "unit": "deg or km/h",
+          "usage": "Variant-dependent threshold pair (default [40.0, 30.0]; v1=[52.0, 44.0])"
+        },
+        {
+          "ram": "0xFEF00260",
+          "flash": "0x002A81BC",
+          "type": "f32[6]",
+          "value": [
+            2.1,
+            1.8,
+            1.5,
+            1.3,
+            1.3,
+            1.3
+          ],
+          "unit": "m",
+          "usage": "Narrow corridor width Y1 LUT [2.1, 1.8, 1.5, 1.3, 1.3, 1.3]"
+        },
+        {
+          "ram": "0xFEF00290",
+          "flash": "0x002A81EC",
+          "type": "f32[6]",
+          "value": [
+            3.0,
+            2.8,
+            2.4,
+            1.8,
+            1.0,
+            1.0
+          ],
+          "unit": "m",
+          "usage": "Wide corridor width Y2 LUT [3.0, 2.8, 2.4, 1.8, 1.0, 1.0]"
+        },
+        {
+          "ram": "0xFEF00310",
+          "flash": "0x002A826C",
+          "type": "u16[6]",
+          "value": [
+            1000,
+            1000,
+            1000,
+            1000,
+            1000,
+            258
+          ],
+          "unit": "ms / ticks",
+          "usage": "Variant-dependent target filter timers (default 1000; v3=[300,600,300,600,430,258])"
+        },
+        {
+          "ram": "0xFEF00360",
+          "flash": "0x002A82BC",
+          "type": "f32",
+          "value": 8.0,
+          "unit": "m or s",
+          "usage": "Variant-dependent parameter (v0=8.0, v1=3.0, v3=0.0)"
+        },
+        {
+          "ram": "0xFEF003FC",
+          "flash": "0x002A8358",
+          "type": "u32",
+          "value": "0x00000000",
+          "unit": "bool",
+          "usage": "Variant-dependent flag (0 except v3=1)"
+        }
+      ],
+      "note": "0xFEF00000..0xFEF0012F (304B) before BLK_01 RAM is vehicle config (6B) + redundant 0x128B CAN TX safety shadow compared by FUN_00025b62 (DTC 0x44)."
+    },
+    "BLK_02": {
+      "flash_start": "0x002AA36C",
+      "ram_start": "0xFEF00418",
+      "size_bytes": 9764,
+      "tlv_header": {
+        "block_id": 2,
+        "version": "0x00010006",
+        "byte_size": 9764,
+        "raw_words": [
+          "0x00000002",
+          "0x00010006",
+          "0x00002624"
+        ]
+      },
+      "subsystem": "ACC (Adaptive Cruise Control) Longitudinal Regulation, Cut-in/Following, Headway & Curve-Speed Controller",
+      "callers": [
+        "FUN_000cc980",
+        "FUN_000cd110",
+        "FUN_000ce330",
+        "FUN_000d9bd0",
+        "FUN_000db862",
+        "FUN_000dd2d8",
+        "FUN_000df3ea",
+        "FUN_000dfcc0"
+      ],
+      "lut_count": 108,
+      "key_params": [
+        {
+          "ram": "0xFEF00424",
+          "flash": "0x002AA378",
+          "type": "f32",
+          "value": 5.0,
+          "unit": "m/s or s",
+          "usage": "Referenced in ACC tracking / cut-in controller"
+        },
+        {
+          "ram": "0xFEF00428",
+          "flash": "0x002AA37C",
+          "type": "f32",
+          "value": 0.25,
+          "unit": "s or m/s^2",
+          "usage": "ACC longitudinal gain/filter constant (0.25)"
+        },
+        {
+          "ram": "0xFEF0045C",
+          "flash": "0x002AA3B0",
+          "type": "f32[9]",
+          "value": [
+            0.0,
+            7.0,
+            10.0,
+            15.0,
+            22.0,
+            28.0,
+            33.0,
+            44.0,
+            55.0
+          ],
+          "unit": "m/s",
+          "usage": "Speed breakpoints [0, 7, 10, 15, 22, 28, 33, 44, ...] for ACC accel limit LUTs 0x1E668/0x1E7AC"
+        },
+        {
+          "ram": "0xFEF00480",
+          "flash": "0x002AA3D4",
+          "type": "f32[9]",
+          "value": [
+            2.5,
+            2.5,
+            2.5,
+            2.25,
+            2.0,
+            1.2,
+            0.8,
+            0.7,
+            0.6
+          ],
+          "unit": "m/s^2",
+          "usage": "ACC max comfortable acceleration vs speed [2.5, 2.5, 2.5, 2.25, 2.0, 1.2, 0.8, 0.7, ...] (0x1E7AC)"
+        },
+        {
+          "ram": "0xFEF004E8",
+          "flash": "0x002AA43C",
+          "type": "f32",
+          "value": -0.35,
+          "unit": "m/s^2",
+          "usage": "Decel offset / coast threshold (-0.35)"
+        },
+        {
+          "ram": "0xFEF008F0",
+          "flash": "0x002AA844",
+          "type": "f32[2]",
+          "value": [
+            -5.0,
+            -5.0
+          ],
+          "unit": "m/s^2",
+          "usage": "ACC hard braking clamp pair [-5.0, -5.0]"
+        },
+        {
+          "ram": "0xFEF01AA4",
+          "flash": "0x002AB9F8",
+          "type": "f32[3]",
+          "value": [
+            18.0,
+            0.07,
+            -10.0
+          ],
+          "unit": "m/s / m/s^2 / m",
+          "usage": "Cut-in / override gate thresholds in FUN_000dd2d8"
+        },
+        {
+          "ram": "0xFEF01AF0",
+          "flash": "0x002ABA44",
+          "type": "f32[6]",
+          "value": [
+            0.0,
+            18.0,
+            25.0,
+            32.0,
+            42.0,
+            70.0
+          ],
+          "unit": "m/s",
+          "usage": "Ego speed breakpoints [0, 18, 25, 32, 42, 70] -> Y=[15, 4.1, 3.7, 3.3, 3.2, 2.7] (0x1E5B8)"
+        },
+        {
+          "ram": "0xFEF01CC0",
+          "flash": "0x002ABC14",
+          "type": "f32[7]",
+          "value": [
+            0.0,
+            1.5,
+            5.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "unit": "m/s^2 or gain",
+          "usage": "Curve-speed/gap response Y=[0, 1.5, 5, 6, 6, 6, 6] vs X=[0,5,10,20,30,40,55] m/s (0x1E358/1E7DC)"
+        },
+        {
+          "ram": "0xFEF01CF8",
+          "flash": "0x002ABC4C",
+          "type": "f32[5]",
+          "value": [
+            0.0,
+            2.7,
+            5.0,
+            20.0,
+            55.0
+          ],
+          "unit": "m/s",
+          "usage": "ACC decel floor LUT X=[0,2.7,5,20,55] -> Y=[-0.1,-5.0,-5.0,-3.5,-3.5] (0x1E4FC/1E52C/1E628)"
+        },
+        {
+          "ram": "0xFEF01D20",
+          "flash": "0x002ABC74",
+          "type": "f32[5]",
+          "value": [
+            0.0,
+            2.7,
+            5.0,
+            20.0,
+            55.0
+          ],
+          "unit": "m/s",
+          "usage": "ACC soft decel LUT X=[0,2.7,5,20,55] -> Y=[-0.1,-3.5,-3.5,-3.5,-3.5] (0x1E4F0/1E520/1E61C)"
+        },
+        {
+          "ram": "0xFEF02000",
+          "flash": "0x002ABF54",
+          "type": "f32[4]",
+          "value": [
+            3.0,
+            5.5,
+            0.25,
+            0.1
+          ],
+          "unit": "m -> gain",
+          "usage": "Time-gap hysteresis X=[3.0,5.5] -> Y=[0.25,0.1] in FUN_000cd110 (0x1E29C)"
+        },
+        {
+          "ram": "0xFEF0206C",
+          "flash": "0x002ABFC0",
+          "type": "f32[8]",
+          "value": [
+            0.4,
+            0.4,
+            0.5,
+            1.2,
+            1.5,
+            1.5,
+            1.5,
+            1.5
+          ],
+          "unit": "m/s^2",
+          "usage": "ACC acceleration cap vs speed [0.4, 0.4, 0.5, 1.2, 1.5, 1.5, 1.5, 1.5] (0x1E2F0)"
+        },
+        {
+          "ram": "0xFEF020C0",
+          "flash": "0x002AC014",
+          "type": "f32[8]",
+          "value": [
+            -0.4,
+            -0.4,
+            -0.4,
+            -0.4,
+            -0.4,
+            -0.4,
+            -0.4,
+            -0.4
+          ],
+          "unit": "m/s^2",
+          "usage": "ACC coast decel vs speed [-0.4 x 8] (0x1E2D8)"
+        },
+        {
+          "ram": "0xFEF02174",
+          "flash": "0x002AC0C8",
+          "type": "f32",
+          "value": 0.1,
+          "unit": "s",
+          "usage": "Debounce timer in FUN_000cd110 -> FUN_000ccfe2"
+        },
+        {
+          "ram": "0xFEF023D4",
+          "flash": "0x002AC328",
+          "type": "f32[6]",
+          "value": [
+            1.5,
+            1.5,
+            1.4,
+            0.9,
+            0.7,
+            0.5
+          ],
+          "unit": "m/s^2 or s",
+          "usage": "Gap/speed LUT Y=[1.5, 1.5, 1.4, 0.9, 0.7, 0.5] vs [0.5..55] m/s (0x1E43C)"
+        },
+        {
+          "ram": "0xFEF02668",
+          "flash": "0x002AC5BC",
+          "type": "f32[5]",
+          "value": [
+            2.0,
+            1.5,
+            1.2,
+            1.0,
+            1.0
+          ],
+          "unit": "s",
+          "usage": "Gap-setting factor [2.0, 1.5, 1.2, 1.0, 1.0] vs gap [1..5] (0x1E448)"
+        }
+      ],
+      "notable_luts_summary": "108 Simulink LUTs (1D + 2D, including 20x24 map @ 0x1E640, 12x10 @ 0x1E6B4, 8x8 @ 0x1E6C4, eleven 5x7 Gap x Speed maps @ 0x1E6E0..0x1E780 sharing BLK_02 X=[1..5] and Y=[0..30] m/s)."
+    },
+    "BLK_03": {
+      "flash_start": "0x002AC990",
+      "ram_start": null,
+      "size_bytes": 29252,
+      "tlv_header": {
+        "block_id": 3,
+        "version": "0x00010001",
+        "byte_size": 29252,
+        "raw_words": [
+          "0x00000003",
+          "0x00010001",
+          "0x00007244"
+        ]
+      },
+      "subsystem": "Flash-Only ACC 3D Braking/Accel Command Maps, Speed-Dependent Time-Headway 2D Table & Jerk Rate Limit Grids",
+      "callers": [
+        "FUN_000dd2d8",
+        "FUN_000ddae4",
+        "FUN_000df3ea",
+        "FUN_000dfe8a",
+        "FUN_000ec3dc",
+        "FUN_000ebe26"
+      ],
+      "tables_3d": [
+        {
+          "index": 0,
+          "flash": "0x002AC99C",
+          "end_flash": "0x002ADFF4",
+          "dims": [
+            13,
+            11,
+            10
+          ],
+          "type": "f32[13][11][10]",
+          "min": -7.9,
+          "max": 3.05,
+          "sample_center_6_5_5": -4.44,
+          "unit": "m/s^2 (ACC longitudinal accel/decel command)",
+          "usage": "ACC base/gap 5 map (adjacent 0x1658 table in BLK_03)"
+        },
+        {
+          "index": 1,
+          "flash": "0x002ADFF4",
+          "end_flash": "0x002AF64C",
+          "dims": [
+            13,
+            11,
+            10
+          ],
+          "type": "f32[13][11][10]",
+          "min": -7.9,
+          "max": 3.05,
+          "sample_center_6_5_5": -4.32,
+          "unit": "m/s^2 (ACC longitudinal accel/decel command)",
+          "usage": "ACC gap setting 4 / fallback (FUN_000ddae4 via unaff_r28+0x1664)"
+        },
+        {
+          "index": 2,
+          "flash": "0x002AF64C",
+          "end_flash": "0x002B0CA4",
+          "dims": [
+            13,
+            11,
+            10
+          ],
+          "type": "f32[13][11][10]",
+          "min": -7.9,
+          "max": 3.05,
+          "sample_center_6_5_5": -4.8,
+          "unit": "m/s^2 (ACC longitudinal accel/decel command)",
+          "usage": "ACC gap setting 3 (DAT_febd7ebd == 3, FUN_000dd2d8)"
+        },
+        {
+          "index": 3,
+          "flash": "0x002B0CA4",
+          "end_flash": "0x002B22FC",
+          "dims": [
+            13,
+            11,
+            10
+          ],
+          "type": "f32[13][11][10]",
+          "min": -7.9,
+          "max": 3.05,
+          "sample_center_6_5_5": -5.26,
+          "unit": "m/s^2 (ACC longitudinal accel/decel command)",
+          "usage": "ACC gap setting 2 (DAT_febd7ebd == 2, FUN_000dd2d8)"
+        },
+        {
+          "index": 4,
+          "flash": "0x002B22FC",
+          "end_flash": "0x002B3954",
+          "dims": [
+            13,
+            11,
+            10
+          ],
+          "type": "f32[13][11][10]",
+          "min": -7.9,
+          "max": 3.05,
+          "sample_center_6_5_5": -5.75,
+          "unit": "m/s^2 (ACC longitudinal accel/decel command)",
+          "usage": "ACC gap setting 1 (DAT_febd7ebd == 1, FUN_000dd2d8)"
+        }
+      ],
+      "shared_axes_and_tables": [
+        {
+          "ram": null,
+          "flash": "0x002B3954",
+          "type": "f32[13]",
+          "value": [
+            -25.0,
+            -15.0,
+            -12.0,
+            -9.0,
+            -6.0,
+            -4.0,
+            -2.0,
+            -1.0,
+            0.0,
+            1.0,
+            3.0,
+            8.0,
+            14.0
+          ],
+          "unit": "m/s",
+          "usage": "3D Axis 1 (dV = v_target - v_ego): [-25,-15,-12,-9,-6,-4,-2,-1,0,1,3,8,14]"
+        },
+        {
+          "ram": null,
+          "flash": "0x002B3988",
+          "type": "f32[11]",
+          "value": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0,
+            1.25,
+            1.33,
+            1.5,
+            1.8,
+            3.0,
+            6.0
+          ],
+          "unit": "s",
+          "usage": "3D Axis 2 (time-gap / TTC ratio): [0,0.25,0.5,0.75,1.0,1.25,1.33,1.5,1.8,3.0,6.0]"
+        },
+        {
+          "ram": null,
+          "flash": "0x002B39B4",
+          "type": "f32[10]",
+          "value": [
+            0.0,
+            5.0,
+            10.0,
+            15.0,
+            20.0,
+            25.0,
+            30.0,
+            35.0,
+            45.0,
+            55.0
+          ],
+          "unit": "m/s",
+          "usage": "3D Axis 3 (v_ego): [0,5,10,15,20,25,30,35,45,55]"
+        },
+        {
+          "ram": null,
+          "flash": "0x002B39DC",
+          "type": "u8[5]",
+          "value": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "unit": "gap_idx",
+          "usage": "Shared 5-bar gap index [1,2,3,4,5] used by 12 LUTs in BLK_02/BLK_03"
+        },
+        {
+          "ram": null,
+          "flash": "0x002B39E4",
+          "type": "f32[10]",
+          "value": [
+            0.0,
+            5.0,
+            10.0,
+            15.0,
+            20.0,
+            25.0,
+            30.0,
+            35.0,
+            45.0,
+            55.0
+          ],
+          "unit": "m/s",
+          "usage": "Ego speed axis [0..55] m/s for 2D headway LUT 0x1E33C"
+        },
+        {
+          "ram": null,
+          "flash": "0x002B3A0C",
+          "type": "f32[50]",
+          "value": [
+            1.2,
+            1.5,
+            1.8,
+            2.2,
+            2.5,
+            1.2,
+            1.5,
+            1.8,
+            2.2,
+            2.5,
+            1.0,
+            1.4,
+            1.7,
+            2.15,
+            2.4,
+            0.9,
+            1.28,
+            1.6,
+            2.1,
+            2.3,
+            0.8,
+            1.16,
+            1.56,
+            2.06,
+            2.26,
+            0.8,
+            1.16,
+            1.56,
+            2.06,
+            2.26,
+            0.8,
+            1.2,
+            1.6,
+            2.1,
+            2.3,
+            0.81,
+            1.21,
+            1.61,
+            2.11,
+            2.3,
+            0.82,
+            1.22,
+            1.62,
+            2.12,
+            2.29,
+            0.84,
+            1.24,
+            1.64,
+            2.14,
+            2.31
+          ],
+          "unit": "s",
+          "usage": "2D(10x5) ACC Target Time Gap vs v_ego x Gap(1..5): 0 m/s=[1.2,1.5,1.8,2.2,2.5]s -> 20 m/s=[0.8,1.16,1.56,2.06,2.26]s -> 55 m/s=[0.84,1.24,1.64,2.14,2.31]s"
+        },
+        {
+          "ram": null,
+          "flash": "0x002B3AD4",
+          "type": "f32[8]",
+          "value": [
+            6.0,
+            1.25,
+            25.0,
+            -0.02,
+            -0.25,
+            -25.0,
+            180.0,
+            6.0
+          ],
+          "unit": "mixed",
+          "usage": "FUN_000dd2d8 range/time-gap blending scalars: [6.0, 1.25, 25.0, -0.02, -0.25, -25.0, 180.0, 6.0]"
+        },
+        {
+          "ram": null,
+          "flash": "0x002B3AF4",
+          "type": "f32[56]",
+          "value": [
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.9,
+            0.9,
+            0.9,
+            0.9,
+            0.9,
+            0.9,
+            0.3,
+            1.2,
+            1.2,
+            1.2,
+            1.2,
+            1.2,
+            1.2,
+            0.3,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.3,
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.3,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "unit": "m/s^3 or gain",
+          "usage": "2x4x7 grid referenced in FUN_000dfe8a: [0.3, 0.9, 1.2, 1.8] and [0.3, 0.5, 0.7, 1.0] blocks"
+        }
+      ]
+    },
+    "BLK_04": {
+      "flash_start": "0x002B3BD4",
+      "ram_start": "0xFEF02A3C",
+      "size_bytes": 100,
+      "tlv_header": {
+        "block_id": 4,
+        "version": "0x00050001",
+        "byte_size": 100,
+        "raw_words": [
+          "0x00000004",
+          "0x00050001",
+          "0x00000064"
+        ]
+      },
+      "subsystem": "ACC / AEB Longitudinal Decel Ramp Limits & Discrete Gap Headway Preset Table",
+      "callers": [
+        "FUN_000e0690 (ACC/cut-in envelope)",
+        "FUN_000e08b0",
+        "0x000E0B9E (ref to LUT 0x1E834)"
+      ],
+      "key_params": [
+        {
+          "ram": "0xFEF02A48",
+          "flash": "0x002B3BE0",
+          "type": "f32",
+          "value": -10.0,
+          "unit": "m/s^2",
+          "usage": "Min longitudinal decel floor (-10.0)"
+        },
+        {
+          "ram": "0xFEF02A4C",
+          "flash": "0x002B3BE4",
+          "type": "f32",
+          "value": -1.0,
+          "unit": "m/s^2",
+          "usage": "Step/comfort decel threshold (-1.0)"
+        },
+        {
+          "ram": "0xFEF02A50",
+          "flash": "0x002B3BE8",
+          "type": "f32",
+          "value": 0.0083,
+          "unit": "s or gain",
+          "usage": "Small filter/rate constant (0.0083 ~ 1/120)"
+        },
+        {
+          "ram": "0xFEF02A54",
+          "flash": "0x002B3BEC",
+          "type": "f32",
+          "value": 10.0,
+          "unit": "m/s^2 or m",
+          "usage": "Upper clamp / speed limit (10.0)"
+        },
+        {
+          "ram": "0xFEF02A5A",
+          "flash": "0x002B3BF2",
+          "type": "u8[4]",
+          "value": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "unit": "gap_idx",
+          "usage": "Gap index X-axis [1, 2, 3, 4] for LUT 0x1E834"
+        },
+        {
+          "ram": "0xFEF02A60",
+          "flash": "0x002B3BF8",
+          "type": "f32[4]",
+          "value": [
+            2.77,
+            3.16,
+            3.39,
+            3.65
+          ],
+          "unit": "s",
+          "usage": "Nominal discrete headway Y-values [2.77, 3.16, 3.39, 3.65] for LUT 0x1E834"
+        },
+        {
+          "ram": "0xFEF02A70",
+          "flash": "0x002B3C08",
+          "type": "u8[28]",
+          "value": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            205,
+            204,
+            204,
+            61
+          ],
+          "unit": "flags/enum",
+          "usage": "2D/matrix enum bytes (mostly 2) referenced by LUT descriptor 0x1E834"
+        },
+        {
+          "ram": "0xFEF02A8C",
+          "flash": "0x002B3C24",
+          "type": "f32[2]",
+          "value": [
+            0.1,
+            2.0
+          ],
+          "unit": "s / factor",
+          "usage": "[0.1, 2.0] ramp/time scalars"
+        },
+        {
+          "ram": "0xFEF02A94",
+          "flash": "0x002B3C2C",
+          "type": "f32[3]",
+          "value": [
+            -1.4291,
+            7.8274,
+            0.8212
+          ],
+          "unit": "mixed",
+          "usage": "[-1.4291, 7.8274, 0.8212] calibration floats"
+        }
+      ]
+    },
+    "BLK_05": {
+      "flash_start": "0x002B3C38",
+      "ram_start": "0xFEF02AA0",
+      "size_bytes": 128,
+      "tlv_header": {
+        "block_id": 5,
+        "version": "0x00010004",
+        "byte_size": 128,
+        "raw_words": [
+          "0x00000005",
+          "0x00010004",
+          "0x00000080"
+        ]
+      },
+      "subsystem": "ACC / AEB Master Output Arbitrator & CAN Multiplexer (writes 0xFEBD83A8..0xFEBD84CF)",
+      "callers": [
+        "FUN_00026bb2 (task 5)",
+        "FUN_000e11cc",
+        "FUN_000e2462"
+      ],
+      "key_params": [
+        {
+          "ram": "0xFEF02AAC",
+          "flash": "0x002B3C44",
+          "type": "u8[10]",
+          "value": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "unit": "mode_sel",
+          "usage": "Arbitrator mux mode bytes (0xFEF02AAD..2AB5, mostly 1=live/2=off/3=force) gating ACC decel, AEB decel, chime, pre-fill, FCW warning"
+        },
+        {
+          "ram": "0xFEF02AB8",
+          "flash": "0x002B3C50",
+          "type": "f32[2]",
+          "value": [
+            0.1,
+            0.5
+          ],
+          "unit": "s?",
+          "usage": "Pre-fill / warning hysteresis thresholds"
+        },
+        {
+          "ram": "0xFEF02AC4",
+          "flash": "0x002B3C5C",
+          "type": "f32[2]",
+          "value": [
+            0.0,
+            4.0
+          ],
+          "unit": "s",
+          "usage": "Debounce timers for AEB/FCW flags via FUN_000e23b6 / FUN_000e240c"
+        },
+        {
+          "ram": "0xFEF02AD0",
+          "flash": "0x002B3C68",
+          "type": "u8",
+          "value": 1,
+          "unit": "mode_sel",
+          "usage": "ACC/AEB flag selector (0xFEF02AD0 -> DAT_febd8451)"
+        },
+        {
+          "ram": "0xFEF02AD4",
+          "flash": "0x002B3C6C",
+          "type": "f32[3]",
+          "value": [
+            4.0,
+            4.0,
+            6.0
+          ],
+          "unit": "s",
+          "usage": "Hold/debounce timers (0xFEF02AD4/AD8/ADC)"
+        },
+        {
+          "ram": "0xFEF02AEC",
+          "flash": "0x002B3C84",
+          "type": "f32[4]",
+          "value": [
+            0.0,
+            2.0,
+            20.0,
+            60.0
+          ],
+          "unit": "m/s",
+          "usage": "Speed breakpoints [0, 2, 20, 60] for LUT 0x1E85C"
+        },
+        {
+          "ram": "0xFEF02AFC",
+          "flash": "0x002B3C94",
+          "type": "f32[4]",
+          "value": [
+            20.0,
+            40.0,
+            150.0,
+            150.0
+          ],
+          "unit": "m or req",
+          "usage": "Output curve [20, 40, 150, 150] for LUT 0x1E85C (FUN_000e2462)"
+        },
+        {
+          "ram": "0xFEF02B14",
+          "flash": "0x002B3CAC",
+          "type": "u8",
+          "value": 1,
+          "unit": "mode_sel",
+          "usage": "AEB level mux selector (DAT_fef02b14 -> DAT_febd848b)"
+        }
+      ]
+    },
+    "BLK_06": {
+      "flash_start": "0x002B3CB8",
+      "ram_start": "0xFEF02B20",
+      "size_bytes": 432,
+      "tlv_header": {
+        "block_id": 6,
+        "version": "0x00050006",
+        "byte_size": 432,
+        "raw_words": [
+          "0x00000006",
+          "0x00050006",
+          "0x000001B0"
+        ]
+      },
+      "subsystem": "ACC / AEB Braking State Machine, Decel Tier Limits & Stop&Go Standstill Hold",
+      "callers": [
+        "FUN_000e2f0e",
+        "FUN_000e4574",
+        "FUN_000e487a"
+      ],
+      "key_params": [
+        {
+          "ram": "0xFEF02B30",
+          "flash": "0x002B3CD0",
+          "type": "f32[8]",
+          "value": [
+            1.5,
+            0.2,
+            -3.5,
+            0.0,
+            3.0,
+            -5.0,
+            -9.0,
+            5.0
+          ],
+          "unit": "m/s^2 & s",
+          "usage": "Tiered braking decel limits (-3.0, -3.5, -5.0, -7.0, -9.0, -12.0 m/s^2) and jerk/ramp timers (0.025s ticks)"
+        },
+        {
+          "ram": "0xFEF02C9C",
+          "flash": "0x002B3E3C",
+          "type": "f32[4]",
+          "value": [
+            31.0,
+            100.0,
+            -12.0,
+            -12.0
+          ],
+          "unit": "m/s",
+          "usage": "LUT 0x1E880 X-axis ego speed [0.0, 28.0, 31.0, 100.0]"
+        },
+        {
+          "ram": "0xFEF02CAC",
+          "flash": "0x002B3E4C",
+          "type": "f32[4]",
+          "value": [
+            -4.0,
+            -4.0,
+            0.0,
+            -3.0
+          ],
+          "unit": "m/s^2",
+          "usage": "LUT 0x1E880 Y-axis max AEB decel [-12.0, -12.0, -4.0, -4.0] (100 km/h stepdown near 30 m/s)"
+        }
+      ]
+    },
+    "BLK_07": {
+      "flash_start": "0x002B3E68",
+      "ram_start": "0xFEF02CD0",
+      "size_bytes": 192,
+      "tlv_header": {
+        "block_id": 7,
+        "version": "0x00020002",
+        "byte_size": 192,
+        "raw_words": [
+          "0x00000007",
+          "0x00020002",
+          "0x000000C0"
+        ]
+      },
+      "subsystem": "Driver Override & Dynamic Inhibit Detection (Throttle Pedal, Steer Angle/Rate/Torque, Lat Accel, Speed)",
+      "callers": [
+        "FUN_000e59ac",
+        "FUN_000e59d0",
+        "FUN_000e5fa4",
+        "FUN_000e6396",
+        "FUN_000e6582",
+        "FUN_000e66e0"
+      ],
+      "key_params": [
+        {
+          "ram": "0xFEF02CE0",
+          "flash": "0x002B3CE0",
+          "type": "f32[4]",
+          "value": [
+            3.0,
+            -5.0,
+            -9.0,
+            5.0
+          ],
+          "unit": "mixed",
+          "usage": "Steering angle limit (138 deg), steer torque/rate limit (1030), lateral accel threshold (2.95 m/s^2)"
+        },
+        {
+          "ram": "0xFEF02D14",
+          "flash": "0x002B3EB4",
+          "type": "f32[4]",
+          "value": [
+            40.0,
+            60.0,
+            50.0,
+            50.0
+          ],
+          "unit": "km/h or m/s",
+          "usage": "LUT 0x1E88C X-axis [0, 35, 40, 60]"
+        },
+        {
+          "ram": "0xFEF02D24",
+          "flash": "0x002B3EC4",
+          "type": "f32[4]",
+          "value": [
+            70.0,
+            70.0,
+            36.0,
+            138.0
+          ],
+          "unit": "% pedal",
+          "usage": "LUT 0x1E88C Y-axis accel pedal override threshold [50, 50, 70, 70] %"
+        },
+        {
+          "ram": "0xFEF02D70",
+          "flash": "0x002B3F10",
+          "type": "f32[4]",
+          "value": [
+            45.0,
+            60.0,
+            25.0,
+            25.0
+          ],
+          "unit": "km/h or m/s",
+          "usage": "LUT 0x1E898 X-axis [0, 35, 45, 60]"
+        },
+        {
+          "ram": "0xFEF02D80",
+          "flash": "0x002B3F20",
+          "type": "f32[4]",
+          "value": [
+            25.0,
+            25.0,
+            0.0,
+            0.0
+          ],
+          "unit": "% pedal",
+          "usage": "LUT 0x1E898 Y-axis secondary pedal threshold [25, 25, 25, 25] %"
+        }
+      ]
+    },
+    "BLK_08": {
+      "flash_start": "0x002B3F28",
+      "ram_start": "0xFEF02D90",
+      "size_bytes": 364,
+      "tlv_header": {
+        "block_id": 8,
+        "version": "0x00010004",
+        "byte_size": 364,
+        "raw_words": [
+          "0x00000008",
+          "0x00010004",
+          "0x0000016C"
+        ]
+      },
+      "subsystem": "ACC / AEB System Availability, Pre-Condition & Fault/Inhibit Bitmask Supervisor",
+      "callers": [
+        "FUN_000e68d6",
+        "FUN_000e7b04",
+        "FUN_000e98f4",
+        "FUN_000ea34e"
+      ],
+      "key_params": [
+        {
+          "ram": "0xFEF02E88",
+          "flash": "0x002B4020",
+          "type": "u32[4]",
+          "value": [
+            "0x01010101",
+            "0x01010101",
+            "0x01010101",
+            "0x00000001"
+          ],
+          "unit": "bitmask",
+          "usage": "4 x u32 / 16 byte-packed fault-inhibit mask selectors applied to _DAT_febde738 (ABS/ESP/EPB/door/yaw/sensor faults)"
+        }
+      ]
+    },
+    "BLK_09": {
+      "flash_start": "0x002B4094",
+      "ram_start": "0xFEF02EFC",
+      "size_bytes": 196,
+      "tlv_header": {
+        "block_id": 9,
+        "version": "0x00020002",
+        "byte_size": 196,
+        "raw_words": [
+          "0x00000009",
+          "0x00020002",
+          "0x000000C4"
+        ]
+      },
+      "subsystem": "Ego Driving Corridor Width & Path Prediction Gate",
+      "callers": [
+        "FUN_000f32e0",
+        "FUN_000fc506",
+        "FUN_000ff37c",
+        "FUN_000ff718",
+        "FUN_00139afe"
+      ],
+      "key_params": [
+        {
+          "ram": "0xFEF02F10",
+          "flash": "0x002B40A8",
+          "type": "f32[11]",
+          "value": [
+            0.0,
+            5.0,
+            6.0,
+            12.0,
+            20.0,
+            30.0,
+            40.0,
+            60.0,
+            80.0,
+            100.0,
+            150.0
+          ],
+          "unit": "m/s",
+          "usage": "Speed X-axis [0, 5, 6, 12, 20, 30, 40, 60, ..., 150] for LUTs 0x1EBDC/0x1EBE8 (and duplicates 0x1F3xx)"
+        },
+        {
+          "ram": "0xFEF02F3C",
+          "flash": "0x002B40D4",
+          "type": "f32[11]",
+          "value": [
+            2.4,
+            2.4,
+            3.1,
+            3.1,
+            3.2,
+            3.25,
+            3.4,
+            3.4,
+            3.3,
+            3.0,
+            3.0
+          ],
+          "unit": "m",
+          "usage": "Wide ego corridor width [2.4, 2.4, 3.1, 3.1, 3.2, 3.25, 3.4, ...] (LUT 0x1EBE8)"
+        },
+        {
+          "ram": "0xFEF02F68",
+          "flash": "0x002B4100",
+          "type": "f32[11]",
+          "value": [
+            2.0,
+            2.0,
+            2.2,
+            2.3,
+            2.6,
+            2.6,
+            2.6,
+            2.6,
+            2.6,
+            2.5,
+            2.4
+          ],
+          "unit": "m",
+          "usage": "Narrow ego corridor width [2.0, 2.0, 2.2, 2.3, 2.6, 2.6, 2.6, ...] (LUT 0x1EBDC)"
+        },
+        {
+          "ram": "0xFEF02F9C",
+          "flash": "0x002B4134",
+          "type": "f32[4]",
+          "value": [
+            0.0,
+            1.0,
+            3.0,
+            5.0
+          ],
+          "unit": "m/s^2 or rad",
+          "usage": "LUT 0x1EBD0 X=[0,1,3,5] -> Y=[0.2, 0.2, 0.7, 0.7] (hysteresis / lateral expansion)"
+        }
+      ]
+    },
+    "BLK_10": {
+      "flash_start": "0x002B4164",
+      "ram_start": "0xFEF02FC0",
+      "size_bytes": 2636,
+      "profile_count": 4,
+      "total_flash_bytes": 10544,
+      "tlv_header": null,
+      "subsystem": "LKA / LDW / LCA Lateral Lane Keeping, Departure Thresholds & Steering Assist Envelope",
+      "callers": [
+        "FUN_0009ca48 (4-profile loader)",
+        "FUN_00106702",
+        "FUN_001078b0",
+        "FUN_00107f1a",
+        "FUN_00109298",
+        "FUN_0010b786",
+        "FUN_0010f876",
+        "FUN_0011b67c"
+      ],
+      "lut_count": 25,
+      "profile_diffs": [
+        {
+          "offset": "+0x65C",
+          "ram": "0xFEF0361C",
+          "flash_slots": [
+            "0x002B47C0",
+            "0x002B520C",
+            "0x002B5C58",
+            "0x002B66A4"
+          ],
+          "type": "u32",
+          "values": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "note": "Only differing word across the 4 LKA/LCA profiles (0xA4C = 2636B stride; copied via FUN_0009ca48 jump table)."
+        }
+      ],
+      "key_params": [
+        {
+          "ram": "0xFEF0306C",
+          "flash": "0x002B420C",
+          "type": "f32[5]",
+          "value": [
+            0.1,
+            0.1,
+            0.15,
+            0.2,
+            0.24
+          ],
+          "unit": "m",
+          "usage": "LDW/LKA lateral offset Y=[0.1, 0.15, 0.2, 0.24, 0.28] vs lane width [2.6, 2.8, 3.0, 3.2, 3.4] m (0x1ECE8/ECF4)"
+        },
+        {
+          "ram": "0xFEF030E4",
+          "flash": "0x002B4284",
+          "type": "f32[5]",
+          "value": [
+            -0.8,
+            -0.8,
+            -0.8,
+            -0.8,
+            -0.8
+          ],
+          "unit": "m",
+          "usage": "Outer boundary Y=[-0.8 x 5] vs lane width [2.6..3.4] m (0x1ED00/ED0C)"
+        },
+        {
+          "ram": "0xFEF03190",
+          "flash": "0x002B4330",
+          "type": "f32[4]",
+          "value": [
+            0.0,
+            20.0,
+            25.0,
+            72.0
+          ],
+          "unit": "km/h & gain",
+          "usage": "Speed suppression Y=[20, 25] vs [72, 180] km/h (0x1ECDC)"
+        },
+        {
+          "ram": "0xFEF03244",
+          "flash": "0x002B43E4",
+          "type": "f32[5]",
+          "value": [
+            0.0,
+            0.25,
+            0.3,
+            0.4,
+            0.48
+          ],
+          "unit": "m",
+          "usage": "LCA lane width scaling [0.25, 0.3, 0.4, 0.48, 0.55] vs [2.6..3.4] m (0x1EDA8/EDB4)"
+        },
+        {
+          "ram": "0xFEF03348",
+          "flash": "0x002B44E8",
+          "type": "f32[5]",
+          "value": [
+            0.1,
+            -0.1,
+            -0.05,
+            0.0,
+            0.02
+          ],
+          "unit": "m",
+          "usage": "Inner warning offset [-0.1, -0.05, 0.0, 0.02, 0.05] vs [2.6..3.4] m (0x1ED48/1ED54)"
+        },
+        {
+          "ram": "0xFEF035B8",
+          "flash": "0x002B4758",
+          "type": "f32[4]",
+          "value": [
+            60.0,
+            60.0,
+            67.0,
+            85.0
+          ],
+          "unit": "deg/s or km/h",
+          "usage": "LUT 0x1ED9C Y=[60, 67, 85, 85] vs X=[0, 20, 40, 60]"
+        },
+        {
+          "ram": "0xFEF0361C",
+          "flash": "0x002B47BC",
+          "type": "u32",
+          "value": "0x02010001",
+          "unit": "profile_id",
+          "usage": "Profile index (1, 2, 3, 4 across the 4 copies at +0x65C)"
+        },
+        {
+          "ram": "0xFEF03640",
+          "flash": "0x002B47E0",
+          "type": "f32[7]",
+          "value": [
+            0.3,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "unit": "gain",
+          "usage": "Speed [0,60,80,100,120,140,180] km/h -> 4 scaling curves (1.0, 0.35, 0.9, 0.5) via LUTs 0x1EDD8..0x1EDFC"
+        },
+        {
+          "ram": "0xFEF039F8",
+          "flash": "0x002B4B98",
+          "type": "f32[2]",
+          "value": [
+            0.0,
+            0.5
+          ],
+          "unit": "Nm / deg",
+          "usage": "LKA driver steering torque & angle override/departure thresholds used in FUN_0010f876"
+        }
+      ]
+    },
+    "BLK_11": {
+      "flash_start": "0x002B6A94",
+      "ram_start": "0xFEF03A0C",
+      "size_bytes": 112,
+      "tlv_header": {
+        "block_id": 11,
+        "version": "0x00010001",
+        "byte_size": 112,
+        "raw_words": [
+          "0x0000000B",
+          "0x00010001",
+          "0x00000070"
+        ]
+      },
+      "subsystem": "Target Quality & Persistence Filtering (2D u16 LUT helper + step gate)",
+      "callers": [
+        "FUN_000ecd1e",
+        "FUN_000ece0c"
+      ],
+      "key_params": [
+        {
+          "ram": "0xFEF03A24",
+          "flash": "0x002B6AAC",
+          "type": "f32[11]",
+          "value": [
+            0.0,
+            5.0,
+            10.0,
+            15.0,
+            20.0,
+            25.0,
+            30.0,
+            35.0,
+            40.0,
+            45.0,
+            50.0
+          ],
+          "unit": "m/s",
+          "usage": "LUT 0x1E934 X-axis [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50]"
+        },
+        {
+          "ram": "0xFEF03A50",
+          "flash": "0x002B6AD8",
+          "type": "f32[11]",
+          "value": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "unit": "bool/gain",
+          "usage": "LUT 0x1E934 Y-axis step [0,0,0,0, 1,1,1,1, 1,1,1] (>=20 m/s activation)"
+        }
+      ]
+    },
+    "BLK_12": {
+      "flash_start": "0x002B6B04",
+      "ram_start": "0xFEF03A7C",
+      "size_bytes": 1156,
+      "tlv_header": {
+        "block_id": 12,
+        "version": "0x00020001",
+        "byte_size": 1156,
+        "raw_words": [
+          "0x0000000C",
+          "0x00020001",
+          "0x00000484"
+        ]
+      },
+      "subsystem": "100 ms Road Curvature / Lane Geometry Model & Vision/Radar Range Attenuation",
+      "callers": [
+        "FUN_00026bb2 (100ms branch)",
+        "FUN_000ed94c (init)",
+        "FUN_000eda90",
+        "FUN_000ef280",
+        "FUN_000f0514",
+        "FUN_000f28f6"
+      ],
+      "lut_count": 14,
+      "key_params": [
+        {
+          "ram": "0xFEF03B3C",
+          "flash": "0x002B6BC4",
+          "type": "f32[7]",
+          "value": [
+            450.0,
+            500.0,
+            550.0,
+            700.0,
+            900.0,
+            901.0,
+            1000.0
+          ],
+          "unit": "m",
+          "usage": "LUT 0x1E97C far curve radius [450..1000] -> attenuation/weight [500,500,120,100,80,0,0]"
+        },
+        {
+          "ram": "0xFEF03B74",
+          "flash": "0x002B6BFC",
+          "type": "f32[7]",
+          "value": [
+            250.0,
+            300.0,
+            350.0,
+            450.0,
+            600.0,
+            601.0,
+            700.0
+          ],
+          "unit": "m",
+          "usage": "LUT 0x1E994 mid curve radius [250..700] -> [500,500,99,76,58,0,0]"
+        },
+        {
+          "ram": "0xFEF03BAC",
+          "flash": "0x002B6C34",
+          "type": "f32[7]",
+          "value": [
+            50.0,
+            100.0,
+            150.0,
+            200.0,
+            300.0,
+            301.0,
+            400.0
+          ],
+          "unit": "m",
+          "usage": "LUT 0x1E988 tight curve radius [50..400] -> [500,500,40,30,20,0,0]"
+        },
+        {
+          "ram": "0xFEF03D08",
+          "flash": "0x002B6D90",
+          "type": "f32[10]",
+          "value": [
+            0.0,
+            16.700001,
+            19.4,
+            22.200001,
+            25.0,
+            27.799999,
+            31.299999,
+            36.099998,
+            41.700001,
+            70.0
+          ],
+          "unit": "m/s",
+          "usage": "LUT 0x1E9F4 speed [0..70 m/s] -> range/gain attenuation [1.0..0.278]"
+        },
+        {
+          "ram": "0xFEF03D58",
+          "flash": "0x002B6DE0",
+          "type": "f32[9]",
+          "value": [
+            0.0,
+            0.00025,
+            0.00075,
+            0.00125,
+            0.00175,
+            0.0025,
+            0.004,
+            0.01,
+            0.015
+          ],
+          "unit": "1/m",
+          "usage": "LUT 0x1E9D0 curvature [0..0.015] -> confidence gain [1.0..0.65]"
+        },
+        {
+          "ram": "0xFEF03DA0",
+          "flash": "0x002B6E28",
+          "type": "f32[7]",
+          "value": [
+            0.0,
+            5e-05,
+            0.00015,
+            0.00025,
+            0.0004,
+            0.0008,
+            0.001
+          ],
+          "unit": "1/m^2",
+          "usage": "LUT 0x1E9DC curvature rate [0..0.001] -> gain [1.0..0.72]"
+        }
+      ]
+    },
+    "BLK_13": {
+      "flash_start": "0x002B6F88",
+      "ram_start": "0xFEF03F00",
+      "size_bytes": 792,
+      "tlv_header": {
+        "block_id": 13,
+        "version": "0x00020002",
+        "byte_size": 792,
+        "raw_words": [
+          "0x0000000D",
+          "0x00020002",
+          "0x00000318"
+        ]
+      },
+      "subsystem": "Ego-Motion, Bicycle Vehicle Dynamics & Steer/Yaw-Rate Kalman Estimator",
+      "callers": [
+        "FUN_000f8002",
+        "FUN_000f99ce"
+      ],
+      "key_params": [
+        {
+          "ram": "0xFEF03F10",
+          "flash": "0x002B6F98",
+          "type": "f32",
+          "value": 0.75,
+          "unit": "factor",
+          "usage": "Ego-motion estimator scalar (0.75)"
+        },
+        {
+          "ram": "0xFEF03F78",
+          "flash": "0x002B7000",
+          "type": "f32[6]",
+          "value": [
+            0.0,
+            10.0,
+            20.0,
+            30.0,
+            40.0,
+            50.0
+          ],
+          "unit": "m/s",
+          "usage": "LUT 0x1EA3C X=[0,10,20,30,40,50] -> Y=[1.0 x 6]"
+        },
+        {
+          "ram": "0xFEF03FB0",
+          "flash": "0x002B7038",
+          "type": "f32[12]",
+          "value": [
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            243.222,
+            -4.111,
+            8.2159,
+            3.7427,
+            8.6855,
+            -4.111
+          ],
+          "unit": "cov/gain",
+          "usage": "3x repeated Kalman covariance/gain blocks (243.222 .. 0.0004878) + sensor extrinsics rotation matrix"
+        }
+      ]
+    },
+    "BLK_14": {
+      "flash_start": "0x002B72A0",
+      "ram_start": "0xFEF04218",
+      "size_bytes": 60,
+      "tlv_header": {
+        "block_id": 14,
+        "version": "0x00010001",
+        "byte_size": 60,
+        "raw_words": [
+          "0x0000000E",
+          "0x00010001",
+          "0x0000003C"
+        ]
+      },
+      "subsystem": "Target Track Persistence & Multi-Hypothesis Collision Debounce",
+      "callers": [
+        "FUN_000f489a",
+        "FUN_000f5f0e",
+        "FUN_000f685e",
+        "FUN_000f7dbe"
+      ],
+      "key_params": [
+        {
+          "ram": "0xFEF04224",
+          "flash": "0x002B72AC",
+          "type": "f32[3]",
+          "value": [
+            3.0,
+            0.5,
+            0.1
+          ],
+          "unit": "matrix",
+          "usage": "2x2 / sensor transform coefficients starting at 2.3068, 0.7554"
+        },
+        {
+          "ram": "0xFEF04230",
+          "flash": "0x002B72B8",
+          "type": "u8[8]",
+          "value": [
+            2,
+            0,
+            0,
+            0,
+            51,
+            51,
+            51,
+            63
+          ],
+          "unit": "frames",
+          "usage": "5-sample shift-register persistence/debounce frame thresholds (0xFEF04230/4234)"
+        }
+      ]
+    },
+    "BLK_15": {
+      "flash_start": "0x002B72DC",
+      "ram_start": "0xFEF04254",
+      "size_bytes": 104,
+      "tlv_header": {
+        "block_id": 15,
+        "version": "0x00010001",
+        "byte_size": 104,
+        "raw_words": [
+          "0x0000000F",
+          "0x00010001",
+          "0x00000068"
+        ]
+      },
+      "subsystem": "Target Kinematics & Sensor-to-Ego Relative Trajectory Transform",
+      "callers": [
+        "FUN_000f2f64",
+        "FUN_000fb072",
+        "FUN_000fb4ba"
+      ],
+      "key_params": [
+        {
+          "ram": "0xFEF04260",
+          "flash": "0x002B72E8",
+          "type": "f32[8]",
+          "value": [
+            0.0,
+            0.3,
+            0.0,
+            0.99,
+            2.0,
+            2.0,
+            70.0,
+            11.0
+          ],
+          "unit": "matrix/clamp",
+          "usage": "Sensor-to-ego transform matrices ([2.3068..], [0.7146..]) & kinematic clamps ([-100..100], [-200..200])"
+        }
+      ]
+    },
+    "BLK_16": {
+      "flash_start": "0x002B7344",
+      "ram_start": "0xFEF042BC",
+      "size_bytes": 128,
+      "tlv_header": {
+        "block_id": 16,
+        "version": "0x00010001",
+        "byte_size": 128,
+        "raw_words": [
+          "0x00000010",
+          "0x00010001",
+          "0x00000080"
+        ]
+      },
+      "subsystem": "AEB / FCW Collision TTC & Predicted Lateral Miss Assessor",
+      "callers": [
+        "FUN_000f332c",
+        "FUN_000f3492",
+        "FUN_000fb072",
+        "FUN_000fb4ba"
+      ],
+      "key_params": [
+        {
+          "ram": "0xFEF042D8",
+          "flash": "0x002B7360",
+          "type": "f32[8]",
+          "value": [
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0,
+            8.0
+          ],
+          "unit": "gap/idx",
+          "usage": "5 shared LUT descriptors (0x1EA00/0C/24/30/48) X=[1,2,3,4,5,6,7,8]"
+        },
+        {
+          "ram": "0xFEF042F8",
+          "flash": "0x002B7380",
+          "type": "f32[8]",
+          "value": [
+            -5.0,
+            -5.0,
+            -2.5,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "unit": "s or m/s^2",
+          "usage": "Y=[-5.0, -5.0, -2.5, 0.0, 0.0, 0.0, 0.0, 0.0] collision bias/decel offset"
+        },
+        {
+          "ram": "0xFEF04318",
+          "flash": "0x002B73A0",
+          "type": "f32[5]",
+          "value": [
+            25.0,
+            2.0,
+            -17.700001,
+            1.5,
+            1.5
+          ],
+          "unit": "s & m",
+          "usage": "TTC & predicted lateral miss (y + TTC * vy) gate thresholds (0xFEF04318..4328)"
+        }
+      ]
+    },
+    "BLK_17": {
+      "flash_start": "0x002B73C4",
+      "ram_start": "0xFEF0433C",
+      "size_bytes": 924,
+      "tlv_header": {
+        "block_id": 17,
+        "version": "0x00030001",
+        "byte_size": 924,
+        "raw_words": [
+          "0x00000011",
+          "0x00030001",
+          "0x0000039C"
+        ]
+      },
+      "subsystem": "FCW / AEB Warning Activation Grids, Stopping Distance Curve & Sensitivity Selection",
+      "callers": [
+        "FUN_000fbc58",
+        "FUN_000fbc90",
+        "FUN_000fbeb8",
+        "FUN_000fc426"
+      ],
+      "key_params": [
+        {
+          "ram": "0xFEF04354",
+          "flash": "0x002B73DC",
+          "type": "f32[3]",
+          "value": [
+            1.0,
+            2.0,
+            3.0
+          ],
+          "unit": "sens_lvl",
+          "usage": "FCW Sensitivity X=[1.0, 2.0, 3.0] -> gain Y=[1.0, 1.0, 1.0] (0x1EA88)"
+        },
+        {
+          "ram": "0xFEF043E4",
+          "flash": "0x002B746C",
+          "type": "f32[8]",
+          "value": [
+            1.38,
+            1.94,
+            2.77,
+            4.16,
+            5.55,
+            6.94,
+            6.95,
+            6.96
+          ],
+          "unit": "m/s",
+          "usage": "2D(8x8) Speed X=[1.38, 1.94, 2.77, 4.16, 5.55, 6.94, 6.95, 6.96] (~5..25 km/h pedestrian/low-speed gate)"
+        },
+        {
+          "ram": "0xFEF04404",
+          "flash": "0x002B748C",
+          "type": "f32[8]",
+          "value": [
+            0.5,
+            0.52,
+            0.54,
+            0.56,
+            0.58,
+            0.6,
+            0.7,
+            0.8
+          ],
+          "unit": "g or ratio",
+          "usage": "2D(8x8) Decel/mu Y=[0.5, 0.52, 0.54, 0.56, 0.58, 0.6, 0.7, 0.8] -> boolean activation grid (0x1EA58)"
+        },
+        {
+          "ram": "0xFEF04474",
+          "flash": "0x002B74FC",
+          "type": "f32[13]",
+          "value": [
+            0.5,
+            0.55,
+            0.6,
+            0.65,
+            0.7,
+            0.75,
+            0.8,
+            0.9,
+            1.0,
+            1.1,
+            1.3,
+            1.5,
+            1.9
+          ],
+          "unit": "ratio",
+          "usage": "2D(13x3) FCW TTC Stage-1 grid (0x1EA68) X=[0.5..1.9] x Sensitivity[1,2,3]"
+        },
+        {
+          "ram": "0xFEF044A8",
+          "flash": "0x002B7530",
+          "type": "f32[13]",
+          "value": [
+            0.6,
+            0.65,
+            0.7,
+            0.75,
+            0.8,
+            0.85,
+            0.9,
+            1.0,
+            1.1,
+            1.2,
+            1.4,
+            1.6,
+            2.0
+          ],
+          "unit": "ratio",
+          "usage": "2D(13x3) FCW TTC Stage-2 grid (0x1EA78) X=[0.6..1.9] x Sensitivity[1,2,3]"
+        },
+        {
+          "ram": "0xFEF04674",
+          "flash": "0x002B76FC",
+          "type": "f32[6]",
+          "value": [
+            0.0,
+            8.0,
+            14.0,
+            22.0,
+            28.0,
+            56.0
+          ],
+          "unit": "m/s",
+          "usage": "LUT 0x1EA94 X=[0, 8, 14, 22, 28, 56] m/s -> stopping distance [0, 21, 49, 75, 90, 139] m"
+        },
+        {
+          "ram": "0xFEF046A4",
+          "flash": "0x002B772C",
+          "type": "f32[6]",
+          "value": [
+            0.0,
+            8.0,
+            14.0,
+            22.0,
+            28.0,
+            56.0
+          ],
+          "unit": "m/s",
+          "usage": "LUT 0x1EAA0 X=[0, 8, 14, 22, 28, 56] m/s -> gain [1.0 x 6]"
+        }
+      ]
+    }
+  }
+}
